@@ -1,0 +1,7 @@
+{
+  "name": "mandalay-short",
+  "private": true,
+  "description": "Pixel-art vertical short about Mandalay, drawn entirely in code",
+  "scripts": { "build": "bash build.sh" },
+  "dependencies": { "@napi-rs/canvas": "^0.1.65" }
+}
