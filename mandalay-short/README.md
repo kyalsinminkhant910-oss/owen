@@ -1,4 +1,4 @@
-# Mandalay in 60 silly seconds
+# Mandalay , told by Thiri
 
 A 1080x1920, 60 fps pixel-art short, drawn and scored entirely in code.
 
@@ -7,3 +7,5 @@ A 1080x1920, 60 fps pixel-art short, drawn and scored entirely in code.
 - `src/chars.js` cast, `src/scenes.js` scenes and captions, `src/art.js` scenery, `src/render.js` timing and transitions, `audio.py` music and effects
 
 Fonts (Jersey 10, Padauk) are under the SIL Open Font License; see `fonts/`.
+
+Narration (`voice/`) was made with the Apache-2.0 Kokoro-82M model; `tools/voice.js` regenerates it from `src/script.js`.

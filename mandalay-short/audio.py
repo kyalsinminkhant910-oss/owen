@@ -1,7 +1,9 @@
 """Original soundtrack: a small synthesised hsaing-waing (Burmese percussion ensemble) plus SFX."""
 import sys, wave
 import numpy as np
-SR = 44100; DUR = 60.0; N = int(SR * DUR); BPM = 120; B = 60 / BPM
+SR = 44100; NEW = [11.2, 23, 35.5, 47.5, 61, 73.5, 85.5, 98, 112]; OLD = [0, 7, 14.5, 21.5, 30.5, 38, 45, 52.5, 60]
+NARR = [6.7, 6.9, 6.9, 8.4, 7.4, 6.9, 7.4, 6.9]; CUT = [11] + NEW[1:]  # keep in step with src/render.js
+DUR = 112.0; N = int(SR * DUR); BPM = 120; B = 60 / BPM
 L = np.zeros(N + SR * 4); R = np.zeros_like(L); FX = np.zeros_like(L)
 rnd = np.random.default_rng(7)
 def tt(d): return np.arange(int(SR * d)) / SR
@@ -47,14 +49,21 @@ ROOT = [48, 45, 41, 43]  # C Am F G
 MEL = [[7,None,8,9, 10,None,9,8],[7,8,7,5, 4,None,5,None],[5,None,7,8, 9,8,7,5],[7,None,None,8, 7,5,4,2],
        [10,None,10,9, 10,12,10,9],[8,None,7,8, 9,None,7,None],[5,7,8,7, 9,8,7,5],[7,None,5,4, 5,None,None,None]]
 #          start end  style
-SECT = [(0,2,'fall'),(2,7,'main'),(7,14.5,'royal'),(14.5,21.5,'plucky'),(21.5,30.5,'party'),(30.5,38,'night'),(38,45,'news'),(45,52.5,'sneak'),(52.5,60,'finale')]
+VO = {'p1': 1.0, 'p2': 6.1, **{f's{i+1}': CUT[i] + NARR[i] for i in range(8)}}
+SECT = [(CUT[i] + NARR[i] - .6, CUT[i+1] - .1, 'tale') for i in range(8)] + [(0,11,'tale'),(11,13,'fall')] + [(CUT[i], CUT[i+1], s) for i, s in enumerate(['main','royal','plucky','party','night','news','sneak','finale'])]
 def style(t): return next((s for a, b, s in SECT if a <= t < b), 'finale')
 for e in range(int(DUR / (B/2))):  # eighth notes, .25s
     t = e * B / 2; st = style(t); bar = int(t // 2); pos = e % 8; n = MEL[bar % 8][pos]; root = ROOT[bar % 4]; sw = 0.0
     if st == 'fall':
-        if e % 2 == 0: add(harp(deg(14 - e)), t, .35, .2, .5)
+        if e % 2 == 0: add(harp(deg(14 - (e - 44))), t, .35, .2, .5)
         add(shaker(.6), t, .3, .4); continue
     beat = pos % 2 == 0
+    if st == 'tale':  # just Thiri's harp, a breath of pad, and one low gong
+        third = 27 if root == 45 else 28; arp = [12, 19, 24, third, 31, third, 24, 19][pos]
+        add(harp(root + arp), t, .42 if pos in (0, 3) else .3, -.25, .7)
+        if n is not None and pos % 2 == 0: add(harp(deg(n) + 12), t + .012, .38, .15, .8)
+        if pos == 0: add(pad([root+12, root+19, root+24], 2.6), t, .5, 0, .6); add(bass(root, 1.7), t, .3, 0, .1); add(chime(root + 24), t, .12, -.5, .8)
+        continue
     if st != 'night':
         if pos % 4 == 0: add(si(), t, .34, .35, .5)
         if pos % 4 == 2: add(wa(), t, .34, .3, .2)
@@ -91,7 +100,7 @@ for e in range(int(DUR / (B/2))):  # eighth notes, .25s
         if pos in (0, 3, 6): add(drum(98), t, .55); add(bass(root, .3), t, .5, 0, 0)
     elif st == 'sneak':
         sn = [0, None, 3, None, 2, None, 0, 1][pos]
-        if t < 48.5:
+        if t < 89:
             if sn is not None: add(pattala(57 + [0, 2, 3, 7][sn], .8), t, .5, .2*(-1)**e, .35)
             if beat: add(bass(45 if pos < 4 else 40, .14), t, .55, 0, 0)
             if pos in (3, 7): add(wa(.7), t, .3, .4)
@@ -111,13 +120,17 @@ def splash(d=1.0, v=1):
     for _ in range(int(26*d)):
         p = rnd.uniform(0, d*.8); b = sweep(rnd.uniform(500, 1400), rnd.uniform(1500, 3000), .05); i = int(p*SR); x[i:i+len(b)] += b[:len(x)-i] * .25 * (1-p/d)
     return x * v
+def remap(x):  # sounds were timed to the first cut; follow their scene, or the cut they belong to
+    i = max(k for k in range(8) if OLD[k] <= x); return CUT[i+1] + x - OLD[i+1] if x > OLD[i+1] - 1.35 else NEW[i] + x - OLD[i]
 pop = lambda f=500: sweep(f, f*2.2, .07)
 def babble(t0, n, base, g=.16, pan=0, rate=.085):  # gibberish character voices
+    t0 = remap(t0)
     for i in range(n):
         if rnd.random() < .14: continue
         d = rate*.85; t = tt(d); f = base * 2 ** (rnd.choice([-3, 0, 2, 4, 7]) / 12) * (1 + .1*np.sin(np.pi*t/d)); ph = 2*np.pi*np.cumsum(f)/SR; fm = rnd.uniform(500, 1300)
         x = np.tanh(2.2*np.sin(ph) + .8*np.sin(2*ph)); x = bp(x, fm*.5, fm*2.4) * np.sin(np.pi*t/d)**.6; add(x, t0 + i*rate, g*2.2, pan, .1)
-S = lambda x, t, g=.5, p=0, w=.25: add(x, t, g, p, w)
+S = lambda x, t, g=.5, p=0, w=.25: add(x, remap(t), g, p, w)
+add(whoosh(1.3, 300, 4500), 10.35, .45); add(gong(36), .05, .35, 0, .6)
 S(sweep(1500, 330, 1.85, tri=True), .05, .13); S(whoosh(1.9, 200, 1500), 0, .22)
 S(drum(70, 1.2, .3), 1.95, .8); S(boing(), 1.97, .5); S(gong(43), 1.95, .4); S(whoosh(.5, 800, 5000), 2.4, .2, .4); S(pop(420), 2.5, .4, .4); S(boing(.35, 230), 3.1, .35, .4)
 for i in range(4): S(pop(330 + 40*i), 3.0 + i*.29, .22, -.4)
@@ -158,8 +171,16 @@ S(whoosh(1.2, 400, 5000), 58.85, .45); S(gong(36), 58, .3)
 ir_t = tt(1.5); irL = rnd.normal(0, 1, len(ir_t)) * np.exp(-ir_t/.32); irR = rnd.normal(0, 1, len(ir_t)) * np.exp(-ir_t/.32)
 def conv(x, h): n = len(x) + len(h); return np.fft.irfft(np.fft.rfft(x, n) * np.fft.rfft(lp(h, 5000), n), n)[:len(x)]
 L += conv(FX, irL) * .02; R += conv(FX, irR) * .02
+# narration: warm it slightly, then dip everything else beneath it
+vo = np.zeros(len(L)); 
+for k, at in VO.items():
+    w = wave.open(f'voice/{k}.wav'); v = np.frombuffer(w.readframes(w.getnframes()), '<i2') / 32768; n = int(len(v) * SR / 24000)
+    v = np.interp(np.arange(n) * 24000 / SR, np.arange(len(v)), v); v = lp(v, 9500) + .25 * bp(v, 110, 320); v *= .17 / np.sqrt(np.mean(v[np.abs(v) > .02] ** 2)); i = int(at * SR); vo[i:i+n] += v
+act = np.convolve(np.abs(vo[::441]), np.ones(45) / 45, 'same'); act = np.clip(act / .03, 0, 1); act = np.convolve(act, np.hanning(41) / np.hanning(41).sum(), 'same')
+duck = np.interp(np.arange(len(L)), np.arange(len(act)) * 441, 1 - .6 * act); rv = conv(vo, irL) * .012; norm = np.percentile(np.abs(np.stack([L[:N], R[:N]])), 99.7)
+L = L / norm * .62 * duck; R = R / norm * .62 * duck; L += vo * 1.55 + rv; R += vo * 1.55 + conv(vo, irR) * .012
 # wrap the tail onto the start so the short loops cleanly
 for c in (L, R): c[:SR*2] += c[N:N+SR*2] * np.linspace(.6, 0, SR*2)
-M = np.stack([L[:N], R[:N]], 1); M /= np.percentile(np.abs(M), 99.7); M = np.tanh(M * .95) * .84
+M = np.stack([L[:N], R[:N]], 1); M = np.tanh(M * 1.05) * .86
 M[:200] *= np.linspace(0, 1, 200)[:, None]; M[-200:] *= np.linspace(1, 0, 200)[:, None]
 with wave.open(sys.argv[1], 'wb') as w: w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((M * 32767).astype('<i2').tobytes())

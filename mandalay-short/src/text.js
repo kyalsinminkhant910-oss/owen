@@ -31,4 +31,11 @@ function pop(F, str, cx, y, s, size, col, t, o = {}) {
     comp(F, b, cx + (x - W / 2 - 5) * s, y + dy, { s, alpha: Math.min(1, tt / .08) * out });
   });
 }
-module.exports = { label, pop };
+// calm narration subtitles: words fade in with the voice, the current word glows
+const NS = 56 / 3, wrap = new Map();
+function say(F, text, t, dur, y = 250, s = 5) {
+  if (t < 0) return; const out = clamp(1 - (t - dur - .55) / .35); if (out <= 0) return;
+  if (!wrap.has(text)) { const g = createCanvas(8, 8).getContext('2d'); g.font = `${NS}px Pix`; const sp = g.measureText(' ').width, words = text.split(' '), tot = words.reduce((a, w) => a + w.length + (/[.,!?]$/.test(w) ? 6 : 1), 0); let k = 0; const L = [[]]; let w = 0; words.forEach(q => { const m = g.measureText(q).width; if (w + m > 166) { L.push([]); w = 0; } L[L.length - 1].push({ q, x: w, w: m, a: k / tot, b: (k + q.length + 1) / tot }); w += m + sp; k += q.length + (/[.,!?]$/.test(q) ? 6 : 1); }); wrap.set(text, L); }
+  wrap.get(text).forEach((l, j) => { const e = l[l.length - 1], W = e.x + e.w; for (const w of l) { const a = clamp((t - w.a * dur + .06) / .22); if (a <= 0) continue; const now = t >= w.a * dur && t < w.b * dur + .12; comp(F, label(w.q, NS, now ? '#ffc94a' : '#fff4dc', { r: 1, top: now ? '#ffe9a0' : '#ffffff' }), 540 + (w.x - W / 2 - 5) * s, y + j * 21 * s + (1 - outBack(a, 1)) * 14, { s, alpha: a * out }); } });
+}
+module.exports = { label, pop, say };

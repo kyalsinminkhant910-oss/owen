@@ -68,7 +68,7 @@ function s1(F, t) {
   L(F, bu, -30, 592 + Y * 1.2, { sway: y => Math.sin(t * 2 + y * .05) * 4 * (1 - y / 90) });
   petals(F, t, 26, PADAUK);
   cap(F, t, .25, 2.75, 'MANDALAY', null, 'မန္တလေး', { size: 34, ms: 6 });
-  cap(F, t, 3.15, 6.7, '60 seconds!', 'of silly Burmese adventure', 'မင်္ဂလာပါ', { hl: '60', ms: 6, size: 30, shl: 'silly' });
+  cap(F, t, 3.15, 6.7, 'Meet the crew!', 'silly hearts, old stories', 'မင်္ဂလာပါ', { hl: 'crew', ms: 6, size: 26, shl: 'old stories' });
 }
 // ---------- 2. 1857: royal procession ----------
 function s2(F, t) {
@@ -87,10 +87,10 @@ function s2(F, t) {
   }));
   const px = -30 - cx * .45; L(F, pal, px, 210);
   fx(F, b => { for (let i = 0; i < 4; i++) { const x = px + 424 + i * 29, y = 210 + 117 + (i % 3) * 24, h = Math.abs(Math.sin(t * 6 + i)); b.rect(x - 3, y - 12, 7, 8, [C('#3f86cf'), C('#d6453d'), C('#58a852'), C('#e08b20')][i]); b.ell(x, y - 16, 4, 4, C('#f0b077')); b.rect(x - 4, y - 21, 8, 3, C('#ff6f91')); b.rect(x - 3, y - 4, 2, 4, C('#b5653f')); b.rect(x + 2, y - 4, 2, 4, C('#b5653f')); b.cap(x + 3, y - 10, x + 9, y - 10 - h * 8, 1, 1, C('#f0b077')); b.rect(x + 7, y - 15 - h * 8, 6, 4, C('#5a5a7a')); } });
-  const gr = once('s2gr', () => mk(720, 170, b => { A.grass(b, 0, 720, 0, 30, 5, P('#3a5a40', '#5a8044', '#8aa84a', '#c8cf62', '#ffe88a'), [C('#ff8f5a'), C('#ffffff')]); for (let y = 26; y < 120; y++) for (let x = 0; x < 720; x++) { const e = y < 30 || y > 116, n = Math.sin(x * .03 + y * .4) * .06 + (hash(x >> 2, y >> 1) - .5) * .2; b.px(x, y, dith(P('#9a5a48', '#c98058', '#e8ab72', '#fbd096', '#ffe9bd'), e ? .25 : .62 + n - Math.abs(y - 72) / 260, x, y, .6)); } const r = rng(4); for (let i = 0; i < 46; i++) b.ball(r() * 720, 34 + r() * 80, 2 + r() * 3, 1.5 + r() * 2, P('#8a5a5a', '#c99a80', '#f3d9b0')); A.grass(b, 0, 720, 118, 170, 15, P('#2a3a3a', '#3a5a40', '#5a8044', '#8aa84a', '#c8cf62'), [C('#ff6f91'), PADAUK[0]]); }));
-  L(F, gr, -cx * 1 % 360, 484);
+  const gr = once('s2gr', () => mk(1000, 170, b => { A.grass(b, 0, 1000, 0, 30, 5, P('#3a5a40', '#5a8044', '#8aa84a', '#c8cf62', '#ffe88a'), [C('#ff8f5a'), C('#ffffff')]); for (let y = 26; y < 120; y++) for (let x = 0; x < 1000; x++) { const e = y < 30 || y > 116, n = Math.sin(x * .03 + y * .4) * .06 + (hash(x >> 2, y >> 1) - .5) * .2; b.px(x, y, dith(P('#9a5a48', '#c98058', '#e8ab72', '#fbd096', '#ffe9bd'), e ? .25 : .62 + n - Math.abs(y - 72) / 260, x, y, .6)); } const r = rng(4); for (let i = 0; i < 64; i++) b.ball(r() * 1000, 34 + r() * 80, 2 + r() * 3, 1.5 + r() * 2, P('#8a5a5a', '#c99a80', '#f3d9b0')); A.grass(b, 0, 1000, 118, 170, 15, P('#2a3a3a', '#3a5a40', '#5a8044', '#8aa84a', '#c8cf62'), [C('#ff6f91'), PADAUK[0]]); }));
+  L(F, gr, -cx, 484);
   // onlookers
-  for (let i = 0; i < 7; i++) { const x = 40 + i * 62 - cx * 1 + 40; if (x > -60 && x < 420) draw(F, human, { ...K.extra(i + 1), t: t + i, armL: [150 + Math.sin(t * 8 + i) * 18, 10], armR: i % 2 ? [140 - Math.sin(t * 8 + i) * 18, 10] : [14, 14], armsUp: true }, x, 518, { s: .72, air: 0 }); }
+  for (let i = 0; i < 14; i++) { const x = 80 + i * 62 - cx; if (x > -60 && x < 420) draw(F, human, { ...K.extra(i + 1), t: t + i, armL: [150 + Math.sin(t * 8 + i) * 18, 10], armR: i % 2 ? [140 - Math.sin(t * 8 + i) * 18, 10] : [14, 14], armsUp: true }, x, 518, { s: .72, air: 0 }); }
   const w = t * 5, tr = key(t, [[3.6, 0], [4.3, 1], [5.6, 1], [6.2, .2]]), ey = 584;
   // flag bearer
   draw(F, human, { ...cast.padauk, t, walk: w * 1.2, blink: blink(t), look: [.3, 0], mouth: 'cat', armR: [140, 20], armsUp: true, armL: [30 + Math.sin(w) * 10, 20], handR: b => { b.cap(0, 20, 0, -62, 1.4, 1.4, C('#7a4730')); b.shape(0, -62, 34, -36, (x, y) => { const f = Math.sin(x * .2 - t * 8) * 2.4; return y > -60 + f && y < -40 + f && x < 34 - Math.abs(y + 50 - f) * .5; }, (x, y, X, Y) => { const f = Math.sin(x * .2 - t * 8) * 2.4; return Math.abs(y + 58.5 - f) < 1 || Math.abs(y + 41.5 - f) < 1 ? GOLD[4] : dith(P('#8f2338', '#d6453d', '#ff6f4a'), .55 + Math.cos(x * .2 - t * 8) * .3, X, Y); }); b.ell(0, -63, 2.4, 2.4, GOLD[4]); } }, 44, 560, { w: 240, h: 230 });
@@ -114,15 +114,15 @@ function s3(F, t) {
   const cl = once('s3cl', () => [A.cloud(230, 80, 41, DAYC), A.cloud(150, 50, 47, DAYC), A.cloud(180, 60, 53, DAYC)]);
   L(F, cl[0], -60 - t * 5, 206); L(F, cl[1], 210 - t * 7, 176); L(F, cl[2], 190 - t * 4, 250);
   const cx = t * 46;
-  L(F, once('s3t', () => mk(520, 120, b => { for (let i = 0; i < 19; i++) b.blit(A.tree(84, 90, i + 130), i * 28 - 20, 20 + (i % 3) * 6); })), -20 - cx * .14, 304);
+  L(F, once('s3t', () => mk(560, 120, b => { for (let i = 0; i < 21; i++) b.blit(A.tree(84, 90, i + 130), i * 28 - 20, 20 + (i % 3) * 6); })), -20 - cx * .14, 304);
   L(F, once('s3g', () => mk(200, 220, b => A.stupa(b, 100, 216, 206, 150))), 96 - cx * .16, 186);
   const row = (k, s, n, gap) => once(k, () => mk(n * gap, Math.ceil(112 * s), b => { for (let i = 0; i < n; i++) A.shrine(b, gap * (i + .5), Math.ceil(110 * s), s); }));
-  const r1 = row('s3a', .62, 14, 38), r2 = row('s3b', .95, 10, 58), r3 = row('s3c', 1.42, 8, 92);
+  const r1 = row('s3a', .62, 18, 38), r2 = row('s3b', .95, 14, 58), r3 = row('s3c', 1.42, 13, 92);
   L(F, r1, -20 - cx * .3, 402 - 69); L(F, once('s3l1', () => mk(420, 40, b => A.grass(b, 0, 420, 0, 40, 8, LEAF.slice(1)))), -10, 400);
   L(F, r2, -30 - cx * .55, 440 - 104); L(F, once('s3l2', () => mk(420, 60, b => A.grass(b, 0, 420, 0, 60, 9, LEAF.slice(1), [C('#ffffff'), C('#ff8fb0')]))), -10, 436);
   L(F, r3, -50 - cx * .95, 492 - 156);
   const fl = once('s3f', () => mk(720, 160, b => { for (let y = 0; y < 160; y++) { const d = 1 + y / 40; for (let x = 0; x < 720; x++) { const c = Math.floor(x / 24), r = Math.floor(Math.sqrt(y) * 1.5), e = x % 24 === 0 || Math.floor(Math.sqrt(y + 1) * 1.5) !== r; b.px(x, y, dith(P('#8a86b0', '#b7b4d3', '#dcdaea', '#f5f2f5', '#ffffff'), ((c + r) & 1 ? .82 : .58) - (e ? .22 : 0) - (y < 4 ? .3 : 0) + (hash(x, y) - .5) * .05, x, y, .5)); } } }));
-  L(F, fl, -(cx * 1.15 % 360), 490);
+  L(F, fl, -(cx * 1.15 % 336), 490);
   birds(F, t, 6, 90, 190, C('#ffffff'));
   const w = t * 6.5, tow = Math.sin(t * 2.6) * .1 + Math.sin(t * 5.1) * .03, tip = ss(t, 5.3, 6.3) * 0;
   // Shwe Yoe dusts, Padauk points
@@ -216,7 +216,7 @@ function s5(F, t) {
   draw(F, human, { ...cast.shwe, t, tilt: Math.sin(t * 2) * .08, look: [0, -.4], eye: t > 3.8 ? 'wow' : 'derp', armL: [30, 80], armR: [40, 100], armsUp: true, handR: candle }, 58, 556, { h: 230, fin: NIGHT });
   draw(F, human, { ...cast.padauk, t, blink: blink(t), look: t > 3.4 ? [-.7, -1] : [-.2, 0], eye: t > 3.7 && t < 5.2 ? 'wow' : 'big', mouth: t > 3.7 ? 'o' : 'smile', armL: t > 3.7 ? [140 + Math.sin(t * 9) * 10, 10] : [35, 90], armR: [35, 90], armsUp: true, handR: candle }, 312, 562, { fin: NIGHT });
   // Ko Pauk is carried off by his lantern
-  const lift = key(t, [[2.9, 0], [3.4, 6], [8.2, 180]], k => k), kick = lift > 1 ? 1 : 0, kx = 186 + Math.sin(t * 1.6) * 12 * kick, ky = 570 - lift;
+  const lift = key(t, [[2.9, 0], [8.6, 178]], k => k * k * (3 - 2 * k)) + (t > 8.6 ? Math.sin((t - 8.6) * 1.4) * 4 : 0), kick = lift > 1 ? 1 : 0, kx = 186 + Math.sin(t * 1.6) * 12 * kick, ky = 570 - lift;
   glow(F, kx + 4, ky - 146, 74, C('#ff9a3c'), .5);
   draw(F, human, { ...cast.pauk, t, look: kick ? [0, 1] : [0, -.8], blink: kick ? 0 : blink(t, 2), eye: kick ? 'wow' : 'big', mouth: kick ? 'wavy' : 'tooth', feet: kick ? [Math.max(0, Math.sin(t * 16)) * 11, Math.max(0, -Math.sin(t * 16)) * 11] : 0, reach: 1.75, armL: [150, 24], armR: [150, 24], lean: Math.sin(t * 2.6) * .13 * kick, tilt: Math.sin(t * 2.6 - .6) * .1 * kick, backHand: b => { b.push(); b.tr(0, -74 + Math.sin(t * 2) * 1.5); b.shape(-32, -44, 32, 36, (a, c) => { const w = c < -6 ? Math.sqrt(Math.max(0, 1 - ((c + 6) / 37) ** 2)) * 31 : 31 - (c + 6) * .3; return Math.abs(a) < w; }, (a, c, X, Y) => { const r = Math.abs(((a / 12) % 1)) < .1; const m = Math.hypot(a, (c + 4)); return m < 11 && m > 8 ? C('#d83a3a') : m < 5 ? C('#d83a3a') : dith(LP[2], .55 + c * .009 - Math.abs(a) * .009 - (r ? .14 : 0) + Math.sin(t * 13) * .02, X, Y); }); b.rect(-20, 34, 40, 3, C('#7a3020')); b.ell(0, 33 + Math.sin(t * 14), 5, 7, C('#ffffff')); b.pop(); } }, kx, ky, { w: 220, h: 260, air: lift, oy: 236, fin: { ...NIGHT, tintK: .28 } });
   // Chin-Chin tries to hold on
@@ -258,7 +258,7 @@ function s6(F, t) {
   const p2 = outBack(clamp((t - 2) / .5)); draw(F, human, { ...cast.padauk, t, blink: blink(t, .7), look: [.6, -.3], mouth: 'cat', armR: [120, 30], armsUp: true, armL: [20, 20], handR: b => { b.rot(.4); b.rect(-15, -30, 30, 20, C('#ffffff')); b.rect(-13, -28, 26, 16, C('#d83a3a')); b.rect(-9, -22, 5, 5, WAT[0]); b.rect(-1, -24, 10, 2, WAT[0]); b.rect(-1, -20, 10, 2, WAT[0]); } }, 34, 660 - p2 * 72, { shadow: 0 });
   // ticker
   const tk = once('s6tk', () => mk(360, 34, b => { b.rect(0, 0, 360, 34, C('#2a1430')); b.rect(0, 2, 360, 30, C('#c62f4a')); b.rect(0, 2, 360, 3, C('#ff6f7a')); })); L(F, tk, 0, 588);
-  const tt = T.label('MAHAMUNI PAGODA REPAIRS CONTINUE   *   ARTISTS HELP SAVE HERITAGE   *   KO PAUK LOST HIS SANDAL AGAIN   *   ', 56 / 3, '#ffffff', { flat: 1 }); for (let i = 0; i < 2; i++) comp(F, tt, 330 - t * 190 + i * tt.w * 4, 588 * 3 - 6, { s: 4 }); fx(F, b => { b.rect(0, 588, 74, 34, C('#ffd34f')); b.rect(74, 588, 3, 34, C('#2a1430')); }); const nw = T.label('NEWS', 56 / 3, '#2a1430', { flat: 1 }); comp(F, nw, 26, 588 * 3 - 6, { s: 4 });
+  const tt = T.label('MAHAMUNI PAGODA REPAIRS CONTINUE   *   ARTISTS HELP SAVE HERITAGE   *   THANK YOU TO EVERY HELPER   *   ', 56 / 3, '#ffffff', { flat: 1 }); for (let i = 0; i < 3; i++) comp(F, tt, 330 - t * 190 + i * tt.w * 4, 588 * 3 - 6, { s: 4 }); fx(F, b => { b.rect(0, 588, 74, 34, C('#ffd34f')); b.rect(74, 588, 3, 34, C('#2a1430')); }); const nw = T.label('NEWS', 56 / 3, '#2a1430', { flat: 1 }); comp(F, nw, 26, 588 * 3 - 6, { s: 4 });
   cap(F, t, .6, 3.4, 'Chin-Chin NEWS', 'reporting very seriously', null, { size: 24, y: 250, hl: 'NEWS', gap: 170 });
   cap(F, t, 3.6, 6.8, 'Mahamuni', 'Pagoda repairs after the 2025 quake', null, { size: 32, y: 235, shl: 'repairs' });
 }
@@ -325,4 +325,52 @@ function s8(F, t) {
   cap(F, t, .6, 3.6, 'Which one', 'was your favourite? Tell us!', null, { size: 32, y: 250, shl: 'favourite?' });
   cap(F, t, 3.8, 7.6, 'Follow us!', 'more Mandalay stories soon', 'တာ့တာ', { size: 30, hl: 'Follow', shl: 'Mandalay' });
 }
-module.exports = { list: [s1, s2, s3, s4, s5, s6, s7, s8], fx, L, mk, once, WAT };
+// ---------- Thiri ----------
+const TH = require('./thiri'), { VOICE } = require('./script');
+const DUSK = { outline: TH.INK, rim: C('#ffd9a0'), tint: C('#ffd8e0'), tintK: .18 };
+function s0(F, t) {
+  L(F, once('s0sky', () => { const b = A.sky([[0, '#17184a'], [.22, '#3a2a72'], [.42, '#8a4290'], [.56, '#dc6a7e'], [.66, '#ffab74'], [1, '#ffd79a']]); const r = rng(77); for (let i = 0; i < 120; i++) { const x = r() * 360 | 0, y = Math.pow(r(), 1.6) * 230 | 0; b.px(x, y, r() > .5 ? C('#ffffff') : C('#c8b8ff')); } return b; }), 0, 0);
+  fx(F, b => { for (let i = 0; i < 12; i++) if (Math.sin(t * 2 + i * 1.9) > .4) sparkle(b, hash(i, 31) * 360, 20 + hash(i, 32) * 170, 2, C('#e8e4ff')); });
+  const SC = P('#5a2f7e', '#94487f', '#d06a80', '#ff9d7a', '#ffd0a0'), cl = once('s0cl', () => [A.cloud(210, 46, 201, SC), A.cloud(160, 36, 207, SC)]); L(F, cl[0], -50 + t * 3, 250); L(F, cl[1], 210 + t * 2.4, 286);
+  glow(F, 180, 372, 170, C('#ffb06a'), .5);
+  L(F, once('s0h', () => mk(440, 200, b => { const HP = P('#3a2a62', '#543672', '#774a80', '#a0647f'); b.shape(150, 10, 440, 200, (x, y) => y > 190 - 130 * Math.exp(-(((x - 300) / 78) ** 2)) + 3 * Math.sin(x * .4), (x, y, X, Y) => dith(HP, .85 - (y - 60) / 200 + (hash(X >> 2, Y >> 2) - .5) * .25, X, Y)); for (const [x, y, h, w] of [[300, 64, 40, 28], [276, 78, 22, 15], [326, 78, 24, 16], [346, 100, 16, 11]]) A.stupa(b, x, y, h, w, P('#5a2a4e', '#8e4a5a', '#c87a5a', '#ffb05a', '#ffdf8a', '#fff6cc')); A.wall(b, 0, 440, 196, 30, P('#2a1230', '#4a1c3a', '#742c44', '#9c4048', '#c8605a')); for (const [x, n, w] of [[60, 3, 46], [180, 5, 70], [396, 3, 46]]) A.pyatthat(b, x, 170, w, n, { wh: 10, roof: P('#3a1430', '#5e2038', '#8a3340', '#b04c48'), wall: P('#3a1430', '#5e2038', '#8a3340'), trim: P('#5a2a2e', '#8e4a34', '#c87a3a', '#ffb05a', '#ffd98a', '#fff6cc') }); })), -40 - t * .8, 220);
+  water(F, 414, 520, t, C('#d8788a'), C('#3a2a72'), .22, C('#ffe6b0'), 1.1);
+  fx(F, b => { for (let i = 0; i < 13; i++) { const x = (i * 61 % 380) - 8 + Math.sin(t * .8 + i) * 2, y = 440 + (i * 23 % 66), s = .7 + (y - 440) / 90; b.ell(x, y, 11 * s, 3.4 * s, C('#1c5a5a')); b.ell(x - 1, y - .8, 9 * s, 2.2 * s, C('#3f9a78')); if (i % 2) { for (let k = -2; k <= 2; k++) b.poly([[x + k * 1.5 * s, y], [x + k * 3.4 * s, y - (10 - Math.abs(k) * 2) * s], [x + k * 4.6 * s, y - (3 + Math.abs(k)) * s]], k % 2 ? C('#ffc2d2') : C('#ff94b0')); b.ell(x, y - 3 * s, 1.8 * s, 1.6 * s, C('#ffe08a')); } } });
+  // pavilion floor, railing, pillars
+  L(F, once('s0fl', () => mk(360, 170, b => { for (let y = 26; y < 170; y++) { const d = 1 + (y - 26) / 60; for (let x = 0; x < 360; x++) { const u = (x - 180) / d, k = Math.floor(u / 26), e = ((u / 26) - k) < .04; b.px(x, y, dith(A.TEAK, .66 - (e ? .35 : 0) + (hash(k, 3) - .5) * .16 + (hash(Math.floor(u / 2), k * 9 + (y >> 4)) - .5) * .12 - Math.abs(x - 180) / 700, x, y, .5)); } }
+    b.shape(20, 66, 340, 160, (x, y) => ((x - 180) / 152) ** 2 + ((y - 112) / 43) ** 2 < 1, (x, y, X, Y) => { const r = Math.sqrt(((x - 180) / 152) ** 2 + ((y - 112) / 43) ** 2), a = Math.atan2((y - 112) / 43, (x - 180) / 152); if (r > .94) return GOLD[X & 1 ? 4 : 2]; if (r > .8) return Math.sin(a * 40) > 0 ? C('#12605a') : GOLD[4]; if (r > .75) return GOLD[3]; return dith(P('#4a0f2c', '#7a1b3e', '#a82c50'), .5 + .3 * Math.sin(a * 12) * Math.sin(r * 14), X, Y); });
+    b.rect(0, 4, 360, 4, A.TEAK[4]); b.rect(0, 26, 360, 4, A.TEAK[4]); for (let i = 0; i < 37; i++) { const x = i * 10; b.rect(x, 8, 3, 18, A.TEAK[i % 2 ? 3 : 2]); b.ell(x + 1.5, 17, 3, 3, A.TEAK[4]); } })), 0, 470);
+  const tr = once('s0tr', () => mk(360, 210, b => { b.curve(-10, 60, 60, 30, 150, 46, 9, 3, TRUNK[1]); b.curve(370, 40, 310, 20, 236, 40, 8, 3, TRUNK[1]); const p = P('#1a1a3e', '#24344e', '#33584e', '#5a8450', '#a0b45a', '#ffe08a'); for (const [x, y, r, s] of [[20, 40, 52, 1], [84, 22, 44, 2], [140, 30, 30, 3], [340, 30, 52, 4], [280, 18, 42, 5], [226, 22, 26, 6], [6, 110, 34, 7], [356, 96, 34, 8]]) A.foliage(b, x, y, r, r * .74, 400 + s, p, PADAUK); })); L(F, tr, 0, -14, { sway: y => Math.sin(t * 1.2 + y * .02) * 5 * (y / 210) });
+  L(F, once('s0pl', () => mk(360, 640, b => { for (const x of [16, 344]) { b.rect(x - 11, 0, 22, 560, (a, y, X, Y) => { const v = (y + a * .5) % 46; return v < 3 ? GOLD[3] : dith(P('#3a0c18', '#6e1a22', '#a83028', '#d95a38'), .66 - (a - x) / 26, X, Y); }); b.rect(x - 15, 548, 30, 12, GOLD[3]); b.rect(x - 15, 548, 30, 3, GOLD[5]); } })), 0, 0);
+  for (const x of [66, 294]) { glow(F, x, 268, 60, C('#ff9a3c'), .5 + Math.sin(t * 9 + x) * .04); fx(F, b => { b.push(); b.tr(x, 200); b.rot(Math.sin(t * 1.3 + x) * .06); b.line(0, -220, 0, 48, C('#2a1a3a')); A.lantern(b, 0, 68, 17, P('#a03a20', '#e8662a', '#ff9a3c', '#ffd070', '#fff3c0')); b.pop(); }); }
+  const id = t < 5.75 ? 'p1' : 'p2', t0 = id === 'p1' ? 1.0 : 6.1, tk = TH.talk(id, t - t0), pl = t < 1 || (t > 5.3 && t < 6.2) || t > 10 ? 1 : .35, hx = Math.sin(t * 4) * 4;
+  draw(F, TH.thiri, { t, seated: true, talk: tk, blink: blink(t, .6), look: [key(t, [[0, -.5], [1.1, 0], [5.6, 0], [6, .5], [7.4, .4], [8, 0]]), key(t, [[0, .8], [1, 0]])], soft: t < 1 || t > 6, tilt: key(t, [[0, .1], [1.2, -.02], [6, .06], [8.4, -.03]]), prop: (b, q) => { b.push(); b.tr(4, -16); TH.harp(b, q, pl); b.pop(); }, handL: { x: -36, y: -30, pose: 'grip', wrist: .5 }, handR: { x: 14 + hx, y: -23 + Math.abs(Math.sin(t * 4)) * 3, pose: 'grip', wrist: .5 } }, 180, 586, { s: 1.62, w: 360, h: 340, oy: 262, shadow: 0, fin: DUSK });
+  fx(F, b => { for (const x of [44, 316]) { b.ball(x, 610, 13, 7, GOLD); b.rect(x - 12, 604, 24, 3, GOLD[5]); b.ell(x, 598 + Math.sin(t * 11 + x) * .7, 2.6, 6, C('#ffb52e')); b.ell(x, 600, 1.4, 3, C('#ffffff')); } for (let i = 0; i < 9; i++) { const q = (t * .32 + i / 9) % 1, x = 150 + i * 9 + Math.sin(t + i) * 12 - q * 40, y = 540 - q * 200; if (q > .05) b.push().tr(x, y).ell(0, 3, 2.6, 2, C('#ffe9a0', 230 * (1 - q))).rect(1.6, -6, 1.2, 9, C('#ffe9a0', 230 * (1 - q))).pop(); } }); for (const x of [44, 316]) glow(F, x, 600, 46, C('#ff9a3c'), .5);
+  petals(F, t, 22, PADAUK, 51, 10);
+  T.pop(F, 'မန္တလေး', 540, 150, 4, 28, '#ffc845', t - .15, { out: .75, top: '#fff0a0' });
+  T.say(F, VOICE[id], t - t0, TH.dur(id), 235);
+  if (t > 1.6 && t < 5.6) { const k = outBack(clamp((t - 1.6) / .5), 1.2) * clamp((5.6 - t) / .3), b = T.label('Thiri, 20  -  storyteller', 56 / 3, '#3a1020', { flat: 1 }), w = Math.max(8, Math.round((b.w * 4 / 3 + 16) * k)); fx(F, q => { q.rect(180 - w / 2, 186, w, 27, GOLD[2]); q.rect(180 - w / 2 + 2, 188, Math.max(0, w - 4), 23, C('#ffe9b0')); }); if (k > .9) comp(F, b, 540 - b.w * 2 + 2, 532, { s: 4 }); }
+}
+// each comic scene ends with Thiri stepping in to say what it means
+const lamp = b => { b.push(); b.tr(2, -32); b.ball(0, 6, 13, 7, GOLD); b.rect(-13, 1, 26, 2.4, GOLD[5]); b.ell(0, -3, 3, 7, C('#ffb52e')); b.ell(0, -1, 1.6, 3.6, C('#ffffff')); b.pop(); };
+const leafbook = b => { b.push(); b.tr(4, -26); b.rot(-.08); for (let i = 0; i < 4; i++) { b.rect(-30, -5 + i * 3.4, 60, 3, i % 2 ? C('#e8c98a') : C('#fbe9b6')); } b.rect(-30, -8, 60, 4, C('#a82c50')); b.rect(-30, -8, 60, 1, GOLD[5]); b.rect(-16, -8, 2, 17, GOLD[4]); b.rect(14, -8, 2, 17, GOLD[4]); b.pop(); };
+const bowl = (b, t) => { b.push(); b.tr(2, -28); b.shape(-19, -8, 19, 13, (x, y) => y > -7 && (x / 18) ** 2 + ((y + 7) / 18) ** 2 < 1, (x, y, X, Y) => dith(P('#5d6a8a', '#9fb0c8', '#dbe6f0', '#ffffff'), .6 - x / 36 + (Math.sin(x * .8) * Math.cos(y) > .5 ? .2 : 0), X, Y)); b.rect(-19, -9, 38, 3, C('#ffffff')); for (let i = 0; i < 5; i++) { b.curve(-6 + i * 3, -9, -8 + i * 4, -18, -12 + i * 6 + Math.sin(t * 2 + i), -26, .8, .6, LEAF[2]); b.ell(-12 + i * 6 + Math.sin(t * 2 + i), -27, 3, 2.6, C('#ffd53d')); } b.pop(); };
+const brush = b => { b.push(); b.tr(26, -48); b.rot(.35); b.cap(0, 14, 0, -10, 1.2, 1.2, TEAK[4]); b.cap(0, -10, 0, -14, 1.8, 1.8, GOLD[4]); b.cap(0, -15, 0, -21, 2.4, .6, C('#d95a38')); b.pop(); };
+const HEART = { handL: { x: -22, y: 4, pose: 'grip' }, handR: { x: 2, y: -36, pose: 'grip', wrist: .4 } };
+const POSE = [null,
+  t => ({ handL: { x: -24, y: 2, pose: 'grip' }, handR: { x: 48, y: -40 + Math.sin(t * 1.6) * 2, pose: 'open', wrist: 1.1 }, look: [.6, 0] }),
+  () => HEART, () => ({ front: leafbook, handL: { x: -25, y: -15, pose: 'grip', wrist: -.6 }, handR: { x: 31, y: -17, pose: 'grip', wrist: .6 }, dn: 1 }),
+  () => ({ front: bowl, handL: { x: -17, y: -16, pose: 'grip', wrist: -.5 }, handR: { x: 20, y: -16, pose: 'grip', wrist: .5 } }),
+  () => ({ front: lamp, handL: { x: -9, y: -20, pose: 'grip', wrist: -.6 }, handR: { x: 14, y: -20, pose: 'grip', wrist: .6 }, dn: 1, lamp: 1 }),
+  () => ({ prop: brush, handL: { x: -24, y: 2, pose: 'grip' }, handR: { x: 27, y: -44, pose: 'grip' } }),
+  t => ({ handL: { x: -24, y: 2, pose: 'grip' }, handR: t < 1.7 ? { x: 9, y: -61, pose: 'point', wrist: .15 } : { x: 46, y: -42, pose: 'open', wrist: 1.1 } }),
+  t => t < 2.6 ? { handL: { x: -24, y: 2, pose: 'grip' }, handR: { x: 48, y: -38, pose: 'open', wrist: 1.1 }, look: [.7, 0] } : HEART];
+function narrate(F, i, t) { // t = seconds since she starts speaking
+  const id = 's' + i, d = TH.dur(id), k = ss(t, -.75, 0) * (1 - ss(t, d + .75, d + 1.45)); if (k <= 0) return;
+  E.grade(F, C(i === 5 ? '#0c0b2e' : '#2a1440'), .42 * k); for (const [a, c] of [[0, 1]]) glow(F, 110, 470, 190, C('#ff9a5a'), .2 * k);
+  const q = POSE[i](t), x = lerp(-90, 112, k);
+  if (q.lamp) glow(F, x + 4, 552, 90, C('#ffb04a'), .55 * k);
+  draw(F, TH.thiri, { t: t + 3, talk: TH.talk(id, t), blink: blink(t + 3, .5), look: q.look || [key(t, [[0, .5], [.8, 0]]), q.dn ? key(t, [[0, .9], [1, 0], [d - 1.2, 0], [d - .4, .7]]) : 0], soft: t > d * .5, tilt: key(t, [[0, .06], [1, -.03], [d * .6, .05], [d, 0]]), lean: (1 - k) * -.08, ...q }, x, 612, { s: 1.72, w: 300, h: 420, oy: 262, shadow: 0, fin: { outline: TH.INK, rim: C('#ffe0a8'), rimDir: 1 } });
+  T.say(F, VOICE[id], t, d, 245);
+}
+module.exports = { list: [s0, s1, s2, s3, s4, s5, s6, s7, s8], narrate, fx, L, mk, once, WAT };
