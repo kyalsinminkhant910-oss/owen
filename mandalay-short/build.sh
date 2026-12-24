@@ -10,6 +10,6 @@ seq 0 $((N-1)) | xargs -P"$J" -I{} bash -euo pipefail -c 'chunk {}'
 for ((i=0;i<N;i++)); do printf "file 'c%02d.mkv'\n" "$i"; done > tmp/list.txt
 [ -n "${CHUNKS_ONLY:-}" ] && exit 0
 python3 audio.py tmp/audio.wav
-ffmpeg -y -loglevel error -f concat -safe 0 -i tmp/list.txt -i tmp/audio.wav -vf "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p" -af "loudnorm=I=-14:TP=-1.5:LRA=11" -ar 48000 \
+ffmpeg -y -loglevel error -f concat -safe 0 -i tmp/list.txt -i tmp/audio.wav -vf "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p" -af "volume=-2.0dB,alimiter=limit=0.84:level=false" -ar 48000 \
   -c:v libx264 -preset veryfast -crf "${CRF:-20}" -maxrate 22M -bufsize 44M -profile:v high -g 120 -colorspace bt709 -color_primaries bt709 -color_trc bt709 -c:a aac -b:a 192k -t 112 -movflags +faststart mandalay-short.mp4
 ls -la mandalay-short.mp4
