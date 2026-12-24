@@ -1,9 +1,9 @@
 """Original soundtrack: a small synthesised hsaing-waing (Burmese percussion ensemble) plus SFX."""
-import sys, wave
+import sys, wave, json, subprocess
 import numpy as np
-SR = 44100; NEW = [11.2, 23, 35.5, 47.5, 61, 73.5, 85.5, 98, 112]; OLD = [0, 7, 14.5, 21.5, 30.5, 38, 45, 52.5, 60]
-NARR = [6.7, 6.9, 6.9, 8.4, 7.4, 6.9, 7.4, 6.9]; CUT = [11] + NEW[1:]  # keep in step with src/render.js
-DUR = 112.0; N = int(SR * DUR); BPM = 120; B = 60 / BPM
+SR = 44100; TM = json.loads(subprocess.check_output(['node', 'src/timing.js'])); AT, LEN = TM['at'], TM['len']  # the cut follows the voice
+CUT = TM['CUT'][1:]; NEW = [CUT[0] + .2] + CUT[1:]; OLD = [0, 7, 14.5, 21.5, 30.5, 38, 45, 52.5, 60]
+DUR = TM['DUR']; N = int(SR * DUR); BPM = 120; B = 60 / BPM; SNAP = AT['h1'] + LEN['h1'] * .8; HIT = SNAP + .5; ASK = AT['h2'] - .22
 L = np.zeros(N + SR * 4); R = np.zeros_like(L); FX = np.zeros_like(L)
 rnd = np.random.default_rng(7)
 def tt(d): return np.arange(int(SR * d)) / SR
@@ -49,13 +49,14 @@ ROOT = [48, 45, 41, 43]  # C Am F G
 MEL = [[7,None,8,9, 10,None,9,8],[7,8,7,5, 4,None,5,None],[5,None,7,8, 9,8,7,5],[7,None,None,8, 7,5,4,2],
        [10,None,10,9, 10,12,10,9],[8,None,7,8, 9,None,7,None],[5,7,8,7, 9,8,7,5],[7,None,5,4, 5,None,None,None]]
 #          start end  style
-VO = {'p1': 1.0, 'p2': 6.1, **{f's{i+1}': CUT[i] + NARR[i] for i in range(8)}}
-SECT = [(CUT[i] + NARR[i] - .6, CUT[i+1] - .1, 'tale') for i in range(8)] + [(0,11,'tale'),(11,13,'fall')] + [(CUT[i], CUT[i+1], s) for i, s in enumerate(['main','royal','plucky','party','night','news','sneak','finale'])]
+VO = {k: AT[k] for k in TM['voiced']}
+SECT = [(AT[f's{i+1}b'] - .6, CUT[i+1] - .1, 'tale') for i in range(7)] + [(0, SNAP, 'party'), (SNAP, ASK, 'hush'), (ASK, CUT[0], 'tale'), (CUT[0], CUT[0] + 1, 'fall'), (CUT[8], DUR, 'tale')] + [(CUT[i], CUT[i+1], s) for i, s in enumerate(['main','royal','plucky','party','night','news','sneak','finale'])]
 def style(t): return next((s for a, b, s in SECT if a <= t < b), 'finale')
 for e in range(int(DUR / (B/2))):  # eighth notes, .25s
     t = e * B / 2; st = style(t); bar = int(t // 2); pos = e % 8; n = MEL[bar % 8][pos]; root = ROOT[bar % 4]; sw = 0.0
+    if st == 'hush': continue
     if st == 'fall':
-        if e % 2 == 0: add(harp(deg(14 - (e - 44))), t, .35, .2, .5)
+        if e % 2 == 0: add(harp(deg(14 - (e - CUT[0] * 4))), t, .35, .2, .5)
         add(shaker(.6), t, .3, .4); continue
     beat = pos % 2 == 0
     if st == 'tale':  # just Thiri's harp, a breath of pad, and one low gong
@@ -100,7 +101,7 @@ for e in range(int(DUR / (B/2))):  # eighth notes, .25s
         if pos in (0, 3, 6): add(drum(98), t, .55); add(bass(root, .3), t, .5, 0, 0)
     elif st == 'sneak':
         sn = [0, None, 3, None, 2, None, 0, 1][pos]
-        if t < 89:
+        if t < CUT[6] + 3.5:
             if sn is not None: add(pattala(57 + [0, 2, 3, 7][sn], .8), t, .5, .2*(-1)**e, .35)
             if beat: add(bass(45 if pos < 4 else 40, .14), t, .55, 0, 0)
             if pos in (3, 7): add(wa(.7), t, .3, .4)
@@ -121,7 +122,7 @@ def splash(d=1.0, v=1):
         p = rnd.uniform(0, d*.8); b = sweep(rnd.uniform(500, 1400), rnd.uniform(1500, 3000), .05); i = int(p*SR); x[i:i+len(b)] += b[:len(x)-i] * .25 * (1-p/d)
     return x * v
 def remap(x):  # sounds were timed to the first cut; follow their scene, or the cut they belong to
-    i = max(k for k in range(8) if OLD[k] <= x); return CUT[i+1] + x - OLD[i+1] if x > OLD[i+1] - 1.35 else NEW[i] + x - OLD[i]
+    i = max(k for k in range(8) if OLD[k] <= x); y = NEW[i] + x - OLD[i]; return CUT[i+1] + x - OLD[i+1] if x > OLD[i+1] - 1.35 else y if y < CUT[i+1] - .8 else -1  # -1: the shorter scene has moved on
 pop = lambda f=500: sweep(f, f*2.2, .07)
 def babble(t0, n, base, g=.16, pan=0, rate=.085):  # gibberish character voices
     t0 = remap(t0)
@@ -130,7 +131,12 @@ def babble(t0, n, base, g=.16, pan=0, rate=.085):  # gibberish character voices
         d = rate*.85; t = tt(d); f = base * 2 ** (rnd.choice([-3, 0, 2, 4, 7]) / 12) * (1 + .1*np.sin(np.pi*t/d)); ph = 2*np.pi*np.cumsum(f)/SR; fm = rnd.uniform(500, 1300)
         x = np.tanh(2.2*np.sin(ph) + .8*np.sin(2*ph)); x = bp(x, fm*.5, fm*2.4) * np.sin(np.pi*t/d)**.6; add(x, t0 + i*rate, g*2.2, pan, .1)
 S = lambda x, t, g=.5, p=0, w=.25: add(x, remap(t), g, p, w)
-add(whoosh(1.3, 300, 4500), 10.35, .45); add(gong(36), .05, .35, 0, .6)
+# hook: heave, heave, snap, splat, and a sudden hush
+def creak(d=.3): t = tt(d); return np.tanh(3 * np.sin(2*np.pi*np.cumsum(150 + 60*t/d + 25*np.sin(2*np.pi*31*t))/SR)) * np.sin(np.pi*t/d) * .5
+for q in np.arange(.1, SNAP - .2, 2*np.pi/9): add(creak(), q, .28, -.5, .15); add(drum(92, 1), q, .5, 0, .2); add(sweep(330, 520, .24), q + .02, .16, -.6, .2)
+add(sweep(1900, 300, .16), SNAP, .4); add(whoosh(.5, 500, 6000), SNAP, .7); add(sweep(400, 1700, .5, tri=True), SNAP, .14)
+add(drum(62, 1.3, .32), HIT, 1.1); add(boing(.6, 150), HIT, .7); add(gong(43), HIT, .3, 0, .4); add(sweep(900, 260, .7), HIT + .2, .16)
+add(gong(36), ASK, .5, 0, .7); add(whoosh(1.3, 300, 4500), CUT[0] - .65, .45); add(whoosh(1.3, 300, 4500), CUT[8] - .65, .3)
 S(sweep(1500, 330, 1.85, tri=True), .05, .13); S(whoosh(1.9, 200, 1500), 0, .22)
 S(drum(70, 1.2, .3), 1.95, .8); S(boing(), 1.97, .5); S(gong(43), 1.95, .4); S(whoosh(.5, 800, 5000), 2.4, .2, .4); S(pop(420), 2.5, .4, .4); S(boing(.35, 230), 3.1, .35, .4)
 for i in range(4): S(pop(330 + 40*i), 3.0 + i*.29, .22, -.4)
@@ -180,7 +186,7 @@ act = np.convolve(np.abs(vo[::441]), np.ones(45) / 45, 'same'); act = np.clip(ac
 duck = np.interp(np.arange(len(L)), np.arange(len(act)) * 441, 1 - .9 * act); rv = conv(vo, irL) * .012; norm = np.percentile(np.abs(np.stack([L[:N], R[:N]])), 99.7)
 L = L / norm * .62 * duck; R = R / norm * .62 * duck
 for k, at in VO.items():  # speech-to-background level, in dB
-    a, b = int(at * SR), int((at + 3.4) * SR); print(k, round(20 * np.log10(np.sqrt(np.mean((vo[a:b] * 1.8) ** 2)) / np.sqrt(np.mean((L[a:b] ** 2 + R[a:b] ** 2) / 2))), 1), end='  ')
+    a, b = int(at * SR), int((at + LEN[k]) * SR); print(k, round(20 * np.log10(np.sqrt(np.mean((vo[a:b] * 1.8) ** 2)) / np.sqrt(np.mean((L[a:b] ** 2 + R[a:b] ** 2) / 2))), 1), end='  ')
 L += vo * 1.8 + rv; R += vo * 1.8 + conv(vo, irR) * .012
 # wrap the tail onto the start so the short loops cleanly
 for c in (L, R): c[:SR*2] += c[N:N+SR*2] * np.linspace(.6, 0, SR*2)

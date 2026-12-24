@@ -1,12 +1,12 @@
 // Thiri, 20, the storyteller. Taller, calmer proportions than the comic cast. Origin = waist.
 'use strict';
 const fs = require('fs'), path = require('path');
-const { C, P, mix, dith, clamp, lerp, smooth, Buf, comp, S, ss } = require('./engine'), { GOLD } = require('./art'), { VOICE } = require('./script');
+const { C, P, mix, dith, clamp, lerp, smooth, Buf, comp, S, ss } = require('./engine'), { GOLD } = require('./art'), TM = require('./timing');
 const SK = P('#8a4a35', '#bd7350', '#e0a070', '#f2bd8c', '#fbd6a8'), HAIR = P('#0f0a18', '#1d1326', '#33213c', '#54395c'), INK = C('#24112c');
 const SILK = P('#a58f98', '#d6c3bd', '#f1e5d6', '#fdf7ea', '#ffffff'), JADE = P('#0c3b40', '#12605a', '#1c8a78', '#43b397'), WINE = P('#4a0f2c', '#7a1b3e', '#a82c50', '#cf5068'), ROSE = P('#b0567a', '#dc7f9a', '#f5a9b4', '#ffd2d0');
 
 // voice envelopes, one value per video frame
-const env = {}; for (const k in VOICE) { const b = fs.readFileSync(path.join(__dirname, '../voice', k + '.wav')), n = (b.length - 44) / 2, a = []; for (let i = 0; i < n; i += 400) { let s = 0, m = 0; for (let j = i; j < Math.min(n, i + 400); j++) { s += (b.readInt16LE(44 + j * 2) / 32768) ** 2; m++; } a.push(Math.sqrt(s / m)); } env[k] = a; }
+const env = {}; for (const k in TM.len) { if (!TM.has(k)) { env[k] = Array.from({ length: Math.round(TM.len[k] * 60) }, (_, i) => .09 * Math.abs(Math.sin(i * .21) * Math.sin(i * .067 + 1))); continue; } const b = fs.readFileSync(path.join(__dirname, '../voice', k + '.wav')), n = (b.length - 44) / 2, a = []; for (let i = 0; i < n; i += 400) { let s = 0, m = 0; for (let j = i; j < Math.min(n, i + 400); j++) { s += (b.readInt16LE(44 + j * 2) / 32768) ** 2; m++; } a.push(Math.sqrt(s / m)); } env[k] = a; }
 const dur = k => env[k].length / 60;
 const talk = (k, t) => { const a = env[k], i = Math.floor(t * 60); if (i < 0 || i >= a.length) return 0; let s = 0; for (let j = -3; j <= 3; j++) s += a[clamp(i + j, 0, a.length - 1)]; return clamp(s / 7 * 9); };
 

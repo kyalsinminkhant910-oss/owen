@@ -38,4 +38,12 @@ function say(F, text, t, dur, y = 250, s = 5) {
   if (!wrap.has(text)) { const g = createCanvas(8, 8).getContext('2d'); g.font = `${NS}px Pix`; const sp = g.measureText(' ').width, words = text.split(' '), tot = words.reduce((a, w) => a + w.length + (/[.,!?]$/.test(w) ? 6 : 1), 0); let k = 0; const L = [[]]; let w = 0; words.forEach(q => { const m = g.measureText(q).width; if (w + m > 166) { L.push([]); w = 0; } L[L.length - 1].push({ q, x: w, w: m, a: k / tot, b: (k + q.length + 1) / tot }); w += m + sp; k += q.length + (/[.,!?]$/.test(q) ? 6 : 1); }); wrap.set(text, L); }
   wrap.get(text).forEach((l, j) => { const e = l[l.length - 1], W = e.x + e.w; for (const w of l) { const a = clamp((t - w.a * dur + .06) / .22); if (a <= 0) continue; const now = t >= w.a * dur && t < w.b * dur + .12; comp(F, label(w.q, NS, now ? '#ffc94a' : '#fff4dc', { r: 1, top: now ? '#ffe9a0' : '#ffffff' }), 540 + (w.x - W / 2 - 5) * s, y + j * 21 * s + (1 - outBack(a, 1)) * 14, { s, alpha: a * out }); } });
 }
-module.exports = { label, pop, say };
+// Burmese subtitles, phrase by phrase, with a small translation underneath
+const wrapB = new Map(), BS = 27;
+function sayB(F, [my, en], t, dur, y = 215, s = 4) {
+  if (t < 0) return; const out = clamp(1 - (t - dur - .3) / .25); if (out <= 0) return;
+  if (!wrapB.has(my)) { const words = my.split(' '), n = w => w.length + (w.endsWith('\u104b') ? 3 : 0), tot = words.reduce((a, w) => a + n(w), 0), L = [[]]; let k = 0, x = 0; for (const q of words) { const w = label(q, BS, '#fff4dc').adv; if (x && x + w > 236) { L.push([]); x = 0; } L[L.length - 1].push({ q, x, w, a: k / tot, b: (k + n(q)) / tot }); x += w + 7; k += n(q); } wrapB.set(my, L); }
+  const L = wrapB.get(my); L.forEach((l, j) => { const e = l[l.length - 1], W = e.x + e.w; for (const w of l) { const a = clamp((t - w.a * dur + .08) / .16); if (a <= 0) continue; const now = t >= w.a * dur && t < w.b * dur, b = label(w.q, BS, now ? '#ffb52e' : '#fff4dc', { top: now ? '#ffe36b' : '#ffffff' }), z = s * (.8 + .2 * outBack(a, 3)); comp(F, b, 540 + (w.x - W / 2 - 5) * s - b.w * (z - s) / 2, y + j * 41 * s - b.h * (z - s) / 2, { s: Math.abs(z - s) < .02 ? s : z, alpha: a * out }); } });
+  const b = label(en, NS, '#ffe9b0', { r: 1 }); comp(F, b, 540 - b.w * 1.5, y + L.length * 41 * s + 22, { s: 3, alpha: clamp(t / .3) * out });
+}
+module.exports = { label, pop, say, sayB };

@@ -2,17 +2,17 @@
 // node render.js still <time> <out.png> | node render.js seg <from> <to> (raw RGBA on stdout)
 const E = require('./engine'), A = require('./art'), K = require('./chars'), Sc = require('./scenes');
 const { W, H, S, FW, FH, C, P, mix, clamp, lerp, hash, smooth, prog, outCubic, inCubic, Buf, comp, glow, rng } = E;
-const FPS = 60, DUR = 112, START = [0, 11, 23, 35.5, 47.5, 61, 73.5, 85.5, 98], NARR = [0, 6.7, 6.9, 6.9, 8.4, 7.4, 6.9, 7.4, 6.9], TD = 1.1; // transition length, centred on each cut
+const FPS = 60, { DUR, CUT: START } = require('./timing'), TD = 1.1; // transition length, centred on each cut
 const F1 = new Uint32Array(FW * FH), F2 = new Uint32Array(FW * FH), OUT = new Uint32Array(FW * FH);
 const { fx, once, mk, L } = Sc;
-const scene = (i, F, T) => { if (i === 0) return Sc.list[0](F, T); const t = T - START[i]; Sc.list[i](F, i === 1 ? Math.max(0, t - .2) : t + TD / 2); Sc.narrate(F, i, t - NARR[i]); };
+const scene = (i, F, T) => { const t = T - START[i]; Sc.list[i](F, i === 0 ? t : i === 1 ? Math.max(0, t - .2) : t + TD / 2); if (i > 0 && i < 9) Sc.narrate(F, i, T); };
 const cells = (O, A0, B0, f) => { for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const s = f(x, y) ? B0 : A0; for (let j = 0; j < S; j++) { const q = (y * S + j) * FW + x * S; O[q] = s[q]; O[q + 1] = s[q + 1]; O[q + 2] = s[q + 2]; } } };
 const slide = (O, A0, B0, dx, dy) => { // integer output px offsets; B sits opposite the travel direction
   for (let y = 0; y < FH; y++) { let sy = y - dy, src = A0; if (dy > 0 && sy < 0) { sy += FH; src = B0; } if (dx === 0) { O.set(src.subarray(sy * FW, sy * FW + FW), y * FW); continue; } const d = -dx; O.set(A0.subarray(y * FW + d, y * FW + FW), y * FW); O.set(B0.subarray(y * FW, y * FW + d), y * FW + FW - d); }
 };
 const ease = k => k < .5 ? 8 * k ** 4 : 1 - 8 * (1 - k) ** 4;
 const TR = {
-  1(O, k) { TR[9](O, k); },
+  1(O, k) { TR[10](O, k); },
   // spinning parasol swallows the screen, then flies off
   2(O, k) { const r = k < .5 ? lerp(0, 440, inCubic(k * 2) * .6 + k * .8) : 440; const cx = lerp(214, 180, smooth(k * 2)), cy = lerp(400, 320, smooth(k * 2)); if (k < .5) { O.set(F1); fx(O, b => K.parasolTop(b, cx, cy, r, k * 9)); } else { const q = (k - .5) * 2, hole = 440 * (inCubic(q) * .5 + q * .5); O.set(F2); fxb2.clear(); K.parasolTop(fxb2, 180, 320, 440, k * 9); for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (Math.hypot(x - 180, y - 320) < hole * (1 - .05 * Math.abs(Math.sin((Math.atan2(y - 320, x - 180) + k * 9) * 8)))) fxb2.d[y * W + x] = 0; comp(O, fxb2, 0, 0); } },
   // camera rises through a bank of cloud
@@ -32,17 +32,18 @@ const TR = {
   // whip pan past a palm trunk
   8(O, k) { const dx = -Math.round(ease(k) * FW); slide(O, F1, F2, dx, 0); const p = once('trunk', () => mk(90, 660, b => { for (let y = 0; y < 660; y++) { const w = 26 + Math.sin(y * .02) * 3 + (y % 22 < 4 ? 3 : 0); for (let x = 45 - w; x < 45 + w; x++) b.px(x, y, E.dith(P('#1a1026', '#33203a', '#5a3448', '#8a5450', '#c4825a'), .6 - (x - 45) / w * .4 - (y % 22 < 3 ? .3 : 0) + (hash(x >> 1, y >> 3) - .5) * .2, x | 0, y)); } })); comp(O, p, (W * 1 - 45) * S + dx * 1, -10 * S); },
   // loop back up into the opening sky
-  9(O, k) { const dy = Math.round(ease(k) * FH); slide(O, F1, F2, 0, dy); clouds(O, dy); },
+  9(O, k) { TR[5](O, k); },
+  10(O, k) { const dy = Math.round(ease(k) * FH); slide(O, F1, F2, 0, dy); clouds(O, dy); },
 };
 const fxb2 = new Buf(W, H);
 const clouds = (O, dy) => { const c = once('trc', () => [1, 2, 3, 4, 5].map(i => A.cloud(300, 110, 100 + i, P('#a9c9ee', '#cfe4f8', '#eef7ff', '#ffffff', '#ffffff')))); [[-90, -70], [120, -40], [10, -20], [-130, 30], [170, 50], [20, -110]].forEach(([x, y], i) => comp(O, c[i % 5], x * S, dy / FH * (FH + 1020) - 510 + (y - 40) * S)); };
 
 function frame(T) {
   let i = START.length - 1; while (i > 0 && T < START[i]) i--;
-  for (let c = 1; c <= 9; c++) { const at = c === 9 ? DUR - TD / 2 : START[c], k = (T - at) / TD + .5; if (k > 0 && k < 1) { scene(c - 1, F1, T); if (c === 9) scene(0, F2, 0); else scene(c, F2, T); OUT.fill(0xff000000); TR[c](OUT, k); return OUT; } }
+  for (let c = 1; c <= 10; c++) { const at = c === 10 ? DUR - TD / 2 : START[c], k = (T - at) / TD + .5; if (k > 0 && k < 1) { scene(c - 1, F1, T); if (c === 10) scene(0, F2, 0); else scene(c, F2, T); OUT.fill(0xff000000); TR[c](OUT, k); return OUT; } }
   scene(i, OUT, T); return OUT;
 }
-module.exports = { frame, START, NARR, TD };
+module.exports = { frame, START, TD };
 if (require.main === module) {
   const [, , mode, a, b] = process.argv, fs = require('fs');
   if (mode === 'still') { const { createCanvas } = require('@napi-rs/canvas'); const ts = a.split(','), n = ts.length, cols = Math.min(n, 5), k = n > 1 ? 1 / 3 : 1, cv = createCanvas(FW * k * cols, FH * k * Math.ceil(n / cols)), g = cv.getContext('2d'); ts.forEach((t, i) => { const c = createCanvas(FW, FH), h = c.getContext('2d'), im = h.createImageData(FW, FH); const t0 = Date.now(); new Uint32Array(im.data.buffer).set(frame(+t)); console.error(t, Date.now() - t0, 'ms'); h.putImageData(im, 0, 0); g.imageSmoothingEnabled = true; g.drawImage(c, (i % cols) * FW * k, Math.floor(i / cols) * FH * k, FW * k, FH * k); }); fs.writeFileSync(b, cv.toBuffer('image/png')); }

@@ -8,11 +8,6 @@ const mk = (w, h, f) => { const b = new Buf(w, h); f(b); return b; };
 const fxb = new Buf(W, H); const fx = (F, f, o) => { fxb.clear(); f(fxb); comp(F, fxb, 0, 0, o); };
 const swayTree = (t, ph, h, amp = 5) => ({ sway: y => Math.sin(t * 1.5 + ph + y * .012) * amp * Math.pow(1 - y / h, 1.6) + Math.sin(t * 3.7 + ph * 2 + y * .09) * .9 * (1 - y / h) });
 const PADAUK = [C('#ffd53d'), C('#ffea7a'), C('#f5a91c')];
-const cap = (F, t, a, b, main, sub, bur, o = {}) => {
-  const y = o.y || 235; if (bur) T.pop(F, bur, 540, y - 12, 3, 28, '#ffc845', t - a, { out: b - a, top: '#fff0a0' });
-  T.pop(F, main, 540, y + (bur ? 112 : 30), o.ms || 6, o.size || 30, '#ffffff', t - a - .12, { out: b - a, hl: o.hl });
-  if (sub) T.pop(F, sub, 540, y + (bur ? 112 : 30) + (o.gap || 212), 3, 24, '#fff3dc', t - a - .45, { out: b - a - .3, hl: o.shl, wave: 2 });
-};
 const birds = (F, t, n, x0, y0, col) => fx(F, b => { for (let i = 0; i < n; i++) { const x = ((x0 + t * 14 + i * 19 + hash(i) * 12) % 420) - 30, y = y0 + Math.sin(i * 2.1) * 12 + Math.sin(t * 1.1 + i) * 4, f = Math.sin(t * 8 + i * 1.3) * 3; b.line(x - 4, y - f, x, y, col); b.line(x, y, x + 4, y - f, col); } });
 const petals = (F, t, n, cols, seed = 0, wind = 14) => fx(F, b => { for (let i = 0; i < n; i++) { const sp = 22 + hash(i, seed) * 26, y = ((hash(i, seed + 1) * 700 + t * sp) % 700) - 30, x = (((hash(i, seed + 2) * 420 + t * wind + Math.sin(t * 1.4 + i) * 16) % 420) + 420) % 420 - 30, q = Math.sin(t * 4 + i * 2) * 2; b.push(); b.tr(x, y); b.rot(t * 1.5 + i); b.ell(0, 0, 2.6, .8 + Math.abs(q) * .6, cols[i % cols.length]); b.pop(); } });
 const sparkle = (b, x, y, r, c) => { b.line(x - r, y, x + r, y, c); b.line(x, y - r, x, y + r, c); b.rect(x - 1, y - 1, 2, 2, C('#ffffff')); };
@@ -67,8 +62,6 @@ function s1(F, t) {
   const bu = once('s1bu', () => bushRow(420, 5, P('#0b2430', '#103a3e', '#1a5a40', '#2f8444', '#62ad48', '#a8d65c'), [C('#ff6f91'), C('#ffd0dc')]));
   L(F, bu, -30, 592 + Y * 1.2, { sway: y => Math.sin(t * 2 + y * .05) * 4 * (1 - y / 90) });
   petals(F, t, 26, PADAUK);
-  cap(F, t, .25, 2.75, 'MANDALAY', null, 'မန္တလေး', { size: 34, ms: 6 });
-  cap(F, t, 3.15, 6.7, 'Meet the crew!', 'silly hearts, old stories', 'မင်္ဂလာပါ', { hl: 'crew', ms: 6, size: 26, shl: 'old stories' });
 }
 // ---------- 2. 1857: royal procession ----------
 function s2(F, t) {
@@ -105,8 +98,6 @@ function s2(F, t) {
   draw(F, chinthe, { t, walk: w * 1.7, blink: blink(t, 2.1), look: [.5, 0] }, 92 + Math.sin(t * 1.3) * 10, 618, { s: .82, sw: 34 });
   fx(F, b => { for (let i = 0; i < 22; i++) { const q = (t * .9 + i / 22) % 1, k = Math.floor(t * .9 + i / 22); const x = ex - 60 + hash(i, k) * 170 - q * 60, y = 588 - q * 18 + hash(i, 3) * 18, r = (1 - q) * 4; b.ell(x, y, r * 1.3, r, C('#ffe9bd', 150)); } });
   petals(F, t, 30, [C('#ff8fb0'), C('#ffffff'), PADAUK[0]], 4, -26);
-  cap(F, t, .55, 3.6, '1857', 'King Mindon founds a new royal city', 'မင်းတုန်းမင်း', { size: 36, hl: '1857', shl: 'King Mindon', gap: 250 });
-  cap(F, t, 3.75, 7.2, 'Mandalay', 'the last royal capital of Burma', null, { size: 32, shl: 'last royal capital', y: 260 });
 }
 // ---------- 3. Kuthodaw: the biggest book ----------
 function s3(F, t) {
@@ -138,10 +129,7 @@ function s3(F, t) {
   if (dz) fx(F, b => { for (let i = 0; i < 4; i++) { const a = t * 4 + i * 1.57; sparkle(b, 250 + Math.cos(a) * 32, 526 + Math.sin(a) * 9, 3, C('#ffd34f')); } });
   petals(F, t, 14, [C('#ffffff'), C('#ffd0dc')], 9, -20);
   const n = Math.round(1 + 728 * outCubic((t - .7) / 1.7));
-  T.pop(F, 'ကုသိုလ်တော်', 540, 223, 3, 28, '#ffc845', t - .55, { out: 2.95, top: '#fff0a0' });
-  if (t > .65 && t < 3.6) { const b = T.label(String(n), 56 / 3, '#ffb52e', { top: '#ffe36b', r: 1 }), k = outBack(clamp((t - .65) / .35)) * clamp((3.55 - t) / .2), s = 12 * Math.max(.05, k); comp(F, b, 540 - b.w * s / 2, 440 - b.h * s / 2 + 10, { s }); }
-  T.pop(F, 'marble slabs of scripture', 540, 575, 3, 24, '#fff3dc', t - 1, { out: 2.45, wave: 2, hl: 'marble slabs' });
-  cap(F, t, 3.7, 7.1, "World's biggest", "book! That's Kuthodaw's nickname", null, { size: 24, ms: 6, hl: 'biggest', shl: 'book', y: 250 });
+  if (t > .65 && t < 5) { const b = T.label(String(n), 56 / 3, '#ffb52e', { top: '#ffe36b', r: 1 }), k = outBack(clamp((t - .65) / .35)) * clamp((4.95 - t) / .2), s = 12 * Math.max(.05, k); comp(F, b, 540 - b.w * s / 2, 905 - b.h * s / 2, { s }); }
 }
 // ---------- 4. Thingyan ----------
 function s4(F, t) {
@@ -183,8 +171,6 @@ function s4(F, t) {
     for (let i = 0; i < 16; i++) { const q = (t * 1.7 + hash(i)) % 1, k = Math.floor(t * 1.7 + hash(i)), x = hash(i, k) * 360, y = 520 + hash(i, k + 9) * 100; if (q < .6) { b.shape(x - 9, y - 4, x + 9, y + 4, (a, c) => { const d = Math.hypot((a - x) / 2.4, c - y), r = q * 6; return d < r && d > r - 1; }, WAT[1]); } b.line(x, y - 60 * (1 - q) - 8, x, y - 60 * (1 - q), WAT[2]); }
   });
   petals(F, t, 24, PADAUK, 14, 20);
-  cap(F, t, .5, 4.2, 'THINGYAN', 'Burmese New Year water festival', 'သင်္ကြန်', { size: 32, shl: 'water festival' });
-  cap(F, t, 4.4, 8.6, 'SPLASH!', 'every April, nobody stays dry', null, { size: 34, y: 250, hl: 'SPLASH!', shl: 'nobody' });
 }
 // ---------- 5. Thadingyut ----------
 const NIGHT = { tint: C('#8f86d8'), tintK: .5, rim: C('#ffcf7a') };
@@ -225,8 +211,6 @@ function s5(F, t) {
   for (const [x, y] of [[90, 470], [334, 492]]) glow(F, x, y, 34, C('#ffb04a'), fl);
   fx(F, b => { for (let i = 0; i < 9; i++) { const x = 8 + i * 43, y = 632 - (i % 2) * 5; b.ell(x, y + 3, 7, 3, C('#7a3a2a')); b.ell(x, y + 1.6, 5.4, 1.8, C('#ffb52e')); b.ell(x, y - 3 + Math.sin(t * 12 + i) * .5, 1.8, 4, C('#ffd34f')); b.ell(x, y - 2, 1, 2, C('#ffffff')); } });
   for (let i = 0; i < 9; i++) glow(F, 8 + i * 43, 628, 20, C('#ff9a3c'), .4);
-  cap(F, t, .55, 3.6, 'Thadingyut', 'the Festival of Lights', 'သီတင်းကျွတ်', { size: 28, shl: 'Lights' });
-  cap(F, t, 3.8, 7.0, 'Hold on tight!', 'lanterns fly up everywhere', null, { size: 24, y: 250, shl: 'lanterns' });
 }
 // ---------- 6. Chin-Chin news ----------
 function s6(F, t) {
@@ -259,8 +243,6 @@ function s6(F, t) {
   // ticker
   const tk = once('s6tk', () => mk(360, 34, b => { b.rect(0, 0, 360, 34, C('#2a1430')); b.rect(0, 2, 360, 30, C('#c62f4a')); b.rect(0, 2, 360, 3, C('#ff6f7a')); })); L(F, tk, 0, 588);
   const tt = T.label('MAHAMUNI PAGODA REPAIRS CONTINUE   *   ARTISTS HELP SAVE HERITAGE   *   THANK YOU TO EVERY HELPER   *   ', 56 / 3, '#ffffff', { flat: 1 }); for (let i = 0; i < 3; i++) comp(F, tt, 330 - t * 190 + i * tt.w * 4, 588 * 3 - 6, { s: 4 }); fx(F, b => { b.rect(0, 588, 74, 34, C('#ffd34f')); b.rect(74, 588, 3, 34, C('#2a1430')); }); const nw = T.label('NEWS', 56 / 3, '#2a1430', { flat: 1 }); comp(F, nw, 26, 588 * 3 - 6, { s: 4 });
-  cap(F, t, .6, 3.4, 'Chin-Chin NEWS', 'reporting very seriously', null, { size: 24, y: 250, hl: 'NEWS', gap: 170 });
-  cap(F, t, 3.6, 6.8, 'Mahamuni', 'Pagoda repairs after the 2025 quake', null, { size: 32, y: 235, shl: 'repairs' });
 }
 // ---------- 7. Hidden teak monastery ----------
 function s7(F, t) {
@@ -297,8 +279,6 @@ function s7(F, t) {
   fx(F, b => { b.curve(-6, 262, 26, 268, 62, 256, 5, 2.5, TRUNK[1]); for (const [x, s] of [[24, 1], [44, .84]]) { b.push(); b.tr(x, 262); b.sc(s); b.ball(0, -12, 11, 13, P('#8a5a1a', '#d09a30', '#ffd34f', '#fff0a0')); b.ell(0, -8, 6, 8, C('#fff6dc')); for (const q of [-1, 1]) { b.ell(q * 5, -18, 5, 5, C('#ffffff')); b.ell(q * 5 + Math.sin(t * 1.3) * 1.6, -18, 2.3, 2.6 * (1 - blink(t, x)), C('#2a1430')); b.poly([[q * 4, -23], [q * 11, -29], [q * 10, -21]], C('#d09a30')); } b.poly([[-2, -14], [2, -14], [0, -10]], C('#ff8a2a')); b.pop(); } });
   fx(F, b => { for (let i = 0; i < 34; i++) { const x = (hash(i, 1) * 380 + Math.sin(t * .7 + i) * 18 + t * 5) % 370, y = 260 + hash(i, 2) * 340 + Math.cos(t * .9 + i * 2) * 12, k = Math.sin(t * 2.4 + i * 1.7); if (k > 0) { b.rect(x, y, 2, 2, C('#fffbd0')); if (k > .7) { b.px(x - 1, y, C('#ffe98a')); b.px(x + 2, y + 1, C('#ffe98a')); } } } });
   L(F, once('s7fg', () => mk(440, 90, b => { const r = rng(3); for (let i = 0; i < 30; i++) { const x = i * 15 - 6, a = -1.57 + (r() - .5) * 1.2, l = 36 + r() * 26; if (x > 60 && x < 330 && i % 3) continue; b.push(); b.tr(x, 92); b.rot(a); b.shape(0, -9, l * 1.4, 9, (X, Y) => Math.abs(Y) < 9 * Math.sin(Math.pow(clamp(X / l / 1.4), .7) * Math.PI), (X, Y) => Math.abs(Y) < .8 ? FP[3] : Math.floor(X - Math.abs(Y)) % 7 === 0 ? FP[0] : FP[1 + (i & 1)]); b.pop(); } })), -30 - cam * 1.4, 556, { sway: y => Math.sin(t * 2 + y * .04) * 6 * (1 - y / 90) });
-  cap(F, t, .6, 3.7, 'Hidden place!', 'shhh... follow me', null, { size: 26, y: 250, hl: 'Hidden', gap: 175 });
-  cap(F, t, 3.9, 7.4, 'Shwe In Bin', 'carved teak monastery, built in 1895', 'ရွှေအင်းပင်', { size: 28, shl: '1895' });
 }
 // ---------- 8. Sunset ----------
 function s8(F, t) {
@@ -322,13 +302,11 @@ function s8(F, t) {
   const boat = memo.boat || (memo.boat = new Buf(360, 90)); boat.clear(); boat.tr(180, 40); boat.rot(r); boat.shape(-176, -34, 176, 30, (x, y) => { const u = x / 176, top = -30 * Math.pow(Math.abs(u), 3.2) - 4, bot = 26 * Math.sqrt(Math.max(0, 1 - Math.pow(Math.abs(u), 4))) - 30 * Math.pow(Math.abs(u), 5); return y > top && y < bot; }, (x, y, X, Y) => { const u = x / 176, top = -30 * Math.pow(Math.abs(u), 3.2) - 4, v = y - top; if (v < 3) return GOLD[4]; if (v < 5) return TEAK[1]; if (v > 8 && v < 15) return ((Math.floor((x + 400) / 7)) & 1) ? C('#d6453d') : GOLD[4]; return dith(TEAK, .72 - v / 52 + (hash(X >> 4, Y) - .5) * .16 - (Y % 7 === 0 ? .15 : 0), X, Y); }); boat.finish({ rim: C('#ffe89a') }); L(F, boat, 0, by - 14);
   fx(F, b => { for (let i = 0; i < 26; i++) { const x = i * 14.6 - 4, y = by + 42 - Math.pow(Math.abs(x - 180) / 176, 4) * 26 + Math.sin(t * 4 + i) * 1.5; b.cap(x, y, x + 9, y, 1, 1, i % 2 ? C('#fff0c8') : C('#ffb08a')); } for (let i = 0; i < 7; i++) { const q = (t * .5 + i / 7) % 1, x = 230 + i * 9 + Math.sin(t * 2 + i) * 6, y = 470 - q * 90, s = (1 - q) * 4 + 1; b.push(); b.tr(x, y); b.sc(s / 4); b.ell(-2, -2, 2.8, 2.8, C('#ff5a7a')); b.ell(2, -2, 2.8, 2.8, C('#ff5a7a')); b.poly([[-4.6, -1], [4.6, -1], [0, 5]], C('#ff5a7a')); b.pop(); } });
   petals(F, t, 22, [PADAUK[0], C('#ffb0c0')], 21, 16);
-  cap(F, t, .6, 3.6, 'Which one', 'was your favourite? Tell us!', null, { size: 32, y: 250, shl: 'favourite?' });
-  cap(F, t, 3.8, 7.6, 'Follow us!', 'more Mandalay stories soon', 'တာ့တာ', { size: 30, hl: 'Follow', shl: 'Mandalay' });
 }
 // ---------- Thiri ----------
-const TH = require('./thiri'), { VOICE } = require('./script');
+const TH = require('./thiri'), { LINES } = require('./script'), TM = require('./timing');
 const DUSK = { outline: TH.INK, rim: C('#ffd9a0'), tint: C('#ffd8e0'), tintK: .18 };
-function s0(F, t) {
+function s9(F, t) { // closing: the harp at dusk
   L(F, once('s0sky', () => { const b = A.sky([[0, '#17184a'], [.22, '#3a2a72'], [.42, '#8a4290'], [.56, '#dc6a7e'], [.66, '#ffab74'], [1, '#ffd79a']]); const r = rng(77); for (let i = 0; i < 120; i++) { const x = r() * 360 | 0, y = Math.pow(r(), 1.6) * 230 | 0; b.px(x, y, r() > .5 ? C('#ffffff') : C('#c8b8ff')); } return b; }), 0, 0);
   fx(F, b => { for (let i = 0; i < 12; i++) if (Math.sin(t * 2 + i * 1.9) > .4) sparkle(b, hash(i, 31) * 360, 20 + hash(i, 32) * 170, 2, C('#e8e4ff')); });
   const SC = P('#5a2f7e', '#94487f', '#d06a80', '#ff9d7a', '#ffd0a0'), cl = once('s0cl', () => [A.cloud(210, 46, 201, SC), A.cloud(160, 36, 207, SC)]); L(F, cl[0], -50 + t * 3, 250); L(F, cl[1], 210 + t * 2.4, 286);
@@ -343,13 +321,11 @@ function s0(F, t) {
   const tr = once('s0tr', () => mk(360, 210, b => { b.curve(-10, 60, 60, 30, 150, 46, 9, 3, TRUNK[1]); b.curve(370, 40, 310, 20, 236, 40, 8, 3, TRUNK[1]); const p = P('#1a1a3e', '#24344e', '#33584e', '#5a8450', '#a0b45a', '#ffe08a'); for (const [x, y, r, s] of [[20, 40, 52, 1], [84, 22, 44, 2], [140, 30, 30, 3], [340, 30, 52, 4], [280, 18, 42, 5], [226, 22, 26, 6], [6, 110, 34, 7], [356, 96, 34, 8]]) A.foliage(b, x, y, r, r * .74, 400 + s, p, PADAUK); })); L(F, tr, 0, -14, { sway: y => Math.sin(t * 1.2 + y * .02) * 5 * (y / 210) });
   L(F, once('s0pl', () => mk(360, 640, b => { for (const x of [16, 344]) { b.rect(x - 11, 0, 22, 560, (a, y, X, Y) => { const v = (y + a * .5) % 46; return v < 3 ? GOLD[3] : dith(P('#3a0c18', '#6e1a22', '#a83028', '#d95a38'), .66 - (a - x) / 26, X, Y); }); b.rect(x - 15, 548, 30, 12, GOLD[3]); b.rect(x - 15, 548, 30, 3, GOLD[5]); } })), 0, 0);
   for (const x of [66, 294]) { glow(F, x, 268, 60, C('#ff9a3c'), .5 + Math.sin(t * 9 + x) * .04); fx(F, b => { b.push(); b.tr(x, 200); b.rot(Math.sin(t * 1.3 + x) * .06); b.line(0, -220, 0, 48, C('#2a1a3a')); A.lantern(b, 0, 68, 17, P('#a03a20', '#e8662a', '#ff9a3c', '#ffd070', '#fff3c0')); b.pop(); }); }
-  const id = t < 5.75 ? 'p1' : 'p2', t0 = id === 'p1' ? 1.0 : 6.1, tk = TH.talk(id, t - t0), pl = t < 1 || (t > 5.3 && t < 6.2) || t > 10 ? 1 : .35, hx = Math.sin(t * 4) * 4;
+  const t0 = TM.at.s8b - TM.CUT[9] + .55, tk = TH.talk('s8b', t - t0), pl = t < t0 || t > t0 + TM.len.s8b ? 1 : .35, hx = Math.sin(t * 4) * 4;
   draw(F, TH.thiri, { t, seated: true, talk: tk, blink: blink(t, .6), look: [key(t, [[0, -.5], [1.1, 0], [5.6, 0], [6, .5], [7.4, .4], [8, 0]]), key(t, [[0, .8], [1, 0]])], soft: t < 1 || t > 6, tilt: key(t, [[0, .1], [1.2, -.02], [6, .06], [8.4, -.03]]), prop: (b, q) => { b.push(); b.tr(4, -16); TH.harp(b, q, pl); b.pop(); }, handL: { x: -36, y: -30, pose: 'grip', wrist: .5 }, handR: { x: 14 + hx, y: -23 + Math.abs(Math.sin(t * 4)) * 3, pose: 'grip', wrist: .5 } }, 180, 586, { s: 1.62, w: 360, h: 340, oy: 262, shadow: 0, fin: DUSK });
   fx(F, b => { for (const x of [44, 316]) { b.ball(x, 610, 13, 7, GOLD); b.rect(x - 12, 604, 24, 3, GOLD[5]); b.ell(x, 598 + Math.sin(t * 11 + x) * .7, 2.6, 6, C('#ffb52e')); b.ell(x, 600, 1.4, 3, C('#ffffff')); } for (let i = 0; i < 9; i++) { const q = (t * .32 + i / 9) % 1, x = 150 + i * 9 + Math.sin(t + i) * 12 - q * 40, y = 540 - q * 200; if (q > .05) b.push().tr(x, y).ell(0, 3, 2.6, 2, C('#ffe9a0', 230 * (1 - q))).rect(1.6, -6, 1.2, 9, C('#ffe9a0', 230 * (1 - q))).pop(); } }); for (const x of [44, 316]) glow(F, x, 600, 46, C('#ff9a3c'), .5);
   petals(F, t, 22, PADAUK, 51, 10);
-  T.pop(F, 'မန္တလေး', 540, 150, 4, 28, '#ffc845', t - .15, { out: .75, top: '#fff0a0' });
-  T.say(F, VOICE[id], t - t0, TH.dur(id), 235);
-  if (t > 1.6 && t < 5.6) { const k = outBack(clamp((t - 1.6) / .5), 1.2) * clamp((5.6 - t) / .3), b = T.label('Thiri, 20  -  storyteller', 56 / 3, '#3a1020', { flat: 1 }), w = Math.max(8, Math.round((b.w * 4 / 3 + 16) * k)); fx(F, q => { q.rect(180 - w / 2, 186, w, 27, GOLD[2]); q.rect(180 - w / 2 + 2, 188, Math.max(0, w - 4), 23, C('#ffe9b0')); }); if (k > .9) comp(F, b, 540 - b.w * 2 + 2, 532, { s: 4 }); }
+  T.sayB(F, LINES.s8b, t - t0, TM.len.s8b + .6);
 }
 // each comic scene ends with Thiri stepping in to say what it means
 const lamp = b => { b.push(); b.tr(2, -32); b.ball(0, 6, 13, 7, GOLD); b.rect(-13, 1, 26, 2.4, GOLD[5]); b.ell(0, -3, 3, 7, C('#ffb52e')); b.ell(0, -1, 1.6, 3.6, C('#ffffff')); b.pop(); };
@@ -365,12 +341,49 @@ const POSE = [null,
   () => ({ prop: brush, handL: { x: -24, y: 2, pose: 'grip' }, handR: { x: 27, y: -44, pose: 'grip' } }),
   t => ({ handL: { x: -24, y: 2, pose: 'grip' }, handR: t < 1.7 ? { x: 9, y: -61, pose: 'point', wrist: .15 } : { x: 46, y: -42, pose: 'open', wrist: 1.1 } }),
   t => t < 2.6 ? { handL: { x: -24, y: 2, pose: 'grip' }, handR: { x: 48, y: -38, pose: 'open', wrist: 1.1 }, look: [.7, 0] } : HEART];
-function narrate(F, i, t) { // t = seconds since she starts speaking
-  const id = 's' + i, d = TH.dur(id), k = ss(t, -.75, 0) * (1 - ss(t, d + .75, d + 1.45)); if (k <= 0) return;
-  E.grade(F, C(i === 5 ? '#0c0b2e' : '#2a1440'), .42 * k); for (const [a, c] of [[0, 1]]) glow(F, 110, 470, 190, C('#ff9a5a'), .2 * k);
-  const q = POSE[i](t), x = lerp(-90, 112, k);
-  if (q.lamp) glow(F, x + 4, 552, 90, C('#ffb04a'), .55 * k);
-  draw(F, TH.thiri, { t: t + 3, talk: TH.talk(id, t), blink: blink(t + 3, .5), look: q.look || [key(t, [[0, .5], [.8, 0]]), q.dn ? key(t, [[0, .9], [1, 0], [d - 1.2, 0], [d - .4, .7]]) : 0], soft: t > d * .5, tilt: key(t, [[0, .06], [1, -.03], [d * .6, .05], [d, 0]]), lean: (1 - k) * -.08, ...q }, x, 612, { s: 1.72, w: 300, h: 420, oy: 262, shadow: 0, fin: { outline: TH.INK, rim: C('#ffe0a8'), rimDir: 1 } });
-  T.say(F, VOICE[id], t, d, 245);
+function narrate(F, i, now) { // first line is voice-over; she steps in for the second
+  const a = `s${i}a`, b = `s${i}b`, t = now - TM.at[b], d = TM.len[b], k = i === 8 ? 0 : ss(t, -.5, .1) * (1 - ss(t, d + .2, d + .75));
+  if (k > 0) {
+    E.grade(F, C(i === 5 ? '#0c0b2e' : '#2a1440'), .3 * k); glow(F, 110, 470, 190, C('#ff9a5a'), .2 * k); const q = POSE[i](t), x = lerp(-90, 112, k); if (q.lamp) glow(F, x + 4, 552, 90, C('#ffb04a'), .55 * k);
+    draw(F, TH.thiri, { t: t + 3, talk: TH.talk(b, t), blink: blink(t + 3, .5), look: q.look || [key(t, [[0, .5], [.6, 0]]), 0], soft: t > d * .5, tilt: key(t, [[0, .06], [.8, -.03], [d, .04]]), lean: (1 - k) * -.08, ...q }, x, 612, { s: 1.72, w: 300, h: 420, oy: 262, shadow: 0, fin: { outline: TH.INK, rim: C('#ffe0a8'), rimDir: 1 } });
+  }
+  T.sayB(F, LINES[a], now - TM.at[a], TM.len[a]); if (i < 8) T.sayB(F, LINES[b], t, d);
 }
-module.exports = { list: [s0, s1, s2, s3, s4, s5, s6, s7, s8], narrate, fx, L, mk, once, WAT };
+// ---------- 0. Hook: a book nobody can open ----------
+const book = () => once('hkbook', () => mk(250, 270, b => {
+  const M = P('#4c4a6e', '#77759a', '#a5a4c0', '#cfcede', '#efedf2', '#ffffff');
+  b.poly([[206, 18], [240, 4], [240, 238], [206, 258]], (x, y, X, Y) => dith(M, .42 + ((Y + (X >> 1)) % 7 < 2 ? -.22 : 0), X, Y)); b.poly([[14, 18], [48, 4], [240, 4], [206, 18]], (x, y, X, Y) => dith(M, .86, X, Y));
+  b.rect(14, 18, 192, 240, (x, y, X, Y) => dith(M, .7 - (x - 14) / 700 - (y - 18) / 900 + (hash(X >> 2, Y >> 2) - .5) * .1 + (Math.abs(Math.sin(x * .05 + Math.sin(y * .06) * 2)) < .05 ? -.16 : 0), X, Y));
+  b.rect(14, 18, 16, 240, (x, y, X, Y) => dith(GOLD, .55 + (Y % 24 < 3 ? .3 : 0) - (x - 14) / 40, X, Y)); for (const [x, y, w, h] of [[38, 28, 160, 4], [38, 244, 160, 4], [38, 28, 4, 220], [194, 28, 4, 220]]) b.rect(x, y, w, h, GOLD[3]);
+  for (const [x, y] of [[44, 34], [192, 34], [44, 242], [192, 242]]) { b.ball(x, y, 9, 9, GOLD); b.ell(x, y, 3, 3, C('#d6453d')); }
+  // carved round script
+  for (let r = 0; r < 11; r++) { if (r > 2 && r < 8) continue; for (let i = 0; i < 13; i++) { const x = 54 + i * 10.6, y = 52 + r * 17, q = hash(i, r + 3); if (q < .1) continue; b.shape(x - 5, y - 5, x + 5, y + 5, (a, c) => { const d = Math.hypot(a - x, c - y), g = Math.atan2(c - y, a - x) + q * 6; return d < 4.4 && d > 2.6 && (q > .6 || g % 6.28 > .9); }, M[1]); if (q > .7) b.rect(x - 1, y + 4, 2, 4, M[1]); if (q < .4) b.rect(x - 3, y - 7, 6, 1.4, M[1]); } }
+  for (let i = 0; i < 16; i++) { const a = i * .3927; b.poly([[118 + Math.cos(a - .2) * 22, 137 + Math.sin(a - .2) * 22], [118 + Math.cos(a) * 40, 137 + Math.sin(a) * 40], [118 + Math.cos(a + .2) * 22, 137 + Math.sin(a + .2) * 22]], GOLD[i % 2 ? 4 : 3]); } b.ball(118, 137, 25, 25, GOLD); b.ball(118, 137, 14, 14, P('#7d1f2c', '#c23338', '#ec5145', '#ffb0a0')); b.finish({});
+}));
+const rays = (F, t, c0, c1, cy = 300) => fx(F, b => { for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const a = Math.atan2(y - cy, x - 180) / 6.2832 * 24 + t * .8, d = Math.hypot(x - 180, y - cy) / 420, on = ((Math.floor(a) % 2) + 2) % 2; b.d[y * W + x] = dith(on ? c0 : c1, clamp(1 - d), x, y, .9); } });
+function s0(F, t) {
+  const snap = TM.at.h1 + TM.len.h1 * .8, hit = snap + .5, cutB = TM.at.h2 - .22;
+  if (t < cutB) {
+    rays(F, t, P('#d9702a', '#f29a35', '#ffc650', '#ffe68a'), P('#c4502e', '#e67a30', '#fbb040', '#ffd86a'));
+    L(F, once('hkfl', () => mk(400, 130, b => { for (let y = 0; y < 130; y++) for (let x = 0; x < 400; x++) { const d = 1 + y / 40, c = Math.floor((x - 200) / d / 22), r = Math.floor(Math.sqrt(y) * 1.5); b.px(x, y, dith(P('#6a3a52', '#96566a', '#c88a80', '#f0c09a', '#ffe2b8'), ((c + r) & 1 ? .78 : .56) - (y < 3 ? .3 : 0), x, y, .5)); } })), -20, 520);
+    const pull = t < snap ? Math.max(0, Math.sin(t * 9)) : 0, jol = t > snap ? Math.exp(-(t - snap) * 7) * Math.sin((t - snap) * 60) * 4 : pull * 1.2 * Math.sin(t * 70), quake = t > hit ? Math.exp(-(t - hit) * 9) * Math.sin(t * 95) * 14 : 0;
+    fx(F, b => b.ell(188, 566, 128, 13, C('#2a1430', 120))); L(F, book(), 62 + jol + quake / 3, 306);
+    fx(F, b => { for (let i = 0; i < 16; i++) { const q = (t * 1.8 + hash(i)) % 1, s = i % 2; b.ell((s ? 276 : 74) + (hash(i, 2) - .5) * 40 + (s ? 14 : -14) * q, 564 - q * 26, (1 - q) * 6, (1 - q) * 5, C('#ffe9c8', 200)); } });
+    draw(F, human, { ...cast.shwe, t, lean: -.22 - pull * .1, squash: pull * .06, armL: [100, 10], armR: [40, 50], armsUp: true, eye: 'derp', feet: [pull * 3, 0] }, 322 - pull * 3, 588, { h: 230 });
+    draw(F, human, { ...cast.padauk, t, lean: -.2 - pull * .1, eye: pull > .3 ? 'squeeze' : 'big', mouth: 'wavy', armL: [95, 0], armR: [70, 60], armsUp: true, look: [-.6, 0] }, 268 - pull * 2, 606);
+    draw(F, chinthe, { t, eye: pull > .3 ? 'squeeze' : 'big', mouth: 'open', talk: pull, lean: .06 + pull * .08, wag: 14 }, 78 + pull * 4, 618, { sw: 34 });
+    if (t < snap) { fx(F, b => { b.curve(76, 444, 58, 478 - pull * 10, 44 - pull * 8, 520, 2.4, 2.4, C('#5b2b20')); b.curve(76, 443, 58, 477 - pull * 10, 44 - pull * 8, 519, 1.1, 1.1, C('#e8c98a')); });
+      draw(F, human, { ...cast.pauk, t, lean: -.26 - pull * .16, eye: 'squeeze', mouth: 'open', tooth: 1, talk: .4 + pull * .6, armL: [60, 40], armR: [120, 20], armsUp: true, feet: [0, pull * 5] }, 44 - pull * 6, 588);
+      fx(F, b => { for (let i = 0; i < 6; i++) { const q = (t * 2.2 + i / 6) % 1; b.ell(30 + (i % 3) * 14 - 10 * q, 486 - q * 26 + q * q * 40, 2 * (1 - q) + .6, 3 * (1 - q) + .6, WAT[i % 3]); } }); }
+    else { const q = clamp((t - snap) / (hit - snap)), z = lerp(1, 4.2, inCubic(q) * .7 + q * .3), sl = t > hit ? (t - hit) * (t - hit) * 60 + (t - hit) * 10 : 0, sp = t > hit ? .3 * Math.exp(-(t - hit) * 6) : 0; // straight into the lens
+      draw(F, human, { ...cast.pauk, t, eye: t > hit ? 'dizzy' : 'wow', dizzy: t > hit ? 1 : 0, mouth: t > hit ? 'wavy' : 'o', armL: [120, 0], armR: [120, 0], armsUp: true, lean: q * 6.283, squash: sp }, lerp(44, 180, q), lerp(588, 560, q) - Math.sin(q * 3.14) * 120 + (z - 1) * 34 + sl, { s: z, w: 520, h: 760, oy: 560, shadow: 0 });
+      if (t > hit) fx(F, b => { const r = (t - hit) * 420; for (let i = 0; i < 18; i++) { const a = i * .349; b.cap(180 + Math.cos(a) * (60 + r), 330 + Math.sin(a) * (60 + r), 180 + Math.cos(a) * (90 + r * 1.3), 330 + Math.sin(a) * (90 + r * 1.3), 3, 1, C('#ffffff')); } }); }
+    T.sayB(F, LINES.h1, t - TM.at.h1, TM.len.h1 * .9, 150, 4);
+  } else {
+    const q = t - cutB; rays(F, t * .5, P('#14102e', '#241a4c', '#3a2470', '#5a3590'), P('#100c26', '#1c143e', '#2c1b5a', '#472a78'), 380); L(F, book(), 60, 250, { alpha: .22 }); glow(F, 180, 400, 210, C('#ff9a5a'), .32);
+    const z = 3.1 + .9 * Math.exp(-q * 6) + q * .05; draw(F, TH.thiri, { t: t + 2, talk: TH.talk('h2', t - TM.at.h2), blink: q > TM.len.h2 + .5 ? 0 : blink(t, .4), look: [0, 0], brow: ss(q, .3, .7) * 2.4, tilt: key(q, [[0, -.05], [.7, .08]]), soft: q > TM.len.h2 * .8, handL: { x: -24, y: 2, pose: 'grip' }, handR: { x: -22, y: 6, pose: 'grip' } }, 180, 402 + 82 * z, { s: z, w: 420, h: 800, oy: 480, shadow: 0, fin: { outline: TH.INK, rim: C('#ffcf8a'), rimDir: 1 } });
+    fx(F, b => { for (let i = 0; i < 26; i++) { const k = (t * .16 + hash(i)) % 1; b.rect(hash(i, 4) * 360 + Math.sin(t + i) * 8, 640 - k * 640, 2, 2, C('#ffd98a')); } }); if (q < .09) E.grade(F, C('#ffffff'), .8 * (1 - q / .09));
+    T.sayB(F, LINES.h2, t - TM.at.h2, TM.len.h2 + .7, 170, 5);
+  }
+}
+module.exports = { list: [s0, s1, s2, s3, s4, s5, s6, s7, s8, s9], narrate, fx, L, mk, once, WAT };
