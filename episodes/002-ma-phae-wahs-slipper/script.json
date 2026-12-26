@@ -1,0 +1,170 @@
+{
+ "id": "002",
+ "title_my": "မဖဲဝါရဲ့ ဖိနပ်",
+ "title_en": "Ma Phae Wah's Slipper",
+ "lead": 0.7,
+ "lines": [
+  {
+   "id": "n01",
+   "v": "nar",
+   "style": "low whisper, ominous",
+   "text": "အိမ်ရှေ့မှာ အဝါရောင်ဖိနပ် တစ်ဖက်တည်း တွေ့ရင်၊ လုံးဝ မကောက်ပါနဲ့။",
+   "en": "If you find ONE yellow slipper outside your house, never pick it up.",
+   "gap": 0.9,
+   "seed": 21
+  },
+  {
+   "id": "n02",
+   "v": "nar",
+   "style": "low, suspenseful storytelling",
+   "text": "သင်္ချိုင်းစောင့် မဖဲဝါဟာ၊ ညဘက် ခေါင်းတလားကို ထမ်းပြီး လာတတ်တယ်။",
+   "en": "Ma Phae Wah, the graveyard guardian, walks at night carrying a coffin.",
+   "gap": 0.4,
+   "seed": 21
+  },
+  {
+   "id": "n03",
+   "v": "nar",
+   "style": "low, ominous",
+   "text": "သူ ခေါင်းတလား ချထားခဲ့တဲ့အိမ်မှာ၊ တစ်ယောက်ယောက် သေရတယ်။",
+   "en": "Wherever she sets it down, someone in that house dies.",
+   "gap": 0.7,
+   "seed": 21
+  },
+  {
+   "id": "n04",
+   "v": "nar",
+   "style": "low, tense",
+   "text": "ဒီည သူ ရပ်လိုက်တာက၊ နေမကောင်းတဲ့ ဖြူဖြူလေးရဲ့ အိမ်။",
+   "en": "Tonight she stopped at the house of little Phyu Phyu, who was very sick.",
+   "gap": 1.0,
+   "seed": 21
+  },
+  {
+   "id": "w01",
+   "v": "maph",
+   "style": "confused, annoyed",
+   "text": "ဟင်။ ငါ့ဖိနပ် တစ်ဖက် ဘယ်ရောက်သွားတာလဲ။",
+   "en": "\"Huh? Where did my other slipper go?\"",
+   "gap": 0.5,
+   "seed": 21
+  },
+  {
+   "id": "n05",
+   "v": "nar",
+   "style": "amused, low",
+   "text": "ဖိနပ်မစုံရင်၊ သူ ခေါင်းတလား ချလို့ မရဘူး။",
+   "en": "Without both slippers, she can't put the coffin down.",
+   "gap": 0.5,
+   "seed": 21
+  },
+  {
+   "id": "n06",
+   "v": "nar",
+   "style": "amused, comedic",
+   "text": "ဒါနဲ့ အိမ်ရှေ့က ဖိနပ်တွေကို၊ တစ်ရံပြီးတစ်ရံ စီးကြည့်တော့တာပဲ။",
+   "en": "So she tried on every slipper outside the door.",
+   "gap": 0.5,
+   "seed": 21
+  },
+  {
+   "id": "w02",
+   "v": "maph",
+   "style": "disgusted, dizzy, comedic",
+   "text": "အဖေ့ဖိနပ်က အနံ့ဆိုးလိုက်တာ။ သရဲတောင် မူးတယ်။",
+   "en": "\"Dad's slippers STINK!|Even a ghost gets dizzy!\"",
+   "gap": 0.8,
+   "seed": 21
+  },
+  {
+   "id": "n07",
+   "v": "nar",
+   "style": "calm, soft storytelling",
+   "text": "အဲဒီအချိန်မှာ၊ တံခါးပွင့်ပြီး ဖြူဖြူလေး ထွက်လာတယ်။",
+   "en": "Just then the door opened, and little Phyu Phyu came out.",
+   "gap": 0.6,
+   "seed": 21
+  },
+  {
+   "id": "p01",
+   "v": "phyu",
+   "style": "sweet, weak, kind",
+   "text": "ဒါ ရှာနေတာလား မမ။ မမခြေထောက် အေးနေမှာပေါ့။",
+   "en": "\"Are you looking for this? Your foot must be cold.\"",
+   "gap": 1.1,
+   "seed": 21
+  },
+  {
+   "id": "n08",
+   "v": "nar",
+   "style": "sad, slow, soft",
+   "text": "မဖဲဝါ ငြိမ်သွားတယ်။ ခေါင်းတလားက၊ ဖြူဖြူလေးအတွက်လေ။",
+   "en": "Ma Phae Wah went still.|The coffin was for Phyu Phyu.",
+   "gap": 0.9,
+   "seed": 21
+  },
+  {
+   "id": "w03",
+   "v": "maph",
+   "style": "tender, crying, soft",
+   "text": "မပေးနဲ့ ကလေး။ အဲဒါကို သေချာ သိမ်းထား။",
+   "en": "\"Don't give it to me, child. Keep it safe.\"",
+   "gap": 0.5,
+   "seed": 21
+  },
+  {
+   "id": "w04",
+   "v": "maph",
+   "style": "tender, crying, soft",
+   "text": "ဖိနပ်မစုံသရွေ့၊ မမ ညီမလေးကို ခေါ်သွားလို့ မရဘူး။",
+   "en": "\"As long as I'm missing one, I can't take you with me.\"",
+   "gap": 1.0,
+   "seed": 21
+  },
+  {
+   "id": "n09",
+   "v": "nar",
+   "style": "gentle, sad, slow",
+   "text": "မဖဲဝါက ခေါင်းတလားအလွတ်ကို ထမ်းပြီး၊ ခြေတစ်ဖက်တည်းနဲ့ ပြန်သွားတယ်။",
+   "en": "She carried the empty coffin home, hopping on one foot.",
+   "gap": 0.9,
+   "seed": 21
+  },
+  {
+   "id": "n10",
+   "v": "nar",
+   "style": "gentle, slow",
+   "text": "နှစ်ပေါင်း ခုနစ်ဆယ် ကြာတော့၊ အဘွားဖြူဟာ ဖိနပ်လေးကို အိမ်ရှေ့မှာ ပြန်ချထားလိုက်တယ်။",
+   "en": "Seventy years later, Grandma Phyu put the slipper back outside.",
+   "gap": 0.7,
+   "seed": 21
+  },
+  {
+   "id": "g01",
+   "v": "gran",
+   "style": "tired, peaceful, loving",
+   "text": "မမ၊ ဖိနပ် လာယူတော့နော်။ သမီး ပင်ပန်းပြီ။",
+   "en": "\"Come and get your slipper, sister. I'm tired now.\"",
+   "gap": 3.0,
+   "seed": 21
+  },
+  {
+   "id": "n11",
+   "v": "nar",
+   "style": "soft, sad, slow",
+   "text": "မနက်ကျတော့၊ ဖိနပ်လည်း မရှိတော့ဘူး။ အဘွားဖြူလည်း မရှိတော့ဘူး။",
+   "en": "By morning the slipper was gone.|So was Grandma Phyu.",
+   "gap": 0.9,
+   "seed": 21
+  },
+  {
+   "id": "n12",
+   "v": "nar",
+   "style": "soft, heartbroken, slow",
+   "text": "ဒါကြောင့် မကောက်ပါနဲ့။ တစ်ယောက်ယောက်က၊ သူငယ်ချင်းဟောင်းကို စောင့်နေတာပါ။",
+   "en": "So never pick it up.|Someone is waiting for an old friend.",
+   "gap": 2.0,
+   "seed": 21
+  }
+ ]
+}

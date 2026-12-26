@@ -65,6 +65,14 @@ def S(k):
         y=np.zeros(int(2.6*SR))
         for i,n in enumerate((86,90,93,98,102)): x=T(1.9); a=int(i*.11*SR); y[a:a+len(x)]+=np.sin(2*np.pi*nf(n)*x)*np.exp(-x*3)*.09
         return y
+    if k=='hop': x=T(.22); return np.sin(2*np.pi*(95+120*np.exp(-x*45))*x)*np.exp(-x*20)*.5+bp(R.standard_normal(len(x)),900,3500)*np.exp(-x*45)*.18
+    if k=='squeak': x=T(.28); return np.sin(2*np.pi*np.cumsum(620+520*np.sin(np.pi*x/.28))/SR)*np.sin(np.pi*x/.28)*.17
+    if k=='cough': x=T(.5); return bp(R.standard_normal(len(x)),500,1900)*(np.exp(-x*16)+(x>.24)*np.exp(-abs(x-.24)*18)*.8)*.3
+    if k=='cricket': x=T(5); return np.sin(2*np.pi*4150*x)*np.clip(np.sin(2*np.pi*31*x),0,1)*(np.sin(2*np.pi*1.7*x)>.1)*np.sin(np.pi*x/5)*.035
+    if k=='birds':
+        y=np.zeros(int(2.5*SR))
+        for i in range(7): x=T(.14); a=int((i*.31+.08*(i%2))*SR); y[a:a+len(x)]+=np.sin(2*np.pi*np.cumsum(2500+300*(i%3)+900*np.sin(np.pi*x/.14))/SR)*np.sin(np.pi*x/.14)*.09
+        return y
     if k=='wind': x=T(6); return bp(R.standard_normal(len(x)),200,800)*np.sin(np.pi*x/6)*.13
 for a,k in C["SFX"]: add(fx,a,S(k),1,R.uniform(-.25,.25))
 n=int(2.2*SR); ir=R.standard_normal((n,2))*np.exp(-np.linspace(0,8,n))[:,None]; ir/=np.sqrt((ir**2).sum(0))

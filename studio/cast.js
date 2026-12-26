@@ -82,7 +82,7 @@ function petal(x,y,s,r,a,col='#fff8e6'){c.save();c.globalAlpha=a;c.translate(x,y
 function steam(x,y,t,a,n=4,h=190){c.save();for(let i=0;i<n;i++){const k=(t*.32+i/n)%1,xx=x+Math.sin(k*5+i*2+t)*24*(k+.3)+(i-n/2)*16;const r=20+58*k;const al=a*Math.sin(k*Math.PI)*.30;c.fillStyle=rad(xx,y-k*h,r,[0,`rgba(255,244,226,${al})`],[1,'rgba(255,244,226,0)']);c.fillRect(xx-r,y-k*h-r,r*2,r*2)}c.restore();}
 
 /* captions: Burmese word-by-word pop with small English line */
-const CC={nar:'#fff6df',gran:'#a9fff0',boy:'#ffd27a'};
+const CC={nar:'#fff6df',gran:'#a9fff0',boy:'#ffd27a',maph:'#ffe34d',phyu:'#ffb9cf'};
 // Burmese has no spaces between words, so lines may only break at the phrase spaces written in the script. Lines are then balanced.
 function wrap(text,maxW){const u=text.split(' '),sp_=c.measureText(' ').width;const lay=W=>{const L=[[]];let x=0;for(const s of u){const m=c.measureText(s).width;if(x+m>W&&x>0){L.push([]);x=0}L[L.length-1].push([s,x,m]);x+=m+sp_}return L};
   const n=lay(maxW).length;let W=maxW;while(W>200&&lay(W-20).length===n&&lay(W-20).every(r=>r[r.length-1][1]+r[r.length-1][2]<=maxW))W-=20;return lay(W)}
