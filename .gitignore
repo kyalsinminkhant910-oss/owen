@@ -1,5 +1,5 @@
-episodes/*/voice/
 episodes/*/voice_track.wav
 episodes/*/cues.json
 *.mp4.*
 __pycache__/
+out/

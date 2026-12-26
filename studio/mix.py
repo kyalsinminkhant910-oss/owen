@@ -71,5 +71,5 @@ n=int(2.2*SR); ir=R.standard_normal((n,2))*np.exp(-np.linspace(0,8,n))[:,None]; 
 music=dread*cv("dread")+silly*cv("silly")*.8+sad*cv("sad")
 e=np.sqrt(lp((v**2).mean(1),4).clip(0)); duck=1-.6*np.clip(e/.05,0,1)
 bus=(music*duck[:,None]+fx*.75); bus=bus+fftconvolve(bus,ir,axes=0)[:N]*.28
-m=v+bus*.45; m[-int(.12*SR):]*=np.linspace(1,0,int(.12*SR))[:,None]
+m=v+bus*.36; m[-int(.12*SR):]*=np.linspace(1,0,int(.12*SR))[:,None]
 sf.write(sys.argv[2],np.tanh(m*1.15),SR); print("speech/music ratio dB",round(20*np.log10(np.sqrt((v**2).mean())/np.sqrt((bus**2).mean())),1))

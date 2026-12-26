@@ -13,7 +13,7 @@ for f,t in json.load(open(sys.argv[2])):
     for b,e in parts:
         if e-b<2400: continue
         x=p(np.pad(a[b:e],3200),sampling_rate=16000,return_tensors="pt").input_features.to(torch.bfloat16)
-        with torch.no_grad(): h+=p.batch_decode(m.generate(x,language="my",task="transcribe",max_new_tokens=60),skip_special_tokens=True)[0]+" / "
+        with torch.no_grad(): h+=p.batch_decode(m.generate(x,language="my",task="transcribe",max_new_tokens=200),skip_special_tokens=True)[0]+" / "
     f0=librosa.yin(a,fmin=65,fmax=500,sr=16000); r=librosa.feature.rms(y=a)[0]; k=min(len(r),len(f0))
     v=f0[:k][r[:k]>r.max()*.25]
     print(f.split('/')[-1], f"{len(a)/16000:.1f}s match={difflib.SequenceMatcher(None,n(t),n(h)).ratio():.2f} f0={np.median(v):.0f}±{v.std():.0f} | {h}",flush=True)

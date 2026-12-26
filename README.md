@@ -5,7 +5,7 @@ Myanmar horror shorts for TikTok: scary, then silly, then sad. 9:16, 1080×1920,
 - `calendar/stories.txt` – 60 unique stories (30 days × 2). `build.py [start-date]` then `to_xlsx.py` rebuild the schedule.
 - `episodes/NNN-name/script.json` – lines, voices, captions. `scene.js` – the animation for that story.
 - `studio/` – shared cast, motion springs, captions, music and render tools.
-- `out/` – finished videos.
+- `out/` – finished videos (not in git; rebuild from the steps below).
 
 ## Make an episode
 

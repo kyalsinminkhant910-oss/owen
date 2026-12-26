@@ -10,7 +10,7 @@ const mk=async()=>{const p=await b.newPage();p.on('pageerror',e=>{console.error(
 const p0=await mk();const {DUR,SFX,CUES}=await p0.evaluate(()=>({DUR,SFX,CUES}));fs.writeFileSync(path.join(ep,'cues.json'),JSON.stringify({DUR,SFX,CUES}));
 if(stills){fs.mkdirSync(out,{recursive:true});for(const t of stills.split(',')){fs.writeFileSync(path.join(out,`${(+t).toFixed(2).padStart(6,'0')}.jpg`),Buffer.from(await p0.evaluate(t=>shot(t,.85),+t),'base64'))}await b.close();return}
 const N=Math.round(DUR*fps),per=Math.ceil(N/nW);await Promise.all([...Array(nW).keys()].map(async w=>{const p=w?await mk():p0,f=`${out}.${w}.mp4`;
- const ff=spawn('ffmpeg',['-y','-loglevel','error','-f','image2pipe','-framerate',fps,'-c:v','mjpeg','-i','-','-c:v','libx264','-preset','veryfast','-crf','18','-pix_fmt','yuv420p','-threads','1',f],{stdio:['pipe','inherit','inherit']});
+ const ff=spawn('ffmpeg',['-y','-loglevel','error','-f','image2pipe','-framerate',fps,'-c:v','mjpeg','-i','-','-c:v','libx264','-preset','veryfast','-crf','21','-pix_fmt','yuv420p','-threads','1',f],{stdio:['pipe','inherit','inherit']});
  for(let i=w*per;i<Math.min(N,(w+1)*per);i++){const d=Buffer.from(await p.evaluate(t=>shot(t,.93),i/fps),'base64');if(!ff.stdin.write(d))await new Promise(r=>ff.stdin.once('drain',r))}
  ff.stdin.end();await new Promise(r=>ff.on('close',r))}));
 fs.writeFileSync(out+'.txt',[...Array(nW).keys()].map(w=>`file '${path.resolve(out)}.${w}.mp4'`).join('\n'));

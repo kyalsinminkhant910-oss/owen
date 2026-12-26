@@ -3,7 +3,7 @@ const LN=window.LINES, B=Object.fromEntries(LN.map(l=>[l.id,l])), S_=id=>B[id].s
 const talk=(v,t)=>{for(const l of LN)if(l.v===v&&t>=l.s&&t<=l.e){const k=(t-l.s)*30,i=Math.floor(k);return clamp(lerp(l.env[i]||0,l.env[i+1]||0,k-i))}return 0};
 const DUR=E_('n14')+B.n14.gap;
 const K0=[.12,.46,.80], K1=[.35,.72,1.09].map(x=>E_('n04')+x), KEND=DUR-.02;
-const T={dive:E_('n02')+.12, sky:E_('n02')+1.02, room:E_('n02')+3.35, pan:E_('n04')+1.15, arm:S_('n05')+.55, grab:S_('n06')+.35, fling:S_('n06')+1.15,
+const T={dive:E_('n02')+.12, sky:E_('n02')+1.5, room:E_('n02')+3.95, pan:E_('n04')+1.15, arm:S_('n05')+.55, grab:S_('n06')+.35, fling:S_('n06')+1.15,
   pop:E_('n06')+.12, kit:S_('n07')-.1, serve:E_('n07')+.15, bite:E_('n08')-.35, know:S_('n09'), turn:S_('b03')-.45, phone:S_('n10')+.7, mem:S_('n10')+1.7, back:E_('g04')+.55, hug:S_('b04')+.4,
   gone:S_('n12')+.75, night:S_('n13')-.75, end:DUR-1.7};
 window.SFX=[...K0.map(t=>[t,'knock']),...K1.map(t=>[t,'knock']),[S_('g01')-.35,'creak'],[T.dive,'whoosh'],[T.sky+1.0,'whoosh2'],[E_('n04')+.2,'flicker'],[S_('g02')-.3,'creak'],[T.arm,'slither'],
@@ -51,7 +51,7 @@ function cityScene(t){const u=t-T.sky, z0=Math.exp(lerp(2.45,0,ss(0,1.25,u))), d
   const wx=win[0],wy=win[1];rr(wx-60,wy-150+0,120,150,6,'#ffc772');glow(wx,wy-75,330,'#ffb65c',.6);rr(wx-60,wy-150,120,150,6,lin(0,wy-150,0,wy,[0,'#ffdf9c'],[1,'#f39a4d']));
   if(z<6){el(wx-6,wy-38,17,19,'#5a2b3b');blob([[wx-34,wy],[wx-26,wy-18],[wx+14,wy-18],[wx+22,wy]],'#5a2b3b');}ln([[wx,wy-150],[wx,wy-110]],2.5,'#7a3b3b');rr(wx-70,wy,140,12,4,'#6a5290');
   c.restore();
-  const f=ss(2.02,2.5,u);if(f>0){c.fillStyle=`rgba(247,172,92,${f})`;c.fillRect(0,0,1080,1920)}}
+  const f=ss(1.75,2.42,u);if(f>0){c.fillStyle=`rgba(247,172,92,${f})`;c.fillRect(0,0,1080,1920)}}
 
 function tiffin(x,y,s=1){c.save();c.translate(x,y);c.scale(s,s);for(let i=0;i<3;i++){rr(-46,-40-i*38,92,37,8,lin(-46,0,46,0,[0,'#9db7c9'],[.35,'#eef7fb'],[1,'#7189a3']));ln([[-44,-8-i*38],[44,-8-i*38]],3,'rgba(50,60,90,.4)')}rr(-48,-128,96,14,7,'#c6d8e3');ln([[-52,-6],[-60,-150],[60,-150],[52,-6]],7,'#7d95ab');c.restore()}
 function plate(x,y,food,t,s=1){c.save();c.translate(x,y);c.scale(s,s);el(0,12,100,20,'rgba(10,5,25,.35)');el(0,0,98,26,'#d8e4ee');el(0,-4,82,19,'#f8fbff');if(food>0){c.save();c.translate(0,-6);c.scale(food,food);blob([[-58,2],[-46,-30],[0,-52],[46,-30],[58,2],[0,12]],'#fffaf0');blob([[8,-30],[40,-34],[62,-8],[42,8],[10,0]],'#a63d2a');el(36,-18,11,7,'#e0713c');el(20,-10,7,5,'#5f8f3b');c.restore()}c.restore()}
@@ -196,7 +196,7 @@ function roomScene(t){
   for(let i=0;i<46;i++){const x=600+h1(i)*1500+ns(t*.12,i)*120,y=450+((h1(i+80)*1000+t*14)%1000);glow(x,y,7+6*h1(i+2),'#ffe3b0',.32*(.5+.5*Math.sin(t*.9+i))*(.35+.65*lo))}
   c.restore();
   // moon-coloured light fills the keyhole => match cut to the moon
-  if(t>T.dive){const k=ss(T.dive+.5,T.sky,t);if(k>0&&t<T.sky+.1){el(540,960,7*z*k*3.6,7*z*k*3.6,'#fdf0c8');glow(540,960,900*k,'#ffe9b8',.7*k)}}
+  if(t>T.dive){const k=clamp((t-T.dive-.2)/(T.sky-T.dive-.2)),q=k*k*(3-2*k);if(k>0&&t<T.sky+.1){const r=Math.exp(lerp(1.2,7.1,q))*clamp(k*5);glow(540,960,r*2.4,'#ffe9b8',.75);el(540,960,r,r,'#fdf0c8')}}
   return{cx,cy,z}}
 
 function knockText(t){[...K0.map((k,i)=>[k,i]),...K1.map((k,i)=>[k,i+3])].forEach(([k,i])=>{const u=t-k;if(u<-.02||u>1.1)return;const j=i%3,p=step(u+.05,20,.45),a=1-ss(.6,1.1,u);c.save();c.globalAlpha=a;
@@ -208,7 +208,7 @@ window.draw=function(cv,t){setCtx(cv);c.setTransform(1,0,0,1,0,0);c.globalAlpha=
   else roomScene(t);
   // dissolves that hide inside light
   if(t>=T.room-.9&&t<T.room+.9){const a=1-ss(T.room-.05,T.room+.8,t);if(t>=T.room-.05){c.fillStyle=`rgba(247,172,92,${a})`;c.fillRect(0,0,1080,1920)}}
-  const w=Math.max(ss(T.mem-.42,T.mem,t)*(1-ss(T.mem,T.mem+.8,t)),ss(T.back-.05,T.back+.25,t)*(1-ss(T.back+.25,T.back+.95,t)));if(w>0){c.fillStyle=`rgba(200,234,255,${w})`;c.fillRect(0,0,1080,1920)}
-  if(t>=T.sky&&t<T.sky+.35){const a=1-ss(T.sky,T.sky+.35,t);c.fillStyle=`rgba(253,240,200,${a})`;c.fillRect(0,0,1080,1920)}
+  const w=Math.max(ss(T.mem-.42,T.mem,t)*(1-ss(T.mem,T.mem+.8,t)),ss(T.back-.45,T.back+.25,t)*(1-ss(T.back+.25,T.back+1.35,t)));if(w>0){c.fillStyle=`rgba(200,234,255,${w})`;c.fillRect(0,0,1080,1920)}
+  if(t>=T.sky&&t<T.sky+.7){const a=1-ss(T.sky,T.sky+.7,t);c.fillStyle=`rgba(253,240,200,${a})`;c.fillRect(0,0,1080,1920)}
   finish(t);knockText(t);captions(t,LN);
   c.save();c.globalAlpha=.6;c.font='700 30px Pd';c.fillStyle='#fff3dc';c.textAlign='center';c.shadowColor='#0a0820';c.shadowBlur=8;c.fillText('သရဲလေး ငိုတယ်',540,212);c.restore();};
