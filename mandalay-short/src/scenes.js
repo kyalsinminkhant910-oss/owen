@@ -383,7 +383,7 @@ function s0(F, t) {
     const q = t - cutB; rays(F, t * .5, P('#14102e', '#241a4c', '#3a2470', '#5a3590'), P('#100c26', '#1c143e', '#2c1b5a', '#472a78'), 380); L(F, book(), 60, 250, { alpha: .22 }); glow(F, 180, 400, 210, C('#ff9a5a'), .32);
     const z = 3.1 + .9 * Math.exp(-q * 6) + q * .05; draw(F, TH.thiri, { t: t + 2, talk: TH.talk('h2', t - TM.at.h2), blink: q > TM.len.h2 + .5 ? 0 : blink(t, .4), look: [0, 0], brow: ss(q, .3, .7) * 2.4, tilt: key(q, [[0, -.05], [.7, .08]]), soft: q > TM.len.h2 * .8, handL: { x: -24, y: 2, pose: 'grip' }, handR: { x: -22, y: 6, pose: 'grip' } }, 180, 402 + 82 * z, { s: z, w: 420, h: 800, oy: 480, shadow: 0, fin: { outline: TH.INK, rim: C('#ffcf8a'), rimDir: 1 } });
     fx(F, b => { for (let i = 0; i < 26; i++) { const k = (t * .16 + hash(i)) % 1; b.rect(hash(i, 4) * 360 + Math.sin(t + i) * 8, 640 - k * 640, 2, 2, C('#ffd98a')); } }); if (q < .09) E.grade(F, C('#ffffff'), .8 * (1 - q / .09));
-    T.sayB(F, LINES.h2, t - TM.at.h2, TM.len.h2 + .7, 170, 5);
+    T.sayB(F, LINES.h2, t - TM.at.h2, TM.len.h2 + .7, 170, 4);
   }
 }
 module.exports = { list: [s0, s1, s2, s3, s4, s5, s6, s7, s8, s9], narrate, fx, L, mk, once, WAT };

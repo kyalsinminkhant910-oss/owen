@@ -1,4 +1,4 @@
-# Mandalay , told by Thiri
+# Mandalay, told by Thiri
 
 A 1080x1920, 60 fps pixel-art short, drawn and scored entirely in code.
 
@@ -8,4 +8,4 @@ A 1080x1920, 60 fps pixel-art short, drawn and scored entirely in code.
 
 Fonts (Jersey 10, Padauk) are under the SIL Open Font License; see `fonts/`.
 
-Narration (`voice/`) was made with the Apache-2.0 Kokoro-82M model; `tools/voice.js` regenerates it from `src/script.js`.
+Narration (`voice/`) is Burmese, made with MyanmarTTS (freococo/MyanmarTTS; weights and output CC0). `tools/voice.py` makes takes from `src/script.js`; the clearest take of each line was kept. `src/timing.js` fits the scenes to the recordings.

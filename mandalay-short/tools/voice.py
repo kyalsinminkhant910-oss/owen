@@ -8,9 +8,9 @@ def load(p, sr, device='cpu'):  # torchaudio.load needs torchcodec; soundfile do
     return torch.from_numpy(y[:, :1].T.copy())
 A.load_and_resample_audio = load
 torch.set_num_threads(2); here = os.path.dirname(os.path.abspath(__file__))
-lines = json.loads(subprocess.check_output(['node', here + '/../src/script.js'])); keys = sys.argv[6:] or list(lines); os.makedirs(out, exist_ok=True)
+lines = json.load(open(os.environ['LINES'])) if 'LINES' in os.environ else json.loads(subprocess.check_output(['node', here + '/../src/script.js'])); keys = sys.argv[6:] or list(lines); os.makedirs(out, exist_ok=True)
 m = A.StableTTSAPI(wd + '/model_fp16.safetensors', wd + '/vocos.pt', 'vocos').float()
 for s in map(int, seeds.split(',')):
     for k in keys:
         torch.manual_seed(s); a, _ = m.inference(lines[k][0], ref, 'burmese', step=20, solver='euler', cfg=3.0, length_scale=1.0)
-        sf.write(f'{out}/{k}_{s}.wav', a.squeeze().numpy(), 44100)
+        a = a.squeeze(); sf.write(f'{out}/{k}_{s}.wav', (a / a.abs().max() * .9).numpy(), 44100)  # the raw output can exceed full scale and clip

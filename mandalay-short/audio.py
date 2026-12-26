@@ -183,11 +183,11 @@ for k, at in VO.items():
     w = wave.open(f'voice/{k}.wav'); v = np.frombuffer(w.readframes(w.getnframes()), '<i2') / 32768; n = int(len(v) * SR / 24000)
     v = np.interp(np.arange(n) * 24000 / SR, np.arange(len(v)), v); v = lp(v, 9500) + .25 * bp(v, 110, 320); v *= .17 / np.sqrt(np.mean(v[np.abs(v) > .02] ** 2)); i = int(at * SR); vo[i:i+n] += v
 act = np.convolve(np.abs(vo[::441]), np.ones(45) / 45, 'same'); act = np.clip(act / .03, 0, 1); act = np.convolve(act, np.hanning(41) / np.hanning(41).sum(), 'same')
-duck = np.interp(np.arange(len(L)), np.arange(len(act)) * 441, 1 - .9 * act); rv = conv(vo, irL) * .012; norm = np.percentile(np.abs(np.stack([L[:N], R[:N]])), 99.7)
+duck = np.interp(np.arange(len(L)), np.arange(len(act)) * 441, 1 - .91 * act); rv = conv(vo, irL) * .012; norm = np.percentile(np.abs(np.stack([L[:N], R[:N]])), 99.7)
 L = L / norm * .62 * duck; R = R / norm * .62 * duck
 for k, at in VO.items():  # speech-to-background level, in dB
-    a, b = int(at * SR), int((at + LEN[k]) * SR); print(k, round(20 * np.log10(np.sqrt(np.mean((vo[a:b] * 1.8) ** 2)) / np.sqrt(np.mean((L[a:b] ** 2 + R[a:b] ** 2) / 2))), 1), end='  ')
-L += vo * 1.8 + rv; R += vo * 1.8 + conv(vo, irR) * .012
+    a, b = int(at * SR), int((at + LEN[k]) * SR); print(k, round(20 * np.log10(np.sqrt(np.mean((vo[a:b] * 1.3) ** 2)) / np.sqrt(np.mean((L[a:b] ** 2 + R[a:b] ** 2) / 2))), 1), end='  ')
+L += vo * 1.3 + rv; R += vo * 1.3 + conv(vo, irR) * .012
 # wrap the tail onto the start so the short loops cleanly
 for c in (L, R): c[:SR*2] += c[N:N+SR*2] * np.linspace(.6, 0, SR*2)
 M = np.stack([L[:N], R[:N]], 1); M = np.tanh(M * 1.05) * .86
