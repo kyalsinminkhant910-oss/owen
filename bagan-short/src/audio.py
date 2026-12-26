@@ -64,7 +64,7 @@ for n in ('hall', 'ask', 'listen'):
 add(gong(33, 1.2), .02, .6, 0, .7)
 for i in range(6): add(clack(900 + 200 * (i % 2)), .16 + i * np.pi / 8.2, .5, .15 * (-1) ** i, .9)
 h = 2.35; add(thud(1.4), h, 1.1, 0, .6); add(clack(1300, 1.3), h, .9, 0, .5); add(boing(.45, 180), h + .03, .55); add(tink(2100, .7), h + .12, .4, -.3, .6)
-add(whoosh(.35, 400, 3000), T0['ask'] - .1, .35); add(sweep(500, 1150, .12), TM.AT['b2'] + .5, .16)
+add(whoosh(.35, 400, 3000), T0['ask'] - .1, .35); add(sweep(500, 1150, .12), TM.AT['b2'] + TM.LEN['b2'] + .05, .16)
 # plain: the ensemble opens up; temples pop out of the ground
 def band(n, step=.25, lead=True, tr=0, g=1.):
     for k, t in grid(n, step):
@@ -124,9 +124,9 @@ ir = lambda: lp(rnd.normal(0, 1, int(SR * 1.8)) * np.exp(-tt(1.8) / .4), 5000)
 def conv(x, h): n = len(x) + len(h); return np.fft.irfft(np.fft.rfft(x, n) * np.fft.rfft(h, n), n)[:len(x)]
 hl, hr = ir(), ir(); L += conv(FX, hl) * .018; R += conv(FX, hr) * .018; vo = np.zeros(len(L))
 for k, t in TM.AT.items(): w = wave.open(f'voice/{k}.wav'); v = np.frombuffer(w.readframes(w.getnframes()), '<i2') / 32768; n = int(len(v) * SR / 24000); v = np.interp(np.arange(n) * 24000 / SR, np.arange(len(v)), v); v = lp(v, 10000) + .2 * bp(v, 90, 260); v *= .17 / np.sqrt(np.mean(v[np.abs(v) > .02] ** 2)); i = int(t * SR); vo[i:i + n] += v
-act = np.convolve(np.abs(vo[::441]), np.ones(35) / 35, 'same'); act = np.clip(act / .03, 0, 1); act = np.convolve(act, np.hanning(31) / np.hanning(31).sum(), 'same'); duck = np.interp(np.arange(len(L)), np.arange(len(act)) * 441, 1 - .84 * act); nm = np.percentile(np.abs(np.stack([L[:N], R[:N]])), 99.6); L = L / nm * .6 * duck; R = R / nm * .6 * duck
+act = np.convolve(np.abs(vo[::441]), np.ones(35) / 35, 'same'); act = np.clip(act / .03, 0, 1); act = np.convolve(act, np.hanning(31) / np.hanning(31).sum(), 'same'); duck = np.interp(np.arange(len(L)), np.arange(len(act)) * 441, 1 - .91 * act); nm = np.percentile(np.abs(np.stack([L[:N], R[:N]])), 99.6); L = L / nm * .6 * duck; R = R / nm * .6 * duck
 for k, t in TM.AT.items(): a, b = int(t * SR), int((t + TM.LEN[k]) * SR); print(k, round(20 * np.log10(np.sqrt(np.mean((vo[a:b] * 1.35) ** 2)) / np.sqrt(np.mean((L[a:b] ** 2 + R[a:b] ** 2) / 2))), 1), end='  ')
 room = np.zeros(len(vo)); 
 for n in ('hall', 'ask', 'listen'): a, b = int(T0[n] * SR), int(T1[n] * SR); room[a:b] = vo[a:b]
-L += vo * 1.35 + conv(room, hl) * .022; R += vo * 1.35 + conv(room, hr) * .022; M = np.stack([L[:N], R[:N]], 1); M = np.tanh(M * 1.05) * .86; M[:200] *= np.linspace(0, 1, 200)[:, None]; M[-9000:] *= np.linspace(1, 0, 9000)[:, None]
+L += vo * 1.35 + conv(room, hl) * .006; R += vo * 1.35 + conv(room, hr) * .006; M = np.stack([L[:N], R[:N]], 1); M = np.tanh(M * 1.05) * .86; M[:200] *= np.linspace(0, 1, 200)[:, None]; M[-9000:] *= np.linspace(1, 0, 9000)[:, None]
 with wave.open(sys.argv[1], 'wb') as w: w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((M * 32767).astype('<i2').tobytes())
