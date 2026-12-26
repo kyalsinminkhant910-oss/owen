@@ -1,0 +1,3 @@
+#!/bin/bash
+# contact sheet: sheet.sh <episode_dir> <work_dir> <out.jpg> <cols> t1,t2,...
+rm -rf "$2"; node "$(dirname "$0")/render.cjs" "$1" "$2" --stills "$5" && ffmpeg -y -loglevel error -framerate 1 -pattern_type glob -i "$2/*.jpg" -vf "scale=420:-1,tile=$4x$(( ($(ls $2|wc -l)+$4-1)/$4 )):padding=6" -frames:v 1 "$3"

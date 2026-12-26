@@ -1,0 +1,192 @@
+{
+ "id": "001",
+ "title_my": "ထမင်းစားပြီးပြီလား",
+ "title_en": "Have You Eaten Yet?",
+ "lines": [
+  {
+   "id": "n01",
+   "v": "nar",
+   "style": "whispering, ominous, suspenseful",
+   "text": "ညသန်းခေါင်မှာ တံခါးခေါက်သံ ကြားရင်၊",
+   "en": "If you hear knocking at midnight,",
+   "gap": 0.25
+  },
+  {
+   "id": "g01",
+   "v": "gran",
+   "style": "slow, eerie, frail",
+   "text": "ထမင်းစားပြီးပြီလား။",
+   "en": "\"Have you eaten yet?\"",
+   "gap": 0.3
+  },
+  {
+   "id": "n02",
+   "v": "nar",
+   "style": "low, serious warning",
+   "text": "လို့ မေးလာရင်၊ စားပြီးပြီလို့ လုံးဝ မဖြေပါနဲ့။",
+   "en": "and it asks you that — never say yes.",
+   "gap": 0.9,
+   "cap": "လို့ မေးလာရင်၊ စားပြီးပြီလို့ လုံးဝ မဖြေပါနဲ့။"
+  },
+  {
+   "id": "n03",
+   "v": "nar",
+   "style": "calm storytelling",
+   "text": "မောင်မောင်က ရန်ကုန်မှာ တစ်ယောက်တည်း နေတယ်။ ညတိုင်း ခေါက်ဆွဲခြောက်ပဲ စားတယ်။",
+   "en": "Maung Maung lives alone in Yangon.|Instant noodles, every single night.",
+   "gap": 0.5,
+   "cap": "မောင်မောင်က ရန်ကုန်မှာ တစ်ယောက်တည်း နေတယ်။ ညတိုင်း ခေါက်ဆွဲခြောက်ပဲ စားတယ်။"
+  },
+  {
+   "id": "n04",
+   "v": "nar",
+   "style": "quiet, suspenseful",
+   "text": "တစ်ညမှာတော့၊",
+   "en": "Then one night…",
+   "gap": 2.3
+  },
+  {
+   "id": "g02",
+   "v": "gran",
+   "style": "slow, eerie, frail",
+   "text": "သား၊ ထမင်းစားပြီးပြီလား။",
+   "en": "\"Son… have you eaten yet?\"",
+   "gap": 0.6
+  },
+  {
+   "id": "b01",
+   "v": "boy",
+   "style": "terrified, trembling whisper",
+   "text": "မ၊ မစားရသေးဘူး။",
+   "en": "\"N-no… not yet.\"",
+   "gap": 0.7
+  },
+  {
+   "id": "n05",
+   "v": "nar",
+   "style": "tense, suspenseful",
+   "text": "အဲဒီအချိန်မှာပဲ၊ တံခါးအောက်ကနေ လက်ရှည်ကြီးတစ်ဖက် ဝင်လာတယ်။",
+   "en": "Right then, a long, long arm slid in under the door.",
+   "gap": 0.9,
+   "cap": "အဲဒီအချိန်မှာပဲ၊ တံခါးအောက်ကနေ လက်ရှည်ကြီး တစ်ဖက် ဝင်လာတယ်။"
+  },
+  {
+   "id": "n06",
+   "v": "nar",
+   "style": "surprised, amused, comedic",
+   "text": "ပြီးတော့ ခေါက်ဆွဲခြောက်ထုပ်ကို လွှင့်ပစ်လိုက်တယ်။",
+   "en": "And it… threw away his noodles.",
+   "gap": 0.5
+  },
+  {
+   "id": "g03",
+   "v": "gran",
+   "style": "scolding, annoyed, energetic",
+   "text": "ပိန်လိုက်တာ။ သရဲဖြစ်နေတဲ့ ငါတောင် နင့်ထက် ဝသေးတယ်။",
+   "en": "\"So skinny! I'm a GHOST and I'm fatter than you!\"",
+   "gap": 0.5,
+   "cap": "ပိန်လိုက်တာ။ သရဲဖြစ်နေတဲ့ ငါတောင် နင့်ထက် ဝသေးတယ်။"
+  },
+  {
+   "id": "n07",
+   "v": "nar",
+   "style": "amused, comedic",
+   "text": "သရဲမကြီးက မီးဖိုချောင်ထဲဝင်ပြီး ဟင်းတွေ ချက်တော့တာပဲ။",
+   "en": "The ghost marched into the kitchen and started cooking.",
+   "gap": 0.7,
+   "cap": "သရဲမကြီးက မီးဖိုချောင်ထဲ ဝင်ပြီး ဟင်းတွေ ချက်တော့တာပဲ။"
+  },
+  {
+   "id": "n08",
+   "v": "nar",
+   "style": "calm storytelling",
+   "text": "မောင်မောင် တုန်တုန်ယင်ယင်နဲ့ တစ်လုတ် စားကြည့်တယ်။",
+   "en": "Shaking, Maung Maung took one bite.",
+   "gap": 0.7
+  },
+  {
+   "id": "b02",
+   "v": "boy",
+   "style": "grimacing, disgusted",
+   "text": "ငန်လိုက်တာ။",
+   "en": "\"SO salty.\"",
+   "gap": 1.0
+  },
+  {
+   "id": "n09",
+   "v": "nar",
+   "style": "slow, soft, emotional",
+   "text": "ဒီလောက်ငန်အောင် ချက်တတ်တဲ့သူ၊ ကမ္ဘာမှာ တစ်ယောက်ပဲ ရှိတယ်။",
+   "en": "Only one person in the world cooks this salty.",
+   "gap": 0.8,
+   "cap": "ဒီလောက် ငန်အောင် ချက်တတ်တဲ့သူ၊ ကမ္ဘာမှာ တစ်ယောက်ပဲ ရှိတယ်။"
+  },
+  {
+   "id": "b03",
+   "v": "boy",
+   "style": "shocked, soft, about to cry",
+   "text": "အဘွား။",
+   "en": "\"…Grandma?\"",
+   "gap": 1.1
+  },
+  {
+   "id": "n10",
+   "v": "nar",
+   "style": "sad, slow, soft",
+   "text": "အဘွား ဆုံးတဲ့ညက၊ သူ မကိုင်ဖြစ်ခဲ့တဲ့ ဖုန်း ဆယ့်ခုနစ်ခေါက်။",
+   "en": "The night Grandma died: seventeen calls he never picked up.",
+   "gap": 0.5,
+   "cap": "အဘွား ဆုံးတဲ့ညက၊ သူ မကိုင်ဖြစ်ခဲ့တဲ့ ဖုန်း ဆယ့်ခုနစ်ခေါက်။"
+  },
+  {
+   "id": "n11",
+   "v": "nar",
+   "style": "sad, slow, soft",
+   "text": "သူ မေးချင်ခဲ့တာက တစ်ခုတည်းပါ။",
+   "en": "She only wanted to ask one thing.",
+   "gap": 0.4
+  },
+  {
+   "id": "g04",
+   "v": "gran",
+   "style": "tender, loving, weak",
+   "text": "သား၊ ထမင်းစားပြီးပြီလား။",
+   "en": "\"Son… have you eaten yet?\"",
+   "gap": 1.0
+  },
+  {
+   "id": "b04",
+   "v": "boy",
+   "style": "crying, sobbing softly",
+   "text": "စားပြီးပြီ အဘွား။ ဗိုက်ဝပြီ။",
+   "en": "\"I've eaten, Grandma. I'm full.\"",
+   "gap": 1.0
+  },
+  {
+   "id": "n12",
+   "v": "nar",
+   "style": "gentle, sad, slow",
+   "text": "အဘွားက ပြုံးပြီး၊ ဖြည်းဖြည်းချင်း ပျောက်သွားတယ်။",
+   "en": "Grandma smiled, and slowly faded away.",
+   "gap": 1.1,
+   "cap": "အဘွားက ပြုံးပြီး၊ ဖြည်းဖြည်းချင်း ပျောက်သွားတယ်။"
+  },
+  {
+   "id": "n13",
+   "v": "nar",
+   "style": "soft, heartbroken, slow",
+   "text": "ဒါကြောင့် စားပြီးပြီလို့ မဖြေပါနဲ့လို့ ပြောတာပါ။",
+   "en": "That's why I told you never to say yes.",
+   "gap": 0.5,
+   "cap": "ဒါကြောင့် စားပြီးပြီလို့ မဖြေပါနဲ့လို့ ပြောတာပါ။"
+  },
+  {
+   "id": "n14",
+   "v": "nar",
+   "style": "soft, heartbroken, slow",
+   "text": "ဖြေလိုက်ရင်၊ သူ ဘယ်တော့မှ ပြန်မလာတော့ဘူး။",
+   "en": "Because then, she never comes back.",
+   "gap": 2.2
+  }
+ ]
+}
