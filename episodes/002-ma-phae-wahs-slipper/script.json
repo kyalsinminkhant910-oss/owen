@@ -34,11 +34,11 @@
   {
    "id": "n04",
    "v": "nar",
-   "style": "low, tense",
+   "style": "calm, low, steady storytelling voice",
    "text": "ဒီည သူ ရပ်လိုက်တာက၊ နေမကောင်းတဲ့ ဖြူဖြူလေးရဲ့ အိမ်။",
    "en": "Tonight she stopped at the house of little Phyu Phyu, who was very sick.",
    "gap": 1.0,
-   "seed": 21
+   "seed": 57
   },
   {
    "id": "w01",
@@ -52,11 +52,11 @@
   {
    "id": "n05",
    "v": "nar",
-   "style": "amused, low",
+   "style": "calm, low, steady storytelling voice",
    "text": "ဖိနပ်မစုံရင်၊ သူ ခေါင်းတလား ချလို့ မရဘူး။",
    "en": "Without both slippers, she can't put the coffin down.",
    "gap": 0.5,
-   "seed": 21
+   "seed": 57
   },
   {
    "id": "n06",
@@ -79,11 +79,11 @@
   {
    "id": "n07",
    "v": "nar",
-   "style": "calm, soft storytelling",
+   "style": "calm, low, steady storytelling voice",
    "text": "အဲဒီအချိန်မှာ၊ တံခါးပွင့်ပြီး ဖြူဖြူလေး ထွက်လာတယ်။",
    "en": "Just then the door opened, and little Phyu Phyu came out.",
    "gap": 0.6,
-   "seed": 21
+   "seed": 33
   },
   {
    "id": "p01",
@@ -92,7 +92,7 @@
    "text": "ဒါ ရှာနေတာလား မမ။ မမခြေထောက် အေးနေမှာပေါ့။",
    "en": "\"Are you looking for this? Your foot must be cold.\"",
    "gap": 1.1,
-   "seed": 21
+   "seed": 57
   },
   {
    "id": "n08",
@@ -146,7 +146,7 @@
    "text": "မမ၊ ဖိနပ် လာယူတော့နော်။ သမီး ပင်ပန်းပြီ။",
    "en": "\"Come and get your slipper, sister. I'm tired now.\"",
    "gap": 3.0,
-   "seed": 21
+   "seed": 57
   },
   {
    "id": "n11",
