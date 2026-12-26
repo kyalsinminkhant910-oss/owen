@@ -19,3 +19,4 @@ module.exports.LINES = {
   s8a: ['မြို့တွေက ပြောင်းလဲသွားမယ်။', 'Cities will change.'],
   s8b: ['ဒါပေမဲ့ ဇာတ်လမ်းတွေက အိမ်ပြန်လမ်းပါ။', 'But stories are the way home.'],
 };
+if (require.main === module) console.log(JSON.stringify(module.exports.LINES));
