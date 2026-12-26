@@ -10,7 +10,7 @@ def frame(f):
     if abs(u) < K:  # push in and out of every cut, blurred along the zoom
         p = (1 - abs(u) / K) ** 2; z = 1 + .55 * p; s = .22 * p; n = 12; im = Image.fromarray((np.mean([np.asarray(zoom(im, z + s * i / n), 'f4') for i in range(n)], 0) + .5).astype('u1'))
     return im.resize((1080, 1920), Image.LANCZOS).tobytes()
-p = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '1080x1920', '-r', '30', '-i', '-', '-i', SUB, '-i', AU, '-filter_complex', f"[0]unsharp=5:5:.45:5:5:0,vignette=a=PI/7[v];[v][1]overlay=0:1130,scale=-2:{H}:flags=lanczos,format=yuv420p[o]", '-map', '[o]', '-map', '2:a', '-c:v', 'libx264', '-preset', 'medium', '-crf', CRF, '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', '-t', str(TM.DUR), OUT], stdin=subprocess.PIPE)
+p = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '1080x1920', '-r', '30', '-i', '-', '-i', SUB, '-i', AU, '-filter_complex', f"[0]eq=gamma=1.13:saturation=1.04,unsharp=5:5:.45:5:5:0,vignette=a=PI/10[v];[v][1]overlay=0:185:format=rgb,scale=-2:{H}:flags=lanczos:out_color_matrix=bt709:out_range=tv,format=yuv420p[o]", '-map', '[o]', '-map', '2:a', '-c:v', 'libx264', '-preset', 'medium', '-crf', CRF, '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', '-t', str(TM.DUR), OUT], stdin=subprocess.PIPE)
 with ThreadPoolExecutor(4) as ex:
     for i in range(0, TM.N, 32):
         for b in ex.map(frame, range(i, min(TM.N, i + 32))): p.stdin.write(b)
