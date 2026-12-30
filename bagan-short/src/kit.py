@@ -167,7 +167,7 @@ class Fig:
         for i, (f, z, p) in enumerate(feet): s.feet[i].location = ((-.43, .43)[i], -.08 - f, z + hop); s.feet[i].rotation_euler = (p, 0, 0)
         for i, (p, pu, lid) in enumerate(s.eyes): pu.rotation_euler = (0, 0, look[0] * .1); pu.location = (0, 0, look[1] * .05); b = clamp(max(blink, .12 + .22 * angry if angry > 0 else 0)); lid.scale = (1, 1, max(.001, b)); hid(lid, b < .02)
         for i, b in enumerate(s.brows): sd = (-1, 1)[i]; b.location = (0, 0, s.HZ + .30 + brow * .09 - angry * .07); b.rotation_euler = (0, -sd * angry * .32 + sd * .05, 0); b.location.x = 0
-        m = clamp(talk); s.mo.scale = (.62 + .38 * m, .62 + .38 * m, max(.001, m)); hid(s.mo, m < .1); hid(s.smile, not (m < .1 and smile > 0)); hid(s.frown, not (m < .1 and smile <= 0))
+        m = clamp(talk); s.mo.scale = (1, 1, max(.001, m)); hid(s.mo, m < .1); hid(s.smile, not (m < .1 and smile > 0)); hid(s.frown, not (m < .1 and smile <= 0))
         if hasattr(s, 'tail'): s.tail.rotation_euler = (tail * .5, tail, 0)
         if hasattr(s, 'cape'): s.cape.rotation_euler = (.05 + cape, 0, 0)
     def walk(s, ph, amt=1., speed=1.):  # returns a natural little toddle; ph in steps*pi
