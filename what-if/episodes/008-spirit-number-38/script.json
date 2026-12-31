@@ -1,0 +1,153 @@
+{
+ "id": "008-spirit-number-38",
+ "title": "ငလွင့် ပုဂံခေတ်သွားတဲ့အခါ",
+ "title_en": "Spirit Number 38",
+ "lead": 0.2,
+ "studio": "3d",
+ "lines": [
+  {
+   "id": "n01",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "လေတိုက်လိုက်တာ၊ ငလွင့်ရဲ့ ခေါင်းက ပုဂံခေတ် ရောက်သွားတယ်။ စောက်ရမ်း လွင့်တာကွာ။",
+   "en": "One gust of wind and his head lands in old Bagan.|That is f***ing drifting.",
+   "gap": 0.2,
+   "tag": "joke"
+  },
+  {
+   "id": "n02",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "ပုဂံသားတွေက မော့ကြည့်ပြီး၊ နတ်ကြီး ဆင်းလာပြီ ထင်တာ။",
+   "en": "Everyone looks up and thinks he is a spirit.",
+   "gap": 0.3,
+   "tag": "joke"
+  },
+  {
+   "id": "s01",
+   "v": "boy",
+   "style": "cheeky young man, giggling",
+   "text": "နတ်ကြီး၊ ထီဂဏန်းလေး ပေးပါ။",
+   "en": "\"Great spirit, give us lottery numbers!\"",
+   "gap": 0.6,
+   "tag": "joke"
+  },
+  {
+   "id": "l01",
+   "v": "lw",
+   "style": "sleepy, relaxed, slow, clear pronunciation",
+   "text": "ဗိုက်ဆာတယ်။",
+   "en": "\"I'm hungry.\"",
+   "gap": 0.35,
+   "tag": "joke"
+  },
+  {
+   "id": "n03",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "တစ်မြို့လုံး အုန်းသီးတွေ၊ ငှက်ပျောသီးတွေ သယ်လာကြတယ်။",
+   "en": "The whole city brings coconuts and bananas.",
+   "gap": 0.3,
+   "tag": "joke"
+  },
+  {
+   "id": "h01",
+   "v": "bil",
+   "style": "deep, slow, friendly",
+   "text": "ဘီလူး အကုန် စားပြီးပြီ။",
+   "en": "\"Ogre ate all of it.\"",
+   "gap": 0.45,
+   "tag": "joke"
+  },
+  {
+   "id": "n04",
+   "v": "nar",
+   "style": "calm storyteller, clear",
+   "text": "အနော်ရထာမင်းက နတ်သုံးဆယ့်ခုနစ်ပါးကို၊ စာရင်းသွင်းခဲ့တယ်လို့ ဆိုကြတယ်။",
+   "en": "King Anawrahta is said to have listed 37 official spirits.",
+   "gap": 0.3,
+   "tag": "trad"
+  },
+  {
+   "id": "n05",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "အခု နံပါတ်သုံးဆယ့်ရှစ်က၊ အိပ်ငိုက်နေတဲ့ကောင် ဖြစ်နေပြီ။",
+   "en": "Now number 38 is a guy who is half asleep.",
+   "gap": 0.35,
+   "tag": "joke"
+  },
+  {
+   "id": "k01",
+   "v": "king",
+   "style": "pompous old king, loud, clear pronunciation",
+   "text": "မင်းမှာ ဘာတန်ခိုး ရှိသလဲ။",
+   "en": "\"What powers do you have?\"",
+   "gap": 0.7,
+   "tag": "joke"
+  },
+  {
+   "id": "l02",
+   "v": "lw",
+   "style": "sleepy, relaxed, slow, clear pronunciation",
+   "text": "အိပ်တတ်တယ်။",
+   "en": "\"I can sleep.\"",
+   "gap": 0.6,
+   "tag": "joke"
+  },
+  {
+   "id": "n06",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "လခွမ်း၊ ဘုရင်ကြီး လှံကိုင်ပြီး လိုက်လာပြီ။",
+   "en": "Holy sh*t, the king is coming with a spear.",
+   "gap": 0.3,
+   "tag": "joke"
+  },
+  {
+   "id": "b01",
+   "v": "pit",
+   "style": "deep, sleepy, very polite",
+   "text": "လက်ဖက်သုပ် စားကြည့်ပါ ဘုရား။",
+   "en": "\"Try the tea leaf salad, Your Majesty.\"",
+   "gap": 0.4,
+   "tag": "joke"
+  },
+  {
+   "id": "n07",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "တစ်လုပ်ပဲ စားရသေးတယ်။ ဘုရင်ကြီး ခေါင်းပါ လွင့်တက်သွားပြီ။",
+   "en": "Just one bite.|Now the king's head is floating too.",
+   "gap": 0.4,
+   "tag": "joke"
+  },
+  {
+   "id": "k02",
+   "v": "king",
+   "style": "happy old king, amazed, clear pronunciation",
+   "text": "ငါ့မြို့တော်က စောက်ရမ်း လှတာပဲကွာ။",
+   "en": "\"My city is so f***ing beautiful!\"",
+   "gap": 0.6,
+   "tag": "joke"
+  },
+  {
+   "id": "n08",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "ငလွင့်တို့ ပြန်သွားပြီ။ ဘုရင့်ခေါင်းကို ဆွဲချဖို့ မေ့ခဲ့တယ်။",
+   "en": "They go home.|They forgot to pull the king back down.",
+   "gap": 0.7,
+   "tag": "joke"
+  },
+  {
+   "id": "n09",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "နောက်တစ်ခါ ဘယ်ခေတ် လွှတ်ရမလဲ။ ကော့မန့်မှာ ပြောခဲ့။",
+   "en": "Where should we send him next?|Tell us in the comments.",
+   "gap": 0.9,
+   "tag": "ask"
+  }
+ ]
+}
