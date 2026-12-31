@@ -61,8 +61,8 @@ def drift(a,b,g=1,st=.30,sw=.5):   # Nga Lwint's theme: slow, floating, always a
         if i%4==2: add(mus,t+late,tick(.10*f),1,.3)
         t+=st;k+=1
 geek(0,c['n02']-.1,1.0); drift(c['n02']-.05,c['s01']-.1,1.0); geek(c['s01'],c['s01e'],.8)
-geek(c['n03'],c['l01']-.15,.9); drift(c['l01']-.1,c['n04']-.05,1.1); geek(c['n04'],c['v01']-.12,.8)
+geek(c['n03'],c['l01']-.15,.9); drift(c['l01']-.1,c['n04']-.05,.65); geek(c['n04'],c['v01']-.12,.8)
 march(c['v01']-.05,c['blow'],1.05,.16,.15); drift(c['blow']+.05,c['h01']-.1,1.0,.24)
-geek(c['h01'],c['n06']-.1,.9); drums(c['n06']-.05,c['b01']-.15,1.0,.12)
+geek(c['h01'],c['n06']-.1,.9); drums(c['n06']-.05,c['b01']-.15,.75,.12)
 court=lambda a,b:clean(a,b,.8,.26); court(c['b01'],c['n07']-.1)
 geek(c['n07'],c['l02']-.35,.95); drift(c['l02']-.3,c['l02e'],.8); pop(c['n08']-.05,D,1.0)
