@@ -153,9 +153,9 @@
   {
    "k": 9,
    "w": "aun",
-   "my": "စုစုပေါင်း၊ နှစ်သောင်းငါးထောင်!",
+   "my": "စုစုပေါင်း၊ နှစ်သောင်းငါးထောင် ကျပါတယ်!",
    "en": "The total is... 25,000!",
-   "st": "loud cheerful middle-aged tea shop owner announcing a price",
+   "st": "loud cheerful, speaking slowly and clearly, announcing a price",
    "gap": 0,
    "cap": [
     [
@@ -164,7 +164,7 @@
      0
     ],
     [
-     "နှစ်သောင်းငါးထောင်!",
+     "နှစ်သောင်းငါးထောင် ကျပါတယ်!",
      "TWENTY-FIVE THOUSAND!",
      0.35
     ]
@@ -427,25 +427,25 @@
   {
    "k": 27,
    "w": "aun",
-   "my": "ဟဲ့! ပြန်လာခဲ့ကြ! ပိုက်ဆံ!",
+   "my": "ဟဲ့! ပြန်လာခဲ့ကြ! ငါ့ပိုက်ဆံ!",
    "en": "HEY! Come back! MY MONEY!",
-   "st": "furious middle-aged tea shop owner shouting after people running away",
+   "st": "angry, shouting clearly",
    "gap": 0.9
   },
   {
    "k": 28,
    "w": "aun",
-   "my": "အမယ်။ ပိုက်ဆံအိတ်ပါလား။",
-   "en": "Well, well. A wallet.",
-   "st": "quiet, delighted, sneaky",
+   "my": "အမလေး! ပိုက်ဆံအိတ် ကြီးပါလား!",
+   "en": "Well, well! A WALLET!",
+   "st": "happy, surprised, delighted",
    "gap": 0.45
   },
   {
    "k": 29,
    "w": "aun",
-   "my": "နင် ဘာမှ မမြင်ဘူးနော်။",
-   "en": "YOU saw nothing.",
-   "st": "quiet threatening whisper to someone above her",
+   "my": "နင် ဘာမှ မမြင်ဘူးနော်! ကြားလား!",
+   "en": "YOU saw nothing! Got it?!",
+   "st": "threatening, firm, bossy",
    "gap": 0.6
   },
   {
