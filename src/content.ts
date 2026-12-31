@@ -11,7 +11,9 @@ export const hasFile = (path: string) => __FILES__.includes(path);
 export const photos = {
   menu: { src: 'photos/owen-teaching.webp', alt: 'Owen in glasses, raising one finger to make a point' },
   hoodie: { src: 'photos/owen-hoodie.webp', alt: 'Owen in a red jacket, holding up a phone' },
-  closeUp: { src: 'photos/owen-earphones.webp', alt: 'Close-up of Owen wearing earphones' },
+  /** Optional About photo. Add the file to public/photos and it replaces the drawn classroom. */
+  closeUp: { src: 'photos/owen-about.webp', alt: 'Owen in a black sweater and glasses, taking a mirror selfie' },
+  childhood: { src: 'photos/owen-childhood.webp', alt: 'Childhood photo of Owen in a blue football shirt' },
   beach: { src: 'photos/beach-sunset.webp', alt: 'An orange sunset over the sea' },
 };
 
@@ -36,8 +38,8 @@ export const contact = {
 /** The one Burmese sound effect: a heavy thud. */
 export const soundEffect = 'ဒုန်း!';
 
-/** Optional: paste a Spotify or YouTube link to show a NOW PLAYING card on About. */
-export const favouriteSong = '';
+/** Optional: paste a Spotify or YouTube link to show a player on About. */
+export const favouriteSong = 'https://www.youtube.com/watch?v=JvT0p9QoPX4';
 
 /* ------------------------------------------------------------------ WORK */
 

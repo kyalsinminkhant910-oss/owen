@@ -1,6 +1,6 @@
-import { about, favouriteSong, identity } from '../content';
+import { about, favouriteSong, hasFile, identity, photos } from '../content';
 import { scale, type Poly, type View } from '../lib/geom';
-import { city, photo } from '../lib/art';
+import { city, classroom, photo } from '../lib/art';
 import { burst, stroke } from '../lib/fx';
 import { crane } from '../lib/crane';
 import { Panel } from '../lib/panel';
@@ -8,6 +8,7 @@ import { $, el, esc } from '../lib/util';
 import { sound } from '../audio';
 import type { Screen } from './screen';
 
+const PLAY = 'Play my favourite song';
 const POLY: Record<string, Poly> = {
   face: [[20, 20], [705, 20], [612, 524], [20, 483]],
   town: [[719, 20], [1420, 20], [1420, 404], [648, 404]],
@@ -36,20 +37,27 @@ export class About implements Screen {
   constructor(go: (id: string) => void) {
     const song = player(favouriteSong);
     this.panels = [
-      new Panel({ id: 'face', cls: 'face', art: `<div class="ly" data-d="7">${photo('closeUp')}</div>${burst({ colour: '#fff', r: 455, n: 60, w: 0.01, cls: 'edge-lines', seed: 80 })}` }),
+      new Panel({ id: 'face', cls: 'face', art: `${hasFile(photos.closeUp.src) ? `<div class="ly" data-d="7">${photo('closeUp')}</div>` : classroom()}${burst({ colour: '#fff', r: 455, n: 60, w: 0.01, cls: 'edge-lines', seed: 80 })}` }),
       new Panel({ id: 'town', cls: 'town', art: city() }),
-      new Panel({ id: 'beach', cls: 'beach', hit: { label: `My timeline. ${about.caption}` }, art: `<div class="ly" data-d="9">${photo('beach')}</div><p class="cap">${esc(about.caption)}</p><span class="more" aria-hidden="true">See my timeline</span>` }),
+      new Panel({ id: 'beach', cls: 'beach', hit: { label: `My timeline. ${about.caption}` }, art: `<div class="ly" data-d="9">${photo('childhood')}</div><p class="cap">${esc(about.caption)}</p><span class="more" aria-hidden="true">See my timeline</span>` }),
       new Panel({ id: 'red', cls: 'redme c-red', art: `<div class="dots"></div>${burst({ cx: 640, cy: 480, r: 250, n: 60, w: 0.02, seed: 90 })}<div class="sticker"><div class="breathe">${photo('hoodie')}</div></div>
-        <div class="card note"><p>${esc(about.text)}</p><p class="small">${esc(about.manga)}</p>${song ? '<div class="song"><b>Now playing</b> <button type="button" class="btn gold">Play my favourite song</button></div>' : ''}</div>` }),
+        <div class="card note"><p>${esc(about.text)}</p><p class="small">${esc(about.manga)}</p>${song ? `<div class="song"><button type="button" class="btn gold">${PLAY}</button></div>` : ''}</div>` }),
     ];
     this.el = el('<main class="screen about" aria-label="About"></main>');
     this.panels.forEach((p) => this.el.append(p.el));
     this.panels[1].el.append(el(`<div class="over"><h1 class="ttl big">About</h1><p class="bubble"><span>${esc(identity.line)}</span></p><div class="cross">${crane()}</div></div>`));
     this.panels[2].hit!.addEventListener('click', () => go('timeline'));
-    if (song) $(this.el, '.song button').addEventListener('click', (e) => {
-      sound.duck(true);
-      (e.currentTarget as HTMLElement).replaceWith(el(`<iframe src="${esc(song)}" title="Favourite song" allow="autoplay; encrypted-media" loading="lazy"></iframe>`));
-    });
+    if (song) {
+      const box = $(this.el, '.song'), card = $(this.el, '.redme .card'), btn = $(box, 'button');
+      // The player takes the place of the text, so it always fits inside the panel.
+      btn.addEventListener('click', () => {
+        const on = card.classList.toggle('playing');
+        sound.duck(on);
+        btn.textContent = on ? 'Close the player' : PLAY;
+        if (on) box.append(el(`<iframe src="${esc(song)}" title="Favourite song" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe>`));
+        else $(box, 'iframe').remove();
+      });
+    }
   }
   items() { return [this.panels[2].hit!]; }
   layout(v: View) {

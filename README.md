@@ -17,7 +17,7 @@ You need [Node.js](https://nodejs.org) 20 or newer.
 
 All text and links are in **`src/content.ts`**. Edit it, save, and both the comic and Quick View change.
 
-- **Favourite song:** paste a Spotify or YouTube link into `favouriteSong`. A NOW PLAYING card then appears on About.
+- **Favourite song:** paste a Spotify or YouTube link into `favouriteSong`. A "Play my favourite song" button then appears on About.
 - **Colours and timings:** `src/theme.ts`.
 
 ## Swap a photo
