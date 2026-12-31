@@ -77,7 +77,8 @@ export class About implements Screen {
       panel: this.panels[2],
       colour: 'orange' as const,
       html: `<div class="side sunset">${photo('childhood')}<h1 class="ttl mid" tabindex="-1"><span>My</span><span>timeline</span></h1></div>
-        <div class="read" tabindex="0" role="region" aria-label="Timeline"><ol class="rows time">${about.timeline.map(([a, b]) => `<li class="li"><b>${esc(a)}</b><span>${esc(b)}</span>${stroke}</li>`).join('')}</ol></div>`,
+        <div class="read" tabindex="0" role="region" aria-label="Timeline"><ol class="rows time">${about.timeline.map(([a, b]) => `<li class="li"><b>${esc(a)}</b><span>${esc(b)}</span>${stroke}</li>`).join('')}</ol>
+        <h2 class="h3">My GED scores <small>out of 200</small></h2><dl class="scores">${about.scores.map(([a, b]) => `<div class="li"><dt>${esc(a)}</dt><dd>${b}</dd></div>`).join('')}</dl></div>`,
     };
   }
 }

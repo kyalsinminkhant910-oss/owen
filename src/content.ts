@@ -301,6 +301,13 @@ export const about = {
     ['2026', 'Server (part-time), Gioia, Kuala Lumpur'],
     ['GED', 'All four subjects passed, full marks in grammar and reading (RLA)'],
   ],
+  /** GED scores are out of 200. 145 is a pass. */
+  scores: [
+    ['Science', 200],
+    ['Maths', 196],
+    ['Social Studies', 193],
+    ['Language Arts', 173],
+  ] as [string, number][],
 };
 
 /* ------------------------------------------------------------------ MENU */

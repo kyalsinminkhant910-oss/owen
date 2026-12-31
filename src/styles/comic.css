@@ -478,3 +478,9 @@ html:not(.flow) .five .col.on .ic{transform:translate(-46%,-82%) scale(.66)}
 /* My childhood photo starts below the buttons, so they never cover my face. */
 html:not(.flow) .sunset .photo{top:calc(var(--u)*38 + 54px);height:calc(100% - var(--u)*38 - 54px);object-position:32% 0}
 .flow .sunset .photo{object-position:50% 0}
+.d-timeline .h3 small{font:600 15px/1 Barlow,sans-serif;text-transform:none}
+.scores{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:12px 0 24px;max-width:860px}
+.scores div{display:flex;flex-direction:column-reverse;gap:4px;background:var(--gold);border:4px solid var(--ink);padding:10px 14px 12px}
+.scores dd{margin:0;font:italic 800 54px/.95 "Barlow Condensed",sans-serif}
+.scores dt{font-weight:600;font-size:16px}
+.flow .scores{grid-template-columns:1fr 1fr}
