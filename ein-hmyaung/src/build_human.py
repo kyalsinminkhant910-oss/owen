@@ -31,8 +31,13 @@ for i,a in enumerate(acc):
     for j,(w,b) in enumerate(a):SI[i,j]=b;SW[i,j]=w/s
 U='expression/units/asian/'
 SH={'blinkL':'eye-left-closure','blinkR':'eye-right-closure','wideL':'eye-left-opened-up','wideR':'eye-right-opened-up','slitL':'eye-left-slit','slitR':'eye-right-slit','madL':'eyebrows-left-down','madR':'eyebrows-right-down','sadL':'eyebrows-left-inner-up','sadR':'eyebrows-right-inner-up','upL':'eyebrows-left-up','upR':'eyebrows-right-up','open':'mouth-open','smile':'mouth-corner-puller','frown':'mouth-depression','snarl':'mouth-upward-retraction','pucker':'mouth-pursing','stretch':'mouth-retraction','part':'mouth-part-later','lower':'mouth-depression-retraction'}
-def make(name,sex,extra,skirt):
-    v=V+target(f'macrodetails/asian-{sex}-young')+target(f'macrodetails/universal-{sex}-young-averagemuscle-averageweight')
+def make(name,sex,extra,old=0,fat=0):
+    v=V.copy()
+    for age,a in (('young',1-old),('old',old)):
+        if a:
+            v=v+a*target(f'macrodetails/asian-{sex}-{age}')
+            for w,b in (('averageweight',1-fat),('maxweight',fat)):
+                if b:v=v+a*b*target(f'macrodetails/universal-{sex}-{age}-averagemuscle-{w}')
     for f,a in extra:v=v+a*target(f)
     J={k:v[ix].mean(0) for k,ix in R['joints'].items()}
     tri=lambda fs:[t for f in fs for t in ([f[:3]] if len(f)==3 else [[f[0],f[1],f[2]],[f[0],f[2],f[3]]])]
@@ -67,5 +72,7 @@ def make(name,sex,extra,skirt):
         out['parts'][pn]=p
     open(f'{O}/{name}.bin','wb').write(bin);json.dump(out,open(f'{O}/{name}.json','w'));print(name,len(bin)//1024,'KB height',round(float(v[np.unique(np.array(tri(F['body'])))][:,1].ptp()) if hasattr(np.ndarray,'ptp') else float(np.ptp(v[np.unique(np.array(tri(F['body'])))][:,1])),2))
 eyes=lambda a,h:[('eyes/l-eye-scale-incr',a*1.9),('eyes/r-eye-scale-incr',a*1.9),('eyes/l-eye-height2-incr',h),('eyes/r-eye-height2-incr',h)]
-make('phyo','male',eyes(1,.7)+[('head/head-oval',.4),('mouth/mouth-scale-horiz-incr',.5)],0)
-make('nini','female',eyes(1,.8)+[('head/head-oval',.7)],1)
+make('phyo','male',eyes(1,.7)+[('head/head-oval',.4),('mouth/mouth-scale-horiz-incr',.5)])
+make('nini','female',eyes(1,.8)+[('head/head-oval',.7)])
+make('htoo','male',eyes(.75,.5)+[('head/head-round',.8),('stomach/stomach-pregnant-incr',.75),('nose/nose-scale-horiz-incr',.6),('mouth/mouth-scale-horiz-incr',.7)],old=.42,fat=.6)
+make('auntie','female',eyes(.8,.6)+[('head/head-round',.7),('mouth/mouth-scale-horiz-incr',.4),('nose/nose-scale-horiz-incr',.4)],old=.5,fat=.55)

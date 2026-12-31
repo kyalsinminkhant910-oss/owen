@@ -9,6 +9,8 @@ D=os.path.dirname(os.path.abspath(__file__));O=sys.argv[1];MODE=sys.argv[2];only
 V={"gek":("A tired middle-aged man, dry low monotone, close to the microphone, deadpan nature documentary narrator, slightly nasal, never excited","ကျွန်တော် အားလုံး မြင်တယ်။ ဘာမှ မပြောချင်ဘူး။ ဒါပေမဲ့ ပြောရတော့မယ်။"),
 "phyo":("A young man in his twenties, natural casual street voice, breathless, rushed, talking on the phone, bad liar","အေး အေး! လာနေပြီ! ခဏလေး! ငါ မြန်မြန်လာနေတာ!"),
 "nini":("A young woman in her twenties, natural lively street voice, sharp, impatient, talking on the phone","ဟဲ့! နင် ဘာလုပ်နေတာလဲ! ငါ စိတ်တိုလာပြီနော်!"),
+"htoo":("A man in his forties, big round chest voice, loud, warm, overly friendly, show-off uncle","ညီလေး! လာ! လာ! ထိုင်! ဒီနေ့ အစ်ကိုကြီး တိုက်မယ်!"),
+"aun":("A woman in her fifties, tea shop owner, sharp nasal loud street voice, bossy, gossipy","ဟဲ့! ဘာစားမလဲ! မြန်မြန်မှာ! အန်တီ မအားဘူး!"),
 "sis":("A young woman, very dry low monotone, bored, close to the microphone, deadpan","ဟုတ်တယ်။ ကျွန်မလည်း မြင်တယ်။ ပျင်းစရာကြီး။")}
 if MODE!="pick":tts=VoxCPM.from_pretrained("openbmb/VoxCPM2",load_denoiser=False,optimize=False)
 sr=48000
@@ -43,7 +45,7 @@ def pick(name,text):  # stage 2: clearest lively take wins
         r.append((x,cer(n(text),n(h)),lively(x),h))
     ok=[q for q in r if q[1]<=.33];b=max(ok,key=lambda q:min(q[2],18)-q[1]*20) if ok else min(r,key=lambda q:q[1])
     sf.write(f'{O}/{name}.wav',b[0],sr);print(name,len(r),'takes cer',round(b[1],2),'range',round(b[2],1),'st',round(len(b[0])/sr,2),'s',b[3],flush=True)
-LN=[(f"{e['id']}-{l['k']}",l) for e in [json.load(open(D+"/script.json"))] for l in e['lines'] if l['w']]
+LN=[(f"{e['id']}-{l['k']}",l) for e in [json.load(open(os.environ.get("SCRIPT",D+"/../ep1/script.json")))] for l in e['lines'] if l['w']]
 os.makedirs(O+'/takes',exist_ok=True)
 if MODE=='refs':
     for c,(p,t) in V.items():os.path.exists(f'{O}/ref-{c}.wav') or rec('ref-'+c,t,[(p,None,2.0,s) for s in(1,2,3)])
