@@ -8,7 +8,7 @@ Daily vertical shorts (1080x1920, 30 fps): a real moment in Myanmar history, the
 
 ## Rules for every episode
 1. **The label on screen is always true**: HISTORY, TRADITION, DISPUTED, LINE IS IMAGINED or WHAT IF.
-2. **The hero is a real Marvel or DC character, drawn as fan art**: comic-accurate costume and powers, redrawn in our style. No actor's face, no copied panels or film clips, no logos in titles or thumbnails, no theme music. The characters belong to Marvel/Disney and DC/Warner; a video can still be claimed or lose its income. Say "unofficial fan art" in the description. `cast.js` also has Hintha, an original hero, as a rights-free replacement.
+2. **New episodes use our own original heroes**, each with their own name, look and powers. Episodes 001 and 002 are older fan-art episodes with DC and Marvel characters; their posts say so.
 3. **All music is original**: instruments in `mix.py`, a `score.py` per episode. No samples, no loops, no "sounds like" a famous theme.
 4. End on what really happened. Never name someone guilty where the history is disputed.
 5. Change the story shape, setting and palette each time: YouTube does not monetise repetitive, mass-produced videos.
