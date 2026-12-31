@@ -1,45 +1,67 @@
-"""Trim and level the recorded lines, add original music and effects, write audio/*.mp3 and episodes.js (timing + lip-sync).
+"""Trim and level the lines, add synthesised effects, bleeps and a sparse score, write audio/*.mp3 and episodes.js (timing + lip-sync).
 usage: python mix.py WAVDIR"""
-import json,sys,os,subprocess,numpy as np,soundfile as sf
+import json,sys,os,subprocess,tempfile,numpy as np,soundfile as sf
 D=os.path.dirname(os.path.abspath(__file__));R=os.path.dirname(D);W=sys.argv[1];SR=48000;os.makedirs(R+'/audio',exist_ok=True)
+T=lambda d:np.arange(int(d*SR))/SR
+rng=np.random.default_rng(7);noise=lambda d:rng.normal(size=int(d*SR));tau=2*np.pi
+sweep=lambda f:np.sin(tau*np.cumsum(f)/SR)
+def lp(x,k):return np.convolve(x,np.ones(k)/k,'same')
 def trim(x):
     f=480;e=np.array([np.sqrt((x[i:i+f]**2).mean()) for i in range(0,len(x)-f,f)]);k=np.where(e>max(.012,e.max()*.05))[0]
-    return x[max(0,k[0]*f-1400):min(len(x),k[-1]*f+3800)]
-def note(f,d,v,kind='m'):
-    t=np.arange(int(d*SR))/SR
-    w=(np.sin(2*np.pi*f*t)+.35*np.sin(2*np.pi*f*4*t)*np.exp(-t*18))*np.exp(-t*5.5) if kind=='m' else np.sin(2*np.pi*f*t)*np.exp(-t*3)+.2*np.sin(4*np.pi*f*t)*np.exp(-t*4)
-    w[:96]*=np.linspace(0,1,96);w[-480:]*=np.linspace(1,0,480);return w*v
+    return x[max(0,k[0]*f-1000):min(len(x),k[-1]*f+3400)]
 def add(b,at,w):
-    i=int(at*SR);n=min(len(w),len(b)-i)
+    i=int(max(0,at)*SR);n=min(len(w),len(b)-i)
     if n>0:b[i:i+n]+=w[:n]
-def boing():
-    t=np.arange(int(.42*SR))/SR;return np.sin(2*np.pi*np.cumsum(190+150*np.exp(-t*7)*np.sin(2*np.pi*13*t)+240*t)/SR)*np.exp(-t*7)*.16
-def drum():
-    b=np.zeros(int(.8*SR))
-    for a in(0,.16):t=np.arange(int(.2*SR))/SR;add(b,a,np.sin(2*np.pi*(90*t+22*(1-np.exp(-t*28))/1))*np.exp(-t*16)*.32)
-    t=np.arange(int(.35*SR))/SR;add(b,.36,np.random.default_rng(1).normal(size=len(t))*np.exp(-t*13)*.045);return b
-S=[261.6,293.7,329.6,392,440,523.3,587.3,659.3,784];out=[]
-for ei,e in enumerate(json.load(open(D+'/script.json'))):
-    t=1.9;L=[];vo=[]
-    for i,l in enumerate(e['lines']):
-        x,sr=sf.read(f"{W}/{e['id']}-{l['k']}.wav");assert sr==SR;x=trim(x);r=np.sqrt((x[np.abs(x)>.02]**2).mean());x=np.tanh(x/r*.15*1.1)
-        d=len(x)/SR;h=SR//25;en=np.array([np.sqrt((x[j:j+h]**2).mean()) for j in range(0,len(x),h)]);en=np.clip((en/np.percentile(en,92))**.8,0,1);en[en<.13]=0
-        L.append(dict(l,s=round(t,3),d=round(d,3),e=''.join(str(int(v*9)) for v in en)));vo.append((t,x))
-        t+=d+(.75 if i>=len(e['lines'])-2 else .44)
-    end=round(t,3);dur=end+3.4;N=int(dur*SR);V=np.zeros(N);M=np.zeros(N);rg=np.random.default_rng(ei+3);bt=60/[112,120,108,116,124][ei]
+def ding(f,d=.9,v=.2):t=T(d);return (np.sin(tau*f*t)+.4*np.sin(tau*f*2.76*t)*np.exp(-t*8))*np.exp(-t*5)*v
+def sfx(k):
+    if k=='boom':t=T(1.3);return sweep(38+60*np.exp(-t*14))*np.exp(-t*3.2)*.6+lp(noise(1.3),60)*np.exp(-t*9)*.9
+    if k=='hit':t=T(.5);return sweep(60+110*np.exp(-t*30))*np.exp(-t*9)*.55+noise(.5)*np.exp(-t*45)*.12
+    if k=='siren':t=T(1.1);return np.sign(sweep(620+260*np.sin(tau*2.4*t)))*np.exp(-t*1.2)*.07
+    if k=='on':t=T(.6);return np.concatenate([noise(.03)*.3,sweep(200+900*t)*np.exp(-t*5)*.22])
+    if k=='off':t=T(1.0);return sweep(np.maximum(30,420*np.exp(-t*3.4)))*np.exp(-t*1.6)*.32
+    if k=='boing':t=T(.45);return np.sin(tau*np.cumsum(190+150*np.exp(-t*7)*np.sin(tau*13*t)+240*t)/SR)*np.exp(-t*6)*.22
+    if k=='scratch':t=T(.55);n=noise(.55);return (n-lp(n,9))*np.abs(np.sin(tau*3.4*t))*np.exp(-t*3)*.22+sweep(500+700*np.sin(tau*3.4*t))*np.exp(-t*4)*.12
+    if k=='ding':return ding(1568)
+    if k=='coin':o=np.zeros(int(.9*SR));add(o,0,ding(988,.12,.18));add(o,.08,ding(1319,.8,.2));return o
+    if k=='ring':
+        o=np.zeros(int(1.7*SR))
+        for i,f in enumerate([659,784,988,784,659,784,988,1175]):add(o,.05+i*.17,ding(f,.4,.2))
+        return o
+    if k=='tick':
+        o=np.zeros(int(1.2*SR))
+        for i in range(4):add(o,i*.28,ding(2400 if i%2 else 1900,.06,.2))
+        return o
+    if k=='drone':t=T(3);return (np.sin(tau*55*t)+np.sin(tau*58.3*t)+.5*np.sin(tau*82*t))*np.sin(np.pi*t/3)*.11
+beep=lambda d:np.sin(tau*1000*T(d))*.2*np.minimum(1,np.minimum(T(d),d-T(d))*200)
+ROOT={'power':46.2,'scam':43.7,'price':41.2};BPM={'power':126,'scam':96,'price':84};out=[]
+for e in json.load(open(D+'/script.json')):
+    t=.35;L=[];vo=[];quiet=[]
+    for l in e['lines']:
+        g=l.get('gap',.26);m=dict(l);m.pop('st',None);m.pop('gap',None)
+        if l['w']:
+            x,sr=sf.read(f"{W}/{e['id']}-{l['k']}.wav");assert sr==SR;x=trim(x);r=np.sqrt((x[np.abs(x)>.02]**2).mean());x=np.tanh(x/r*.16)
+            d=len(x)/SR;h=SR//25;en=np.array([np.sqrt((x[j:j+h]**2).mean()) for j in range(0,len(x),h)]);en=np.clip((en/np.percentile(en,92))**.8,0,1);en[en<.13]=0
+            m.update(s=round(t,3),d=round(d,3),e=''.join(str(int(v*9)) for v in en));vo.append((t,x))
+            if l.get('bleep'):m['b']=[round(t+d-.03,3),.62];d+=.6
+        else:d=l['d'];g=0;m.update(s=round(t,3),d=d,e='');quiet.append((t-.05,t+d-.1))
+        if g>=.55:quiet.append((t+d,t+d+g-.05))
+        L.append(m);t+=d+g
+    end=round(t+.15,3);dur=end+2.3;N=int(dur*SR);V=np.zeros(N);M=np.zeros(N);F=np.zeros(N);b=60/BPM[e['id']];f0=ROOT[e['id']]
     for a,x in vo:add(V,a,x)
-    k=4;q=0
-    for s in np.arange(0,dur-.6,bt/2):
-        if q%8==0:add(M,s,note([130.8,174.6,146.8,196][(q//8)%4],bt*2.4,.11,'b'))
-        if q%2==0 or rg.random()<.4:
-            k=int(np.clip(k+rg.integers(-2,3),0,8));add(M,s,note(S[k],.7,.075))
-        q+=1
-    env=np.convolve(np.abs(V[::480]),np.ones(30)/30,'same');duck=np.repeat(1-.62*np.clip(env/.05,0,1),480)[:N];duck=np.pad(duck,(0,N-len(duck)),'edge')
-    mix=V+M*duck
-    for a in range(5):add(mix,.1+a*.09,note(S[[0,2,3,5,8][a]],1.2,.11));add(mix,end+a*.09,note(S[[8,5,3,2,5][a]],1.4,.11))
-    for i,l in enumerate(L):
-        if l.get('p'):add(mix,l['s']-.22,boing())
-    add(mix,L[-1]['s']+L[-1]['d']+.05,drum());mix*=.94/np.abs(mix).max()
-    sf.write('/tmp/m.wav',mix,SR);subprocess.run(['ffmpeg','-y','-loglevel','error','-i','/tmp/m.wav','-ac','1','-b:a','96k',f"{R}/audio/{e['id']}.mp3"],check=True)
+    for i,s in enumerate(np.arange(0,end,b/2)):
+        t1=T(.32)
+        if i%4==0 or i%8==3:add(M,s,sweep(f0*(1+(i//16%2)*.189)*(1+1.2*np.exp(-t1*40)))*np.exp(-t1*8)*.34)
+        if i%2:add(M,s,(lambda n:n-lp(n,5))(noise(.05))*np.exp(-T(.05)*90)*.05)
+        if i%16 in(6,14):q=T(.25);add(M,s,np.sin(tau*f0*4*(1.06 if i%16==14 else 1)*q)*np.exp(-q*12)*.07)
+    gate=np.ones(N)
+    for a,z in quiet:gate[int(max(0,a)*SR):int(z*SR)]=0
+    gate=lp(gate,2400);env=lp(np.abs(V),14400);mix=V+M*gate*(1-.45*np.clip(env/.05,0,1))
+    for l in L:
+        if l.get('sfx'):add(F,l['s']-.12,sfx(l['sfx']))
+        if l.get('b'):add(F,l['b'][0],beep(l['b'][1]-.04))
+    add(F,end,sfx('hit'));add(F,end+.22,sfx('hit'));add(F,end+.5,sfx('boom'));mix+=F
+    mix*=.94/np.abs(mix).max()
+    with tempfile.TemporaryDirectory() as q:
+        sf.write(q+'/m.wav',mix,SR);subprocess.run(['ffmpeg','-y','-loglevel','error','-i',q+'/m.wav','-af','loudnorm=I=-15:TP=-1.2','-ar','48000','-ac','1','-b:a','128k',f"{R}/audio/{e['id']}.mp3"],check=True)
     out.append(dict(id=e['id'],my=e['my'],en=e['en'],dur=round(dur,2),end=end,lines=L));print(e['id'],round(dur,1))
-open(R+'/episodes.js','w').write('// Generated by src/mix.py. s/d = start and length in seconds, e = mouth opening at 25 fps, p = pointing.\nconst EPS='+json.dumps(out,ensure_ascii=False,indent=0)+';\n')
+open(R+'/episodes.js','w').write('// Generated by src/mix.py. s/d = start and length in seconds, e = mouth opening at 25 fps, b = bleep start and length.\nconst EPS='+json.dumps(out,ensure_ascii=False,indent=0)+';\n')

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="my"><head><meta charset="utf-8">
 <title>မီးလာပြီ! Power's back</title>
-<meta name="claude:search" content="An animated cartoon series with Burmese voices and English subtitles: a Yangon family, their gossiping neighbour and a gecko narrator argue about whose fault everyday problems are. Pick one of five vertical episodes, each a little over a minute, and watch, with play, seek and subtitle controls. Soft, rounded storybook-style 2D animation with lip-sync. Also: Myanmar sitcom, family comedy, satire cartoon.">
+<meta name="claude:search" content="Three short vertical comedy cartoons with Burmese voices and English subtitles: a dead-serious dad in a rice-pot helmet runs three minutes of electricity like a military operation, a grandma out-scams a phone scammer, and asking the price in a night market turns into a horror film. Pick an episode and watch, with play, seek and subtitle controls. Also: Myanmar sketch comedy, TikTok animation.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;600;800&family=Baloo+2:wght@500;600;800&display=swap">
 <style>
@@ -41,34 +41,28 @@ h2{font-size:32px;line-height:1.25;margin:0 0 18px}
 #cast ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:26px 20px}
 #cast svg{display:block;width:100%;aspect-ratio:1;border-radius:24px}
 #cast h3{margin:10px 0 0;font-size:19px;line-height:1.6}#cast p{margin:0;line-height:1.45}
-#src{background:var(--cream);padding-block:38px 46px}#src dl{margin:0;display:grid;grid-template-columns:minmax(0,1fr);gap:14px}#src dt{font-weight:800;font-size:19px}#src dd{margin:0;max-width:76ch}
 a{color:#a31f3a}footer{background:var(--ink);color:#fff;padding-block:20px}footer p{margin:0;max-width:75ch}
 </style></head><body>
-<div class="w"><header><h1>မီးလာပြီ!</h1><p>Power's Back! One family, five problems, and it's always somebody else's fault.</p></header>
+<div class="w"><header><h1>မီးလာပြီ!</h1><p>Power's Back! A very serious family with very stupid problems.</p></header>
 <div class="show"><section id="player" aria-label="Episode player"><div class="pic" id="pic"><svg id="stage" role="img" aria-label="Cartoon"></svg><div class="top" id="tp"></div><div class="cap" id="cp"></div></div>
 <div id="ctl"><button id="play">Play</button><input id="seek" type="range" min="0" max="60" step="0.1" value="0" aria-label="Position in episode"><span id="time"></span><button id="lang">မြန်မာ + EN</button><button id="next">Next episode</button></div>
 <audio id="au" preload="auto"></audio></section>
 <ul id="eps" aria-label="Episodes"></ul></div></div>
-<section id="cast"><div class="w"><h2>အပြစ်တင်သူများ The blamers</h2><ul id="cl"></ul></div></section>
-<section id="src"><div class="w"><h2>What each episode is laughing at</h2><dl>
-<dt>The fuel queue</dt><dd>Fuel has been sold by QR code quota since March 2026. The odd/even driving rule ended in September, but odd/even refuelling stayed. <a href="https://www.irrawaddy.com/news/burma/myanmar-fuel-prices-surge-as-digital-rationing-triggers-chaos.html">The Irrawaddy</a>, <a href="https://voiceofmyanmarnews.com/news/2026/09/10/%E1%80%9C%E1%80%99%E1%80%BA%E1%80%B8%E1%80%95%E1%80%B1%E1%80%AB%E1%80%BA%E1%80%9E%E1%80%BD%E1%80%AC%E1%80%B8-%E1%80%85%E1%80%AF%E1%80%B6-%E1%80%99-%E1%80%85%E1%80%94%E1%80%85%E1%80%BA/">Voice of Myanmar</a></dd>
-<dt>Where is the bus?</dt><dd>A gas pipeline fault in December 2026 left about 3,200 of Yangon's 5,311 registered buses running each day. <a href="https://english.dvb.no/cng-shortage-disrupts-yangon-bus-service-after-gas-pipeline-fault/">DVB</a></dd>
-<dt>Whiter in three days</dt><dd>In October 2026 Thai police seized counterfeit skin creams of brands popular in Myanmar, sold cheaply online. <a href="https://www.thestar.com.my/aseanplus/aseanplus-news/2026/10/14/thai-police-seize-counterfeit-cosmetics-popular-in-myanmar">The Star</a></dd>
-<dt>Whose son is A.I.?</dt><dd>AI-made videos of Myanmar have fooled huge audiences on Facebook, including fake footage after the 2025 earthquake. <a href="https://www.aap.com.au/factcheck/ai-generated-videos-go-viral-after-deadly-myanmar-earthquake/">AAP FactCheck</a></dd>
-<dt>Two little ducks</dt><dd>UN findings reported in July 2026 say illegal betting groups pay influencers to make gambling look normal to young people. <a href="https://www.thestar.com.my/aseanplus/aseanplus-news/2026/07/28/how-youth-in-south-east-asia-get-hooked-on-illegal-online-gambling">The Star</a></dd></dl></div></section>
+<section id="cast"><div class="w"><h2>အဖွဲ့ဝင်များ The squad</h2><ul id="cl"></ul></div></section>
 <footer><div class="w"><p>Every character is invented, and every voice is computer-generated from a written description. No real person was copied.</p></div></footer>
 <script src="art.js"></script><script src="episodes.js"></script>
 <script>{
 const $=i=>document.getElementById(i),au=$('au'),K=Toon.C;let ep=0,lang=0,shown='',want=0;
-const D={dad:'Expert in everything, right about nothing. Usually the actual culprit.',mom:'Runs the house and the final verdict. Do not ask her where the rice money went.',son:'Blames the signal, the gas, the app. Made the dragon video himself.',girl:'Sixteen and the only one who reads the label.',gran:'Seventy-eight years genuine. Has made a scammer cry.',cc:'Named after CCTV. Shares first, checks never.',star:'Paid to say it is easy. Has never tried it.',gecko:'Lives on the wall, sees everything, has the last word.'};
-const B={dad:['#ffb84a','#e8583f'],mom:['#8ff0d8','#e8a0b8'],son:['#7ac0ff','#ffd890'],girl:['#ffb0d0','#8a5ad0'],gran:['#ffe08a','#d88a60'],cc:['#ffe07a','#5fae5a'],star:['#8a4ae0','#ff8ac0'],gecko:['#ff9a6a','#7a2f7a']};
-$('cl').innerHTML=Object.keys(D).map(c=>{const g=Toon.G(...B[c]);return `<li><svg viewBox="0 0 320 320" aria-hidden="true"><defs></defs><rect width="320" height="320" fill="${g}"/><g transform="translate(160 178) scale(.88)" data-w="${c}">${Toon.build(c)}</g></svg><h3>${K[c].name}<br>${K[c].en}</h3><p>${D[c]}</p></li>`}).join('');
-document.querySelectorAll('#cl svg').forEach(s=>{const c=s.querySelector('[data-w]').dataset.w;Toon.pose(s.querySelector('[data-id]'),c,1.3,.35,{talk:c!=='gran'})});
+const D={dad:'Commander of the house. The helmet is for rice.',mom:'Presses the button. Asks the price. Fears nobody.',son:'Owns fourteen phones. Owned.',girl:'Charged the rice to 100 percent.',gran:'Touch her fan and find out.',scam:'Professional scammer. Currently broke.',cc:'Knows the price. Will not say it out loud.',star:'Only wants to know the price. Has not slept since.'};
+const O={dad:{pot:1},gran:{cool:1},star:{zom:1}};
+const B={dad:['#ffb84a','#e8583f'],mom:['#8ff0d8','#e8a0b8'],son:['#7ac0ff','#ffd890'],girl:['#ffb0d0','#8a5ad0'],gran:['#ffe08a','#d88a60'],cc:['#ffe07a','#5fae5a'],star:['#8a4ae0','#ff8ac0'],scam:['#5ad0a0','#2a3a7a']};
+$('cl').innerHTML=Object.keys(D).map(c=>{const g=Toon.G(...B[c]);return `<li><svg viewBox="0 0 320 320" aria-hidden="true"><defs></defs><rect width="320" height="320" fill="${g}"/><g transform="translate(160 178) scale(.88)" data-w="${c}">${Toon.build(c,O[c])}</g></svg><h3>${K[c].name}<br>${K[c].en}</h3><p>${D[c]}</p></li>`}).join('');
+document.querySelectorAll('#cl svg').forEach(s=>{const c=s.querySelector('[data-w]').dataset.w;Toon.pose(s.querySelector('[data-id]'),c,1.3,.35,{talk:c!=='gran',...O[c]})});
 document.querySelectorAll('#cl defs').forEach((d,i)=>{if(!i)d.innerHTML=Toon.defs});
 Toon.mount($('stage'));const mm=s=>(s/60|0)+':'+String(s%60|0).padStart(2,'0');
 $('eps').innerHTML=EPS.map((e,i)=>`<li><button data-i="${i}"><img src="thumbs/${e.id}.jpg" alt=""><div><b>${e.my}</b><span>${e.en}<br>${mm(e.dur)}</span></div></button></li>`).join('');
-function draw(){const e=EPS[ep],t=want||au.currentTime||0,r=Toon.render(e,Math.min(t||1.3,e.dur-.05)),k=ep+'/'+(r.intro?'a':r.outro?'z':r.i);
- if(k!==shown){shown=k;const c=r.intro||r.outro;$('tp').innerHTML=c?'':`<span>${e.my}</span>`;$('cp').innerHTML=c?'':`<p>${r.L.my}<b lang="en">${r.L.en}</b></p>`}
+function draw(){const e=EPS[ep],t=want||au.currentTime||0,r=Toon.render(e,Math.min(t||1.3,e.dur-.05)),k=ep+'/'+(r.outro?'z':r.i)+(t<3.6);
+ if(k!==shown){shown=k;const c=r.outro;$('tp').innerHTML=c||t>=3.6?'':`<span>${e.my}</span>`;$('cp').innerHTML=c||!r.L.w?'':`<p>${r.L.my}<b lang="en">${r.L.en}</b></p>`}
  if(document.activeElement!==$('seek')||!au.paused)$('seek').value=t;$('time').textContent=mm(t)+' / '+mm(e.dur)}
 let raf=0;function loop(){draw();raf=au.paused?0:requestAnimationFrame(loop)}
 function btn(){$('play').textContent=au.paused?(au.ended?'Replay':'Play'):'Pause'}

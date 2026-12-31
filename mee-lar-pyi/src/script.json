@@ -1,46 +1,732 @@
 [
-{"id":"scam","my":"လူလိမ် vs ဘွားဘွား","en":"Scammer vs Grandma","lines":[
-{"k":1,"w":"gran","my":"သားရေ၊ အဘွားမှာ ပိုက်ဆံ သိန်းတစ်ထောင် ရှိတယ်။","en":"Son... Grandma has one hundred million kyats.","st":"frail sweet trembling old lady, innocent","stage":{"bg":"home","cast":["gran:phone"],"z":1.55}},
-{"k":2,"w":"scam","my":"သိန်းတစ်ထောင်! အဘွား! အိုတီပီလေး ပြောပေးပါ! အခုချက်ချင်း!","en":"ONE HUNDRED MILLION?! Grandma! Tell me the OTP! Right now!","st":"greedy, thrilled, shouting fast","sfx":"boing","stage":{"bg":"den","cast":["scam:phone+shock"],"fx":"cash","z":1.5,"shake":1}},
-{"k":3,"w":"gran","my":"ပေးမှာပေါ့ သားရယ်။ အဘွား ဖုန်းဘေလ် ကုန်နေလို့၊ တစ်သောင်းလောက် ဖြည့်ပေးပါလား။","en":"Of course, dear. But my phone is out of credit. Top me up ten thousand?","st":"frail sweet old lady, pleading","stage":{"bg":"home","cast":["gran:phone"]}},
-{"k":4,"w":"scam","my":"ဖြည့်ပြီးပြီ! အိုတီပီ ပေးပါ!","en":"Topped up! Now the OTP!","st":"impatient, excited, fast","sfx":"coin","stage":{"bg":"den","cast":["scam:phone"],"fx":"m1","z":1.4}},
-{"k":5,"w":"gran","my":"မီတာခလေးလည်း ကျန်သေးတယ်။","en":"There's also my electric bill.","st":"sweet old lady, innocent","stage":{"bg":"home","cast":["gran:phone"],"z":1.45}},
-{"k":6,"w":"scam","my":"ဆောင်ပြီးပြီ! အိုတီပီ! အိုတီပီ!","en":"PAID! OTP! OTP!","st":"desperate, yelling","sfx":"coin","stage":{"bg":"den","cast":["scam:phone"],"fx":"m2","z":1.55,"shake":1}},
-{"k":7,"w":"gran","my":"ဆန်လေး တစ်အိတ်လောက်ပါ သားရယ်။","en":"And maybe one little sack of rice, dear.","st":"very sweet old lady","stage":{"bg":"home","cast":["gran:phone"],"z":1.65}},
-{"k":8,"w":"scam","my":"ပို့လိုက်ပြီ! အိုတီပီ ပေးပါတော့ အဘွားရယ်!","en":"IT'S ON THE WAY! Please, Grandma, the OTP!","st":"crying, begging, voice breaking","sfx":"coin","stage":{"bg":"den","cast":["scam:phone"],"fx":"m3 tears","z":1.7,"shake":1}},
-{"k":"s1","w":"","d":1.1,"sfx":"scratch","stage":{"bg":"den","cast":["scam:phone+shock"],"fx":"zero0","z":1.8}},
-{"k":9,"w":"scam","my":"နေဦး၊ ကျွန်တော်က လူလိမ်လေ! အခု အဘွားက ကျွန်တော့်ကို လိမ်နေတာလား!","en":"Wait. I'M the scammer! Are you scamming ME?!","st":"shocked, realising, outraged","stage":{"bg":"den","cast":["scam:phone+shock"],"z":1.5}},
-{"k":10,"w":"gran","my":"သား၊ မင်းက ဒီနေ့ ငါးယောက်မြောက်ပဲ ရှိသေးတယ်။","en":"Son... you're only number five today.","st":"cold, slow, low, menacing mafia boss","sfx":"boom","stage":{"bg":"home","cast":["gran:cool+phone"],"z":1.8,"dark":1}},
-{"k":11,"w":"gran","my":"နောက်တစ်ယောက် ခေါ်လိုက်တော့!","en":"Next victim, please!","st":"commanding boss, loud","sfx":"boom","stage":{"bg":"home","cast":["girl:phone","son:phone","dad:phone","mom:phone","gran:cool+phone"],"fx":"callsign"}},
-{"k":12,"w":"mom","my":"သားရေ၊ အန်တီ့မှာ ပိုက်ဆံ သိန်းတစ်ထောင် ရှိတယ်။","en":"Son... Auntie has one hundred million kyats.","st":"fake sweet, innocent, pretending","stage":{"bg":"home","cast":["mom:phone","gran:cool+phone"]}}]},
-{"id":"power","my":"မီး ၃ မိနစ်ပဲ လာမယ်","en":"We get 3 minutes of power","lines":[
-{"k":1,"w":"dad","my":"မီးလာချိန် သုံးမိနစ်ပဲ ရမယ်! အားလုံး နေရာယူ!","en":"We get THREE MINUTES of electricity! Everyone, positions!","st":"army commander shouting orders, urgent","sfx":"siren","stage":{"bg":"home","cast":["dad:cool"],"dark":1,"z":1.6,"shake":1}},
-{"k":2,"w":"mom","my":"ထမင်းအိုး အဆင်သင့်!","en":"Rice cooker, ready!","st":"soldier shouting, fast","sfx":"hit","stage":{"bg":"home","cast":["mom:cool"],"dark":1,"z":1.7}},
-{"k":3,"w":"son","my":"ဖုန်း ဆယ့်လေးလုံး အဆင်သင့်!","en":"Fourteen phones, ready!","st":"soldier shouting, fast","sfx":"hit","stage":{"bg":"home","cast":["son:cool+phone"],"dark":1,"z":1.7}},
-{"k":4,"w":"gran","my":"ငါ့ပန်ကာ အဆင်သင့်!","en":"My fan, ready!","st":"old soldier shouting","sfx":"hit","stage":{"bg":"home","cast":["gran:cool"],"dark":1,"z":1.8}},
-{"k":5,"w":"dad","my":"မီးလာပြီ! သွား! သွား! သွား!","en":"POWER'S ON! GO! GO! GO!","st":"screaming, ecstatic, frantic","sfx":"on","stage":{"bg":"home","cast":["girl","son:phone+shock","dad","mom:shock","gran"],"shake":2}},
-{"k":6,"w":"mom","my":"ခလုတ်နှိပ်ပြီးပြီ! မြန်မြန်! မြန်မြန်!","en":"Button pressed! Hurry! Hurry!","st":"panicking, shouting very fast","sfx":"boing","stage":{"bg":"home","cast":["mom:shock"],"fx":"cooker","shake":2,"z":1.4}},
-{"k":7,"w":"dad","my":"တို့ လုပ်နိုင်တယ်ကွ! တို့ အောင်မြင်ပြီ!","en":"We did it! WE ACTUALLY DID IT!","st":"triumphant, crying with joy, screaming","stage":{"bg":"home","cast":["dad","mom"],"fx":"confetti","shake":1}},
-{"k":"s1","w":"","d":1.0,"sfx":"off","stage":{"bg":"home","cast":["dad:shock","mom:shock"],"dark":2}},
-{"k":8,"w":"son","my":"အဖေ၊ ကျွန်တော့်ဖုန်းတွေ ဘယ်ရောက်သွားလဲ။","en":"Dad... where did all my phones go?","st":"quiet, nervous, suspicious","stage":{"bg":"home","cast":["son","dad:shock"],"dark":1}},
-{"k":9,"w":"mom","my":"ထမင်းအိုးထဲမှာ။ ဖုန်းတွေ ကျက်နေပြီ။","en":"In the rice cooker. The phones are... fully cooked.","st":"horrified, slow, deadpan","sfx":"boom","stage":{"bg":"home","cast":["mom:shock"],"fx":"cooked","dark":1}},
-{"k":10,"w":"dad","my":"ဒါဆို၊ ဆန်က ဘယ်မှာလဲ။","en":"Then... where is the rice?","st":"terrified, slow whisper","stage":{"bg":"home","cast":["dad:shock"],"dark":1,"z":1.8}},
-{"k":11,"w":"girl","my":"အားသွင်းထားတယ်လေ။ ဆန်အိတ် အားပြည့်နေပြီ။","en":"On the charger. The rice is at 100 percent.","st":"bored, unimpressed teenager, deadpan","sfx":"boom","stage":{"bg":"home","cast":["girl"],"fx":"ricebag","dark":1}},
-{"k":"s2","w":"","d":1.5,"sfx":"ring","stage":{"bg":"home","cast":["dad:shock","mom:shock"],"fx":"cookring","dark":1}},
-{"k":12,"w":"gran","my":"ထမင်းအိုး ဖုန်းလာနေတယ်။ ကိုင်လိုက်ကြဦး။","en":"The rice cooker is ringing. Somebody answer it.","st":"calm, dry, bored old lady","stage":{"bg":"home","cast":["gran"],"fx":"cookring","dark":1}}]},
-{"id":"price","my":"ဈေးမေးမိတဲ့ည","en":"The night she asked the price","lines":[
-{"k":1,"w":"cc","my":"အရင် ဈေးမေးတဲ့သူက၊ အခုထိ ပြန်မလာသေးဘူး။","en":"The last person who asked the price... never came back.","st":"whispering, horror story, scared","sfx":"drone","stage":{"bg":"alley","cast":["cc:cool"],"z":1.6}},
-{"k":2,"w":"mom","my":"ကျွန်မ အင်္ကျီဈေးလေး မေးတာပါ!","en":"I'm just asking about a BLOUSE!","st":"annoyed, loud, exasperated","sfx":"scratch","stage":{"bg":"alley","cast":["mom","cc:cool"],"fx":"shirt"}},
-{"k":3,"w":"cc","my":"ရှူး! တိုးတိုးပြော! သူတို့ ကြားသွားမယ်!","en":"SHHH! Quiet! They'll hear you!","st":"panicked loud whisper","stage":{"bg":"alley","cast":["mom","cc:shock"],"z":1.4,"shake":1}},
-{"k":4,"w":"mom","my":"ဘယ်သူတွေ ကြားမှာလဲ!","en":"WHO will hear me?!","st":"angry, shouting","stage":{"bg":"alley","cast":["mom"],"z":1.6}},
-{"k":"s1","w":"","d":1.2,"sfx":"boom","stage":{"bg":"alley","cast":["mom:shock","cc:shock"],"fx":"eyes"}},
-{"k":5,"w":"star","my":"ဈေးလေး သိချင်လို့ပါရှင်။ ဈေးလေး ပြောပြပါ။","en":"Price please, sis... price pleeease...","st":"creepy slow zombie moan","stage":{"bg":"alley","cast":["son:zom","star:zom","man:zom"],"fx":"pm","z":1.35}},
-{"k":6,"w":"cc","my":"ကြားသွားပြီ! ပြေး! ပြေး!","en":"THEY HEARD! RUN! RUN!","st":"screaming in terror","sfx":"siren","stage":{"bg":"alley","cast":["cc:shock","mom:shock"],"fx":"speed","shake":2}},
-{"k":7,"w":"mom","my":"အခု ပြောမလား၊ မပြောဘူးလား!","en":"Are you going to tell me or NOT?!","st":"furious, shouting","stage":{"bg":"alley","cast":["mom","cc:shock"],"fx":"speed","shake":2,"p":1}},
-{"k":8,"w":"cc","my":"ကောင်းပြီ။ ဒါကို ဘယ်သူ့မှ မပြောနဲ့။ သုံးထောင်ပါ။","en":"Fine. Tell NO ONE. It's... three thousand.","st":"dramatic whisper, slow, revealing a deadly secret","stage":{"bg":"alley","cast":["cc:cool"],"z":1.85}},
-{"k":"s2","w":"","d":1.2,"sfx":"thunder","stage":{"bg":"alley","cast":["mom:shock","cc:shock"],"fx":"flash"}},
-{"k":9,"w":"mom","my":"သုံးထောင်? ဈေးကြီးလိုက်တာ! နောက်မှပဲ ဝယ်တော့မယ်နော်။","en":"Three thousand? So expensive! Maybe next time.","st":"casual, breezy, dismissive","sfx":"scratch","stage":{"bg":"alley","cast":["mom","cc:shock"]}},
-{"k":10,"w":"cc","my":"ဒီဈေးလေး ပြောဖို့ ငါ အသက်နဲ့ လဲခဲ့တာ!","en":"I RISKED MY LIFE TO TELL YOU THAT PRICE!","st":"screaming, sobbing, heartbroken","stage":{"bg":"alley","cast":["cc"],"fx":"tears","z":1.7,"shake":2}},
-{"k":11,"w":"dad","my":"အစ်မ၊ ဒီအင်္ကျီ ဈေးဘယ်လောက်လဲ။","en":"Hey sister, how much is this shirt?","st":"cheerful, clueless, friendly","stage":{"bg":"alley","cast":["dad","cc:shock"],"fx":"shirt"}},
-{"k":"s3","w":"","d":1.0,"sfx":"boom","stage":{"bg":"alley","cast":["cc:cool"],"z":2.0}}]}
+{
+"id": "power",
+"my": "မီး ၃ မိနစ်",
+"en": "Three minutes of power",
+"lines": [
+{
+"k": 1,
+"w": "dad",
+"my": "ဟေ့ကောင်တွေ။ ငါ တစ်ခါပဲ ပြောမယ်။",
+"en": "Listen up. I'm only saying this once.",
+"st": "low, tough, dead serious, slow threatening pauses",
+"stage": {
+"bg": "home",
+"cast": [
+"dad:pot"
+],
+"z": 1.9,
+"dark": 1
+},
+"gap": 0.7,
+"sfx": "boom"
+},
+{
+"k": 2,
+"w": "dad",
+"my": "မီးက သုံးမိနစ်ပဲ လာမယ်။ မှားရင်၊ ထမင်းမစားရဘူး။",
+"en": "Power comes for three minutes. Mess up, and nobody eats.",
+"st": "low, tough, dead serious, slow threatening pauses",
+"stage": {
+"bg": "home",
+"cast": [
+"dad:pot"
+],
+"z": 1.6,
+"dark": 1
+},
+"gap": 0.6
+},
+{
+"k": 3,
+"w": "mom",
+"my": "ထမင်းအိုး။ အဆင်သင့်။",
+"en": "Rice cooker. Ready.",
+"st": "deadly serious soldier, curt",
+"stage": {
+"bg": "home",
+"cast": [
+"mom:cool"
+],
+"z": 1.7,
+"dark": 1
+},
+"sfx": "hit"
+},
+{
+"k": 4,
+"w": "son",
+"my": "ဖုန်း ဆယ့်လေးလုံး။ အဆင်သင့်။",
+"en": "Fourteen phones. Ready.",
+"st": "serious soldier, curt",
+"stage": {
+"bg": "home",
+"cast": [
+"son:cool+phone"
+],
+"z": 1.7,
+"dark": 1
+},
+"sfx": "hit",
+"gap": 0.9
+},
+{
+"k": 5,
+"w": "dad",
+"my": "ဆယ့်လေးလုံး? မင်း ဖုန်းဆိုင် ဖွင့်ထားတာလား!",
+"en": "Fourteen?! You running a phone shop, you ▇▇▇?!",
+"st": "tough man suddenly shouting, voice cracking upward",
+"stage": {
+"bg": "home",
+"cast": [
+"son:shock+phone",
+"dad:pot"
+],
+"dark": 1,
+"shake": 1
+},
+"bleep": 1
+},
+{
+"k": 6,
+"w": "gran",
+"my": "ငါ့ပန်ကာကို ထိရင်၊ သေမယ်။",
+"en": "Touch my fan and you die.",
+"st": "cold, slow, menacing old mafia boss",
+"stage": {
+"bg": "home",
+"cast": [
+"gran:cool"
+],
+"z": 1.9,
+"dark": 1
+},
+"gap": 0.8,
+"sfx": "boom"
+},
+{
+"k": 7,
+"w": "dad",
+"my": "မီးလာပြီဟေ့! လုပ်! လုပ်! လုပ်!",
+"en": "POWER'S ON! GO! GO! GO!",
+"st": "tough man suddenly shouting, voice cracking upward",
+"stage": {
+"bg": "home",
+"cast": [
+"girl",
+"son:phone+shock",
+"dad:pot",
+"mom:shock",
+"gran:cool"
+],
+"shake": 2
+},
+"sfx": "on",
+"gap": 0.1
+},
+{
+"k": 8,
+"w": "mom",
+"my": "နှိပ်လိုက်ပြီ! နှိပ်လိုက်ပြီ!",
+"en": "I PRESSED IT! I PRESSED IT!",
+"st": "screaming in panic, very fast",
+"stage": {
+"bg": "home",
+"cast": [
+"mom:shock"
+],
+"z": 1.4,
+"shake": 2,
+"fx": "cooker"
+},
+"sfx": "boing",
+"gap": 0.1
+},
+{
+"k": 9,
+"w": "dad",
+"my": "ငါတို့ နိုင်ပြီကွ!",
+"en": "WE WON!",
+"st": "tough man screaming with joy, nearly crying",
+"stage": {
+"bg": "home",
+"cast": [
+"dad:pot",
+"mom"
+],
+"shake": 1,
+"fx": "confetti"
+},
+"gap": 0.1
+},
+{
+"k": "s1",
+"w": "",
+"d": 1.2,
+"sfx": "off",
+"stage": {
+"bg": "home",
+"cast": [
+"dad:pot",
+"mom:shock"
+],
+"dark": 2
+}
+},
+{
+"k": 10,
+"w": "son",
+"my": "အဖေ။ ကျွန်တော့်ဖုန်းတွေ ဘယ်မှာလဲ။",
+"en": "Dad. Where are my phones?",
+"st": "quiet, nervous",
+"stage": {
+"bg": "home",
+"cast": [
+"son",
+"dad:pot"
+],
+"dark": 1
+},
+"gap": 1.1
+},
+{
+"k": 11,
+"w": "mom",
+"my": "ထမင်းအိုးထဲမှာ။ ကျက်နေပြီ။",
+"en": "In the rice cooker. They're done.",
+"st": "flat, horrified whisper",
+"stage": {
+"bg": "home",
+"cast": [
+"mom:shock"
+],
+"z": 1.4,
+"dark": 1,
+"fx": "cooked"
+},
+"sfx": "boom",
+"gap": 0.7
+},
+{
+"k": 12,
+"w": "dad",
+"my": "ဒါဆို၊ ဆန်က ဘယ်မှာလဲ။",
+"en": "So... where's the rice?",
+"st": "low, tough, dead serious, slow threatening pauses",
+"stage": {
+"bg": "home",
+"cast": [
+"dad:pot"
+],
+"z": 1.9,
+"dark": 1
+},
+"gap": 0.8
+},
+{
+"k": 13,
+"w": "girl",
+"my": "အားသွင်းထားတယ်။ အားပြည့်နေပြီ။",
+"en": "Charging. It's at 100 percent.",
+"st": "bored, flat, unimpressed",
+"stage": {
+"bg": "home",
+"cast": [
+"girl"
+],
+"z": 1.4,
+"dark": 1,
+"fx": "ricebag"
+},
+"sfx": "ding",
+"gap": 0.5
+},
+{
+"k": "s2",
+"w": "",
+"d": 1.6,
+"sfx": "ring",
+"stage": {
+"bg": "home",
+"cast": [
+"son:shock",
+"dad:pot",
+"mom:shock"
+],
+"dark": 1,
+"fx": "cookring"
+}
+},
+{
+"k": 14,
+"w": "dad",
+"my": "မကိုင်နဲ့။ ငါ့အကြွေးရှင် ဖြစ်မယ်။",
+"en": "Don't answer it. It might be the guy I owe money.",
+"st": "low, tough, dead serious, slow threatening pauses",
+"stage": {
+"bg": "home",
+"cast": [
+"dad:pot"
+],
+"z": 1.8,
+"dark": 1
+},
+"gap": 0.9
+}
+]
+},
+{
+"id": "scam",
+"my": "လူလိမ် vs ဘွားဘွား",
+"en": "Scammer vs Grandma",
+"lines": [
+{
+"k": 1,
+"w": "scam",
+"my": "အဘွား။ ဒါ ဘဏ်ကနော်။ မလှုပ်နဲ့။",
+"en": "Grandma. This is the bank. Don't move.",
+"st": "fake tough, serious, threatening",
+"stage": {
+"bg": "den",
+"cast": [
+"scam:phone+cool"
+],
+"z": 1.5
+},
+"sfx": "boom",
+"gap": 0.6
+},
+{
+"k": 2,
+"w": "gran",
+"my": "သားရယ်၊ အဘွားမှာ သိန်းတစ်ထောင်ပဲ ရှိတာ။",
+"en": "Oh dear. I only have one hundred million kyats.",
+"st": "sweet frail innocent old lady",
+"stage": {
+"bg": "home",
+"cast": [
+"gran:phone"
+],
+"z": 1.5
+},
+"gap": 0.1
+},
+{
+"k": "s1",
+"w": "",
+"d": 1.3,
+"sfx": "scratch",
+"stage": {
+"bg": "den",
+"cast": [
+"scam:phone+shock"
+],
+"z": 1.9
+}
+},
+{
+"k": 3,
+"w": "scam",
+"my": "အဘွား။ ကျွန်တော် အဘွားကို ချစ်တယ်။",
+"en": "Grandma. I love you.",
+"st": "dead serious, deep emotion, slow",
+"stage": {
+"bg": "den",
+"cast": [
+"scam:phone"
+],
+"z": 1.8,
+"fx": "cash"
+},
+"gap": 0.7
+},
+{
+"k": 4,
+"w": "gran",
+"my": "ချစ်ရင်၊ ဖုန်းဘေလ် တစ်သောင်း ဖြည့်ပေး။",
+"en": "If you love me, top up my phone. Ten thousand.",
+"st": "sweet old lady",
+"stage": {
+"bg": "home",
+"cast": [
+"gran:phone"
+],
+"z": 1.5
+}
+},
+{
+"k": 5,
+"w": "scam",
+"my": "ဖြည့်ပြီးပြီ။ အိုတီပီပေး။",
+"en": "Done. Now the OTP.",
+"st": "fast, businesslike",
+"stage": {
+"bg": "den",
+"cast": [
+"scam:phone+cool"
+],
+"z": 1.5,
+"fx": "m1"
+},
+"sfx": "coin"
+},
+{
+"k": 6,
+"w": "gran",
+"my": "မီတာခလည်း ကျန်သေးတယ်။",
+"en": "There's still the electric bill.",
+"st": "sweet innocent old lady",
+"stage": {
+"bg": "home",
+"cast": [
+"gran:phone"
+],
+"z": 1.6
+}
+},
+{
+"k": 7,
+"w": "scam",
+"my": "ဆောင်ပြီးပြီ! အိုတီပီပေးတော့!",
+"en": "PAID! Give me the OTP!",
+"st": "losing patience, shouting",
+"stage": {
+"bg": "den",
+"cast": [
+"scam:phone+shock"
+],
+"z": 1.6,
+"shake": 1,
+"fx": "m2"
+},
+"sfx": "coin",
+"gap": 0.6
+},
+{
+"k": 8,
+"w": "gran",
+"my": "ဆန်တစ်အိတ်။",
+"en": "One sack of rice.",
+"st": "flat, calm, demanding",
+"stage": {
+"bg": "home",
+"cast": [
+"gran:phone"
+],
+"z": 1.9
+}
+},
+{
+"k": 9,
+"w": "scam",
+"my": "အဘွား! ကျွန်တော် ထမင်းဖိုးတောင် မကျန်တော့ဘူး!",
+"en": "GRANDMA! I can't even afford LUNCH now, ▇▇▇!",
+"st": "sobbing, screaming, voice breaking",
+"stage": {
+"bg": "den",
+"cast": [
+"scam:phone"
+],
+"z": 1.6,
+"shake": 2,
+"fx": "m3 tears"
+},
+"bleep": 1,
+"sfx": "coin"
+},
+{
+"k": "s2",
+"w": "",
+"d": 1.2,
+"sfx": "tick",
+"stage": {
+"bg": "den",
+"cast": [
+"scam:phone"
+],
+"z": 1.9,
+"fx": "zero0"
+}
+},
+{
+"k": 10,
+"w": "scam",
+"my": "နေဦး။ လူလိမ်က ကျွန်တော်လေ။",
+"en": "Wait. I'M the scammer.",
+"st": "slow realisation, quiet, confused",
+"stage": {
+"bg": "den",
+"cast": [
+"scam:phone+shock"
+],
+"z": 1.9
+},
+"gap": 0.8
+},
+{
+"k": 11,
+"w": "gran",
+"my": "သား။ မင်းက ဒီနေ့ ငါးယောက်မြောက်ပဲ ရှိသေးတယ်။",
+"en": "Son. You're only number five today.",
+"st": "cold, slow, low, menacing mafia boss",
+"stage": {
+"bg": "home",
+"cast": [
+"gran:cool+phone"
+],
+"z": 1.9,
+"dark": 1
+},
+"sfx": "boom",
+"gap": 0.7
+},
+{
+"k": 12,
+"w": "gran",
+"my": "နောက်တစ်ယောက် ခေါ်လိုက်။",
+"en": "Bring me the next one.",
+"st": "cold mafia boss giving an order",
+"stage": {
+"bg": "home",
+"cast": [
+"girl:phone",
+"son:phone",
+"dad:pot+phone",
+"mom:phone",
+"gran:cool+phone"
+],
+"fx": "callsign"
+},
+"sfx": "hit",
+"gap": 0.9
+},
+{
+"k": 13,
+"w": "scam",
+"my": "အဘွား။ အလုပ်ခေါ်သေးလား။",
+"en": "Grandma. Are you hiring?",
+"st": "small, humble, sincere",
+"stage": {
+"bg": "den",
+"cast": [
+"scam:phone"
+],
+"z": 1.9
+},
+"gap": 0.9
+}
+]
+},
+{
+"id": "price",
+"my": "ဈေးမေးမိတဲ့ည",
+"en": "Never ask the price",
+"lines": [
+{
+"k": 1,
+"w": "cc",
+"my": "အရင် ဈေးမေးတဲ့ကောင်။ ပြန်မလာတော့ဘူး။",
+"en": "The last guy who asked the price. He never came back.",
+"st": "slow terrified whisper, horror story",
+"stage": {
+"bg": "alley",
+"cast": [
+"cc:cool"
+],
+"z": 1.5
+},
+"sfx": "drone",
+"gap": 0.7
+},
+{
+"k": 2,
+"w": "mom",
+"my": "ငါ အင်္ကျီဈေး မေးနေတာ!",
+"en": "I'M ASKING ABOUT A SHIRT, ▇▇▇!",
+"st": "furious, shouting",
+"stage": {
+"bg": "alley",
+"cast": [
+"mom",
+"cc:cool"
+],
+"fx": "shirt"
+},
+"sfx": "scratch",
+"bleep": 1
+},
+{
+"k": 3,
+"w": "cc",
+"my": "ရှူး! သူတို့ ကြားသွားမယ်!",
+"en": "SHHH! They'll hear you!",
+"st": "panicked loud whisper",
+"stage": {
+"bg": "alley",
+"cast": [
+"mom",
+"cc:shock"
+],
+"z": 1.3,
+"shake": 1
+}
+},
+{
+"k": 4,
+"w": "mom",
+"my": "ဘယ်သူတွေလဲ!",
+"en": "WHO?!",
+"st": "angry shout",
+"stage": {
+"bg": "alley",
+"cast": [
+"mom"
+],
+"z": 1.8
+},
+"gap": 0.4
+},
+{
+"k": "s1",
+"w": "",
+"d": 1.4,
+"sfx": "boom",
+"stage": {
+"bg": "alley",
+"cast": [
+"mom:shock",
+"cc:shock"
+],
+"fx": "eyes"
+}
+},
+{
+"k": 5,
+"w": "star",
+"my": "ဈေးလေး၊ သိချင်လို့ပါ။",
+"en": "Price... pleeease...",
+"st": "creepy slow zombie moan",
+"stage": {
+"bg": "alley",
+"cast": [
+"son:zom",
+"star:zom",
+"man:zom"
+],
+"z": 1.2,
+"fx": "pm"
+},
+"gap": 0.3
+},
+{
+"k": 6,
+"w": "dad",
+"my": "နောက်ဆုတ်! အားလုံး အင်ဘောက်ထဲ ဝင်!",
+"en": "GET BACK! EVERYBODY INTO THE INBOX!",
+"st": "tough man suddenly shouting, voice cracking upward",
+"stage": {
+"bg": "alley",
+"cast": [
+"dad:pot"
+],
+"z": 1.6,
+"shake": 2,
+"fx": "speed"
+},
+"sfx": "siren",
+"gap": 0.5
+},
+{
+"k": 7,
+"w": "cc",
+"my": "ကောင်းပြီ။ သုံးထောင်။ ဘယ်သူ့မှ မပြောနဲ့။",
+"en": "Fine. Three thousand. Tell no one.",
+"st": "slow trembling whisper, revealing a deadly secret",
+"stage": {
+"bg": "alley",
+"cast": [
+"cc:cool"
+],
+"z": 1.9
+},
+"gap": 0.3
+},
+{
+"k": "s2",
+"w": "",
+"d": 1.2,
+"sfx": "boom",
+"stage": {
+"bg": "alley",
+"cast": [
+"mom:shock",
+"cc:shock"
+],
+"fx": "flash"
+}
+},
+{
+"k": 8,
+"w": "mom",
+"my": "သုံးထောင်? ဈေးကြီးလိုက်တာ။ မဝယ်တော့ဘူး။",
+"en": "Three thousand? Too expensive. Never mind.",
+"st": "casual, breezy, dismissive",
+"stage": {
+"bg": "alley",
+"cast": [
+"mom",
+"cc:shock"
+]
+},
+"sfx": "scratch",
+"gap": 0.9
+},
+{
+"k": 9,
+"w": "cc",
+"my": "ငါ ဒီဈေးကို အသက်နဲ့ ကာကွယ်ထားတာ!",
+"en": "I GUARDED THAT PRICE WITH MY LIFE!",
+"st": "screaming, sobbing, heartbroken",
+"stage": {
+"bg": "alley",
+"cast": [
+"cc"
+],
+"z": 1.7,
+"shake": 2,
+"fx": "tears"
+},
+"gap": 1.0
+},
+{
+"k": 10,
+"w": "dad",
+"my": "အစ်မ။ ငါ့ဆိုဒ် ရှိလား။",
+"en": "Sister. You got that in my size?",
+"st": "low, tough, dead serious, slow threatening pauses",
+"stage": {
+"bg": "alley",
+"cast": [
+"dad:pot",
+"cc:shock"
+],
+"fx": "shirt"
+},
+"gap": 0.4
+},
+{
+"k": "s3",
+"w": "",
+"d": 1.3,
+"sfx": "boom",
+"stage": {
+"bg": "alley",
+"cast": [
+"cc:shock"
+],
+"z": 2.1
+}
+}
+]
+}
 ]
