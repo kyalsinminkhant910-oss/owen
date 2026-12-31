@@ -4,8 +4,8 @@ export const rgb=h=>[1,3,5].map(i=>(parseInt(h.slice(i,i+2),16)/255).toFixed(3))
 /* roughness by outline group: skin, hair, eyes, teeth, cloth, lizard ... */
 const R={3:.52,4:.42,5:.08,7:.2,8:.3,11:.88,13:.85,21:.5,22:.5,23:.5,24:.3,26:.07,27:.18,28:.45,41:.95,42:.95,43:.38,44:.95,45:.45,52:.9,53:.9,54:.9,61:.25};
 export function ink(o={}){const id=o.id??0,m=new THREE.MeshPhysicalMaterial({color:'#fff',roughness:R[id]??.7,side:o.two?2:0,envMapIntensity:1});if([5,26].includes(id)){m.clearcoat=1;m.clearcoatRoughness=.03}if([11,13,54].includes(id)){m.sheen=.5;m.sheenRoughness=.6}
- const skin=id===3;m.onBeforeCompile=s=>{s.vertexShader='varying vec3 rp;varying float vd;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nrp=position;').replace('#include <project_vertex>','#include <project_vertex>\nvd=-mvPosition.z;');
-  s.fragmentShader='layout(location=1) out highp vec4 gN;varying vec3 rp;varying float vd;'+(o.decl||'')+'\n'+s.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
+ const skin=id===3;m.onBeforeCompile=s=>{s.vertexShader=(o.inn?'attribute float inn;varying float vi;\n':'')+'varying vec3 rp;varying float vd;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nrp=position;'+(o.inn?'vi=inn;':'')).replace('#include <project_vertex>','#include <project_vertex>\nvd=-mvPosition.z;');
+  s.fragmentShader='layout(location=1) out highp vec4 gN;varying vec3 rp;varying float vd;'+(o.inn?'varying float vi;':'')+(o.decl||'')+'\n'+s.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
   vec3 col=vec3(${rgb(o.c||(o.red?'#ff3b4e':'#fff4dc'))});float tone=${(o.c||o.red?1:(o.tone??1)).toFixed(3)},red=0.,lit=1.;{${o.paint||''}}col=mix(vec3(.07,.04,.06),col,clamp(tone,0.,1.));col=pow(col,vec3(2.2));diffuseColor.rgb=col;`)
   .replace('#include <emissivemap_fragment>',`#include <emissivemap_fragment>
   ${o.flat?'totalEmissiveRadiance+=col*.75;':''}${skin?'{float fr=pow(1.-clamp(dot(normalize(normal),normalize(vViewPosition)),0.,1.),2.5);totalEmissiveRadiance+=col*vec3(.10,.035,.02)+vec3(.30,.07,.03)*fr*.35;}':''}`)
