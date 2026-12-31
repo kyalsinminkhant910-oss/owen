@@ -54,7 +54,7 @@ if MODE=='refs':
     for c,(p,t) in V.items():os.path.exists(f'{O}/ref-{c}.wav') or rec('ref-'+c,t,[(p,None,2.0,s) for s in(1,2,3)])
 if MODE=='lines':
     for m,l in LN:
-        R=f"{O}/ref-{l['w']}.wav";rec(m,l['my'],[(l['st'],R,2.0,11),(l['st'],R,2.6,12),('',R,2.0,13)][:TAKES])
+        R=f"{O}/ref-{l['w']}.wav";rec(m,l['my'],[(l['st'],R,2.0,11),(l['st'],R,2.6,12),('',R,2.0,13),('',R,2.6,14),(l['st'],R,1.6,15)][:5 if m in only else TAKES])
 if MODE=='pick':
     for m,t in [('ref-'+c,V[c][1]) for c in V]+[(m,l['my']) for m,l in LN]:
         if glob.glob(f'{O}/takes/{m}@*.wav') and (not only or m in only):pick(m,t)
