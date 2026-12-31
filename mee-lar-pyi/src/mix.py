@@ -33,7 +33,7 @@ def sfx(k):
         return o
     if k=='drone':t=T(3);return (np.sin(tau*55*t)+np.sin(tau*58.3*t)+.5*np.sin(tau*82*t))*np.sin(np.pi*t/3)*.11
 beep=lambda d:np.sin(tau*1000*T(d))*.2*np.minimum(1,np.minimum(T(d),d-T(d))*200)
-ROOT={'power':46.2,'scam':43.7,'price':41.2};BPM={'power':126,'scam':96,'price':84};out=[]
+ROOT={'power':46.2,'scam':43.7,'price':41.2,'debt':49};BPM={'power':126,'scam':96,'price':84,'debt':108};out=[]
 for e in json.load(open(D+'/script.json')):
     t=.35;L=[];vo=[];quiet=[]
     for l in e['lines']:

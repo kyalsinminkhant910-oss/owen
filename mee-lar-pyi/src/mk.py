@@ -50,5 +50,22 @@ S("s2",1.2,"boom",g(A,"mom:shock cc:shock",fx="flash")),
 L(8,"mom","သုံးထောင်? ဈေးကြီးလိုက်တာ။ မဝယ်တော့ဘူး။","Three thousand? Too expensive. Never mind.","casual, breezy, dismissive",g(A,"mom cc:shock"),sfx="scratch",gap=.9),
 L(9,"cc","ငါ ဒီဈေးကို အသက်နဲ့ ကာကွယ်ထားတာ!","I GUARDED THAT PRICE WITH MY LIFE!","screaming, sobbing, heartbroken",g(A,"cc",z=1.7,shake=2,fx="tears"),gap=1.0),
 L(10,"dad","အစ်မ။ ငါ့ဆိုဒ် ရှိလား။","Sister. You got that in my size?",low,g(A,"dad:pot cc:shock",fx="shirt"),gap=.4),
-S("s3",1.3,"boom",g(A,"cc:shock",z=2.1))])]
+S("s3",1.3,"boom",g(A,"cc:shock",z=2.1))]),
+dict(id="debt",my="အဖေ့အကြွေး",en="Dad never forgets a debt",lines=[
+L(1,"dad","ငါ အကြွေးကို ဘယ်တော့မှ မမေ့ဘူး။","I never forget a debt.",low,g(H,"dad:pot",z=1.9,dark=1),sfx="boom",gap=.6),
+L(2,"dad","နှစ်ထောင့်ဆယ့်လေး။ ဦးလေးမြင့်။ ငါးရာကျပ်။","2014. Uncle Myint. Five hundred kyats.",low,g(H,"dad:pot",z=1.6,dark=1),gap=.6),
+L(3,"mom","ရှင် ချေးထားတဲ့ ငါးသိန်းကရော။","And the five hundred THOUSAND you borrowed?","flat, suspicious, unimpressed wife",g(H,"mom dad:pot"),sfx="scratch",gap=.1),
+S("s1",1.4,"tick",g(H,"dad:pot",z=1.9)),
+L(4,"dad","ဘယ်တုန်းကလဲ။","When was that?",low,g(H,"dad:pot",z=2.0),gap=.6),
+L(5,"cc","ငါ့ပိုက်ဆံ ဘယ်တော့ ပေးမှာလဲ!","WHEN ARE YOU PAYING ME BACK, ▇▇▇?!","furious, screaming into a phone",g(A,"cc:phone",z=1.6,shake=2),sfx="ring",bleep=1),
+L(6,"dad","အဖေ မရှိဘူးခင်ဗျ။ ကျွန်တော် သားပါ။","My dad's not home, sir. This is his son.","tiny squeaky fake child voice, very polite",g(H,"dad:pot+phone",z=1.8),gap=.7),
+L(7,"son","ကျွန်တော်က ဒီမှာလေ။","But I'm right here.","confused, quiet",g(H,"son dad:pot+phone"),gap=.7),
+L(8,"dad","မင်းက ဘယ်သူလဲ။","Who are you?",low,g(H,"dad:pot+phone",z=2.0),gap=.6),
+L(9,"cc","တံခါးဖွင့်! မင်းရှိတာ ငါသိတယ်!","OPEN UP! I KNOW YOU'RE IN THERE!",yell,g(A,"cc",z=1.6,shake=2),sfx="hit",gap=.3),
+L(10,"gran","သူ မရှိဘူးတဲ့။ သူကိုယ်တိုင် ပြောခိုင်းတာ။","He's not home. He told me so himself.","sweet innocent old lady, sincere",g(H,"gran cc"),gap=.9),
+L(11,"cc","အဲဒီ အိုးကြီးက လှုပ်နေတယ်။","That pot is moving.","slow, suspicious, low",g(H,"cc",z=1.4,fx="hidepot"),sfx="drone",gap=.8),
+L(12,"dad","ငါ အိုးပါ။","I'm a pot.",low,g(H,"cc:shock",z=1.4,fx="hidepot"),gap=1.1),
+L(13,"uncle","ဟို ငါးရာ၊ လာဆပ်တာပါ။","Hello... I came to pay back that five hundred.","shy, polite, soft old man",g(H,"uncle cc"),sfx="ding",gap=.5),
+S("s2",.9,"boing",g(H,"dad:pot+shock",z=1.6)),
+L(14,"dad","အတိုးရော။","And the interest?",low,g(H,"dad:pot",z=2.0,dark=1),sfx="boom",gap=.9)])]
 json.dump(E,open('script.json','w'),ensure_ascii=False,indent=0)

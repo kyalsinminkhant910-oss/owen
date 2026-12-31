@@ -13,6 +13,7 @@ V={"gran":("An 80 year old Burmese grandmother, thin raspy cracking voice, very 
 "son":("A squeaky energetic teenage boy, cracking voice, comedy cartoon","ဟာ အဖေရာ! ဘာကြီးလဲ! ကျွန်တော် မလုပ်ချင်ဘူး!"),
 "girl":("A bored sarcastic teenage girl, flat drawling, high voice","အဖေရယ်၊ တော်ပါတော့။ ရှက်စရာကြီး။"),
 "cc":("A shrill hysterical middle-aged gossip lady, wildly dramatic soap opera acting, screaming and whispering","အမလေး! ကြားပြီးပြီလား! ဖြစ်မှ ဖြစ်ရလေ! မယုံနိုင်ဘူး!"),
+"uncle":("A shy polite soft-spoken man in his sixties, gentle slightly hoarse voice, hesitant","ဟို၊ အနှောင့်အယှက် ဖြစ်သွားရင် တောင်းပန်ပါတယ်ခင်ဗျာ။"),
 "star":("A breathy exaggerated young woman, eerie sing-song voice","ချစ်တို့ရေ! ဒီမှာ ကြည့်ပါဦး! အရမ်း လှတယ်နော်!")}
 if MODE!="pick":tts=VoxCPM.from_pretrained("openbmb/VoxCPM2",load_denoiser=False,optimize=False)
 sr=48000

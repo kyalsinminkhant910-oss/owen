@@ -728,5 +728,262 @@
 }
 }
 ]
+},
+{
+"id": "debt",
+"my": "အဖေ့အကြွေး",
+"en": "Dad never forgets a debt",
+"lines": [
+{
+"k": 1,
+"w": "dad",
+"my": "ငါ အကြွေးကို ဘယ်တော့မှ မမေ့ဘူး။",
+"en": "I never forget a debt.",
+"st": "low, tough, dead serious, slow threatening pauses",
+"stage": {
+"bg": "home",
+"cast": [
+"dad:pot"
+],
+"z": 1.9,
+"dark": 1
+},
+"sfx": "boom",
+"gap": 0.6
+},
+{
+"k": 2,
+"w": "dad",
+"my": "နှစ်ထောင့်ဆယ့်လေး။ ဦးလေးမြင့်။ ငါးရာကျပ်။",
+"en": "2014. Uncle Myint. Five hundred kyats.",
+"st": "low, tough, dead serious, slow threatening pauses",
+"stage": {
+"bg": "home",
+"cast": [
+"dad:pot"
+],
+"z": 1.6,
+"dark": 1
+},
+"gap": 0.6
+},
+{
+"k": 3,
+"w": "mom",
+"my": "ရှင် ချေးထားတဲ့ ငါးသိန်းကရော။",
+"en": "And the five hundred THOUSAND you borrowed?",
+"st": "flat, suspicious, unimpressed wife",
+"stage": {
+"bg": "home",
+"cast": [
+"mom",
+"dad:pot"
+]
+},
+"sfx": "scratch",
+"gap": 0.1
+},
+{
+"k": "s1",
+"w": "",
+"d": 1.4,
+"sfx": "tick",
+"stage": {
+"bg": "home",
+"cast": [
+"dad:pot"
+],
+"z": 1.9
+}
+},
+{
+"k": 4,
+"w": "dad",
+"my": "ဘယ်တုန်းကလဲ။",
+"en": "When was that?",
+"st": "low, tough, dead serious, slow threatening pauses",
+"stage": {
+"bg": "home",
+"cast": [
+"dad:pot"
+],
+"z": 2.0
+},
+"gap": 0.6
+},
+{
+"k": 5,
+"w": "cc",
+"my": "ငါ့ပိုက်ဆံ ဘယ်တော့ ပေးမှာလဲ!",
+"en": "WHEN ARE YOU PAYING ME BACK, ▇▇▇?!",
+"st": "furious, screaming into a phone",
+"stage": {
+"bg": "alley",
+"cast": [
+"cc:phone"
+],
+"z": 1.6,
+"shake": 2
+},
+"sfx": "ring",
+"bleep": 1
+},
+{
+"k": 6,
+"w": "dad",
+"my": "အဖေ မရှိဘူးခင်ဗျ။ ကျွန်တော် သားပါ။",
+"en": "My dad's not home, sir. This is his son.",
+"st": "tiny squeaky fake child voice, very polite",
+"stage": {
+"bg": "home",
+"cast": [
+"dad:pot+phone"
+],
+"z": 1.8
+},
+"gap": 0.7
+},
+{
+"k": 7,
+"w": "son",
+"my": "ကျွန်တော်က ဒီမှာလေ။",
+"en": "But I'm right here.",
+"st": "confused, quiet",
+"stage": {
+"bg": "home",
+"cast": [
+"son",
+"dad:pot+phone"
+]
+},
+"gap": 0.7
+},
+{
+"k": 8,
+"w": "dad",
+"my": "မင်းက ဘယ်သူလဲ။",
+"en": "Who are you?",
+"st": "low, tough, dead serious, slow threatening pauses",
+"stage": {
+"bg": "home",
+"cast": [
+"dad:pot+phone"
+],
+"z": 2.0
+},
+"gap": 0.6
+},
+{
+"k": 9,
+"w": "cc",
+"my": "တံခါးဖွင့်! မင်းရှိတာ ငါသိတယ်!",
+"en": "OPEN UP! I KNOW YOU'RE IN THERE!",
+"st": "tough man suddenly shouting, voice cracking upward",
+"stage": {
+"bg": "alley",
+"cast": [
+"cc"
+],
+"z": 1.6,
+"shake": 2
+},
+"sfx": "hit",
+"gap": 0.3
+},
+{
+"k": 10,
+"w": "gran",
+"my": "သူ မရှိဘူးတဲ့။ သူကိုယ်တိုင် ပြောခိုင်းတာ။",
+"en": "He's not home. He told me so himself.",
+"st": "sweet innocent old lady, sincere",
+"stage": {
+"bg": "home",
+"cast": [
+"gran",
+"cc"
+]
+},
+"gap": 0.9
+},
+{
+"k": 11,
+"w": "cc",
+"my": "အဲဒီ အိုးကြီးက လှုပ်နေတယ်။",
+"en": "That pot is moving.",
+"st": "slow, suspicious, low",
+"stage": {
+"bg": "home",
+"cast": [
+"cc"
+],
+"z": 1.4,
+"fx": "hidepot"
+},
+"sfx": "drone",
+"gap": 0.8
+},
+{
+"k": 12,
+"w": "dad",
+"my": "ငါ အိုးပါ။",
+"en": "I'm a pot.",
+"st": "low, tough, dead serious, slow threatening pauses",
+"stage": {
+"bg": "home",
+"cast": [
+"cc:shock"
+],
+"z": 1.4,
+"fx": "hidepot"
+},
+"gap": 1.1
+},
+{
+"k": 13,
+"w": "uncle",
+"my": "ဟို ငါးရာ၊ လာဆပ်တာပါ။",
+"en": "Hello... I came to pay back that five hundred.",
+"st": "shy, polite, soft old man",
+"stage": {
+"bg": "home",
+"cast": [
+"uncle",
+"cc"
+]
+},
+"sfx": "ding",
+"gap": 0.5
+},
+{
+"k": "s2",
+"w": "",
+"d": 0.9,
+"sfx": "boing",
+"stage": {
+"bg": "home",
+"cast": [
+"dad:pot+shock"
+],
+"z": 1.6
+}
+},
+{
+"k": 14,
+"w": "dad",
+"my": "အတိုးရော။",
+"en": "And the interest?",
+"st": "low, tough, dead serious, slow threatening pauses",
+"stage": {
+"bg": "home",
+"cast": [
+"dad:pot"
+],
+"z": 2.0,
+"dark": 1
+},
+"sfx": "boom",
+"gap": 0.9
+}
+]
 }
 ]
