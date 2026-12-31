@@ -62,6 +62,6 @@ def drift(a,b,g=1,st=.30,sw=.5):   # Nga Lwint's theme: slow, floating, always a
         t+=st;k+=1
 court=lambda a,b:clean(a,b,.8,.26)
 geek(0,c['l01']-.15,.95); drift(c['l01']-.1,c['l01e']+.1,.7); geek(c['n02']-.05,c['n03']-.1,.95)
-drift(c['n03']-.05,c['h01']-.1,.7); geek(c['h01'],c['n04']-.1,.85); drums(c['n04']-.05,c['v01']-.15,.75,.12)
+drift(c['n03']-.05,c['h01']-.1,.7); geek(c['h01'],c['n04']-.1,.85); drums(c['n04']-.05,c['v01']-.15,.6,.12)
 march(c['v01']-.05,c['open']-.35,1.0,.16,.15); court(c['open']+.05,c['n06']-.1); geek(c['n06'],c['b01']-.15,.85)
 court(c['b01'],c['l02']-.35); drift(c['l02']-.3,c['l02e']+.3,.7); pop(c['n07']-.05,D,1.0)
