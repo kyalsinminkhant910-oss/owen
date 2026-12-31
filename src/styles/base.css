@@ -1,0 +1,8 @@
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;color:var(--ink);font-family:Barlow,"Noto Sans Myanmar",system-ui,sans-serif;font-size:16px;line-height:1.5}
+body,h1,h2,h3,p,ul,ol,dl,dd,figure,blockquote{margin:0}
+ul,ol{padding:0}
+button,input{font:inherit;color:inherit}
+[hidden]{display:none!important}
+[lang=my]{font-family:"Noto Sans Myanmar",sans-serif;line-height:1.95}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
