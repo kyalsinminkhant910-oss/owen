@@ -17,6 +17,6 @@ for c,d in V.items():
     if not os.path.exists(p) or f'ref-{c}' in only: torch.manual_seed(len(d)+len(only));go(p,text=f"({d}){REF}")
 if only and all(o.startswith('ref-') for o in only): sys.exit()
 for e in json.load(open(D+'/script.json')):
-    for i,l in enumerate(e['lines']):
-        n=f"{e['id']}-{i}";p=f'{O}/{n}.wav'
-        if (only and n in only) or not os.path.exists(p): go(p,text=("(expressive, angry, shouting)" if len(l)>3 else "(expressive, comedic)")+l[1],reference_wav_path=f'{O}/ref-{l[0]}.wav')
+    for l in e['lines']:
+        n=f"{e['id']}-{l['k']}";p=f'{O}/{n}.wav'
+        if (only and n in only) or not os.path.exists(p): go(p,text=l['my'],reference_wav_path=f"{O}/ref-{l['w']}.wav")

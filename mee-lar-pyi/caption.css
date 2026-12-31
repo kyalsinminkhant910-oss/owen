@@ -1,0 +1,9 @@
+/* captions over the 9:16 picture; sizes follow the picture's width */
+.pic{position:relative;container-type:inline-size;overflow:hidden;background:#5b2a6a;aspect-ratio:9/16}
+.pic svg{display:block;width:100%;height:100%}
+.pic .top{position:absolute;left:0;right:0;top:6.8%;text-align:center;font:800 5.6cqw/1.7 'Noto Sans Myanmar','Myanmar Text',Padauk,sans-serif;color:#fff}
+.pic .top span{background:#d92f4c;border-radius:5cqw;padding:.6cqw 4.5cqw;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.pic .cap{position:absolute;left:4%;right:15%;bottom:14%;text-align:center}
+.pic .cap p{display:inline-block;margin:0;background:#2a0a40eb;color:#fff;border-radius:4cqw;padding:1cqw 4cqw 2.6cqw;font:600 5.7cqw/1.7 'Noto Sans Myanmar','Myanmar Text',Padauk,sans-serif;text-wrap:balance}
+.pic .cap b{display:block;font:600 4.3cqw/1.25 'Baloo 2',sans-serif;color:#ffe48a}
+.pic .cap:empty,.pic .top:empty{display:none}

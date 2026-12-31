@@ -20,13 +20,13 @@ def drum():
     t=np.arange(int(.35*SR))/SR;add(b,.36,np.random.default_rng(1).normal(size=len(t))*np.exp(-t*13)*.045);return b
 S=[261.6,293.7,329.6,392,440,523.3,587.3,659.3,784];out=[]
 for ei,e in enumerate(json.load(open(D+'/script.json'))):
-    t=2.5;L=[];vo=[]
+    t=1.9;L=[];vo=[]
     for i,l in enumerate(e['lines']):
-        x,sr=sf.read(f"{W}/{e['id']}-{i}.wav");assert sr==SR;x=trim(x);r=np.sqrt((x[np.abs(x)>.02]**2).mean());x=np.tanh(x/r*.15*1.1)
+        x,sr=sf.read(f"{W}/{e['id']}-{l['k']}.wav");assert sr==SR;x=trim(x);r=np.sqrt((x[np.abs(x)>.02]**2).mean());x=np.tanh(x/r*.15*1.1)
         d=len(x)/SR;h=SR//25;en=np.array([np.sqrt((x[j:j+h]**2).mean()) for j in range(0,len(x),h)]);en=np.clip((en/np.percentile(en,92))**.8,0,1);en[en<.13]=0
-        L.append(dict(w=l[0],my=l[1],en=l[2],p=int(len(l)>3),s=round(t,3),d=round(d,3),e=''.join(str(int(v*9)) for v in en)));vo.append((t,x))
+        L.append(dict(l,s=round(t,3),d=round(d,3),e=''.join(str(int(v*9)) for v in en)));vo.append((t,x))
         t+=d+(.75 if i>=len(e['lines'])-2 else .34)
-    end=round(t,3);dur=end+3;N=int(dur*SR);V=np.zeros(N);M=np.zeros(N);rg=np.random.default_rng(ei+3);bt=60/[112,120,108,116,124][ei]
+    end=round(t,3);dur=end+3.4;N=int(dur*SR);V=np.zeros(N);M=np.zeros(N);rg=np.random.default_rng(ei+3);bt=60/[112,120,108,116,124][ei]
     for a,x in vo:add(V,a,x)
     k=4;q=0
     for s in np.arange(0,dur-.6,bt/2):
@@ -38,7 +38,7 @@ for ei,e in enumerate(json.load(open(D+'/script.json'))):
     mix=V+M*duck
     for a in range(5):add(mix,.1+a*.09,note(S[[0,2,3,5,8][a]],1.2,.11));add(mix,end+a*.09,note(S[[8,5,3,2,5][a]],1.4,.11))
     for i,l in enumerate(L):
-        if l['p']:add(mix,l['s']-.22,boing())
+        if l.get('p'):add(mix,l['s']-.22,boing())
     add(mix,L[-1]['s']+L[-1]['d']+.05,drum());mix*=.94/np.abs(mix).max()
     sf.write('/tmp/m.wav',mix,SR);subprocess.run(['ffmpeg','-y','-loglevel','error','-i','/tmp/m.wav','-ac','1','-b:a','96k',f"{R}/audio/{e['id']}.mp3"],check=True)
     out.append(dict(id=e['id'],my=e['my'],en=e['en'],dur=round(dur,2),end=end,lines=L));print(e['id'],round(dur,1))

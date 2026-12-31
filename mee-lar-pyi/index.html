@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="my"><head><meta charset="utf-8">
 <title>မီးလာပြီ! Power's back</title>
-<meta name="claude:search" content="An animated cartoon series with Burmese voices and English subtitles: a Yangon family, their gossiping neighbour and a gecko narrator argue about whose fault everyday problems are. Pick one of five short episodes and watch, with play, seek and subtitle controls. Soft, rounded storybook-style 2D animation with lip-sync. Also: Myanmar sitcom, family comedy, satire cartoon.">
+<meta name="claude:search" content="An animated cartoon series with Burmese voices and English subtitles: a Yangon family, their gossiping neighbour and a gecko narrator argue about whose fault everyday problems are. Pick one of five vertical episodes, each a little over a minute, and watch, with play, seek and subtitle controls. Soft, rounded storybook-style 2D animation with lip-sync. Also: Myanmar sitcom, family comedy, satire cartoon.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;600;800&family=Baloo+2:wght@500;600;800&display=swap">
 <style>
@@ -12,26 +12,31 @@ body{margin:0;color-scheme:light;background:var(--sun);color:var(--ink);font:500
 header{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 18px;padding-block:12px 8px}
 h1{margin:0;font:800 clamp(30px,6vw,46px)/1.5 "Noto Sans Myanmar","Myanmar Text",Padauk,sans-serif}
 header p{margin:0;font-size:18px}
-#player{background:var(--ink);color:#fff;border-radius:26px;overflow:hidden}
-#stage{display:block;width:100%;aspect-ratio:16/9;background:#5b2a6a;cursor:pointer}
-#cap{min-height:136px;padding:10px 20px 2px;text-align:center}
-#who{font-weight:600;font-size:16px}
-#my{font:600 clamp(18px,2.6vw,25px)/1.8 "Noto Sans Myanmar","Myanmar Text",Padauk,sans-serif}
-#en{font-size:clamp(16px,2vw,19px);line-height:1.35;color:#ecdcf5}
-.my #en,.en #my{display:none}
-#ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:8px 20px 20px}
+.show{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:28px;align-items:start;padding-bottom:42px}
+#player{background:var(--ink);color:#fff;border-radius:30px;overflow:hidden}
+#pic{cursor:pointer}
+/* captions over the 9:16 picture; sizes follow the picture's width */
+.pic{position:relative;container-type:inline-size;overflow:hidden;background:#5b2a6a;aspect-ratio:9/16}
+.pic svg{display:block;width:100%;height:100%}
+.pic .top{position:absolute;left:0;right:0;top:6.8%;text-align:center;font:800 5.6cqw/1.7 'Noto Sans Myanmar','Myanmar Text',Padauk,sans-serif;color:#fff}
+.pic .top span{background:#d92f4c;border-radius:5cqw;padding:.6cqw 4.5cqw;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.pic .cap{position:absolute;left:4%;right:15%;bottom:14%;text-align:center}
+.pic .cap p{display:inline-block;margin:0;background:#2a0a40eb;color:#fff;border-radius:4cqw;padding:1cqw 4cqw 2.6cqw;font:600 5.7cqw/1.7 'Noto Sans Myanmar','Myanmar Text',Padauk,sans-serif;text-wrap:balance}
+.pic .cap b{display:block;font:600 4.3cqw/1.25 'Baloo 2',sans-serif;color:#ffe48a}
+.pic .cap:empty,.pic .top:empty{display:none}
+.my .cap b{display:none}.en .cap p{font-size:0;padding-top:2.6cqw}.en .cap b{font-size:5.4cqw}
+#ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:14px 16px 18px}
 button{font:inherit;font-weight:600;min-height:46px;border:0;border-radius:23px;padding:4px 20px;cursor:pointer;background:#57306a;color:#fff}
 button:hover{background:#6d4182}#play{background:var(--red);min-width:112px}#play:hover{background:#c02440}
 :focus-visible{outline:4px solid #fff;outline-offset:2px;box-shadow:0 0 0 8px var(--ink)}
 #seek{flex:1 1 170px;height:46px;accent-color:var(--sun)}#time{font-variant-numeric:tabular-nums;font-size:15px}
 h2{font-size:32px;line-height:1.25;margin:0 0 18px}
-#eps{list-style:none;margin:0;padding:26px 0 42px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}#eps li{grid-column:span 2}#eps li:nth-child(-n+2){grid-column:span 3}
-@media(min-width:900px){#eps{grid-template-columns:repeat(5,minmax(0,1fr))}#eps li,#eps li:nth-child(-n+2){grid-column:auto}}
-@media(max-width:560px){#eps li,#eps li:nth-child(-n+2){grid-column:span 3}#eps li:last-child{grid-column:span 6}}
-#eps button{display:flex;flex-direction:column;justify-content:flex-start;width:100%;height:100%;text-align:start;padding:0 0 12px;border-radius:20px;overflow:hidden;background:var(--cream);color:var(--ink);line-height:1.35}
+#eps{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+#eps button{display:grid;grid-template-columns:96px minmax(0,1fr);gap:0 18px;align-items:center;width:100%;text-align:start;padding:0;border-radius:20px;overflow:hidden;background:var(--cream);color:var(--ink);line-height:1.35}
 #eps button:hover{background:#fff}#eps button[aria-current=true]{background:var(--red);color:#fff}
-#eps img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
-#eps b{display:block;font:800 19px/1.8 "Noto Sans Myanmar","Myanmar Text",Padauk,sans-serif;padding:6px 14px 0}#eps span{display:block;padding:0 14px}
+#eps img{display:block;width:100%;height:118px;object-fit:cover;object-position:50% 34%}
+#eps b{display:block;font:800 19px/1.8 "Noto Sans Myanmar","Myanmar Text",Padauk,sans-serif;padding:0}#eps span{display:block;padding-right:12px}
+@media(max-width:760px){.show{grid-template-columns:minmax(0,1fr)}#player{width:100%;max-width:440px;margin:auto}}
 #cast{background:var(--sea);color:#fff;padding-block:38px 46px}
 #cast ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:26px 20px}
 #cast svg{display:block;width:100%;aspect-ratio:1;border-radius:24px}
@@ -40,11 +45,10 @@ h2{font-size:32px;line-height:1.25;margin:0 0 18px}
 a{color:#a31f3a}footer{background:var(--ink);color:#fff;padding-block:20px}footer p{margin:0;max-width:75ch}
 </style></head><body>
 <div class="w"><header><h1>မီးလာပြီ!</h1><p>Power's Back! One family, five problems, and it's always somebody else's fault.</p></header>
-<section id="player" aria-label="Episode player"><svg id="stage" role="img" aria-label="Cartoon"></svg>
-<div id="cap"><div id="who"></div><div id="my" lang="my"></div><div id="en" lang="en"></div></div>
+<div class="show"><section id="player" aria-label="Episode player"><div class="pic" id="pic"><svg id="stage" role="img" aria-label="Cartoon"></svg><div class="top" id="tp"></div><div class="cap" id="cp"></div></div>
 <div id="ctl"><button id="play">Play</button><input id="seek" type="range" min="0" max="60" step="0.1" value="0" aria-label="Position in episode"><span id="time"></span><button id="lang">မြန်မာ + EN</button><button id="next">Next episode</button></div>
 <audio id="au" preload="auto"></audio></section>
-<ul id="eps" aria-label="Episodes"></ul></div>
+<ul id="eps" aria-label="Episodes"></ul></div></div>
 <section id="cast"><div class="w"><h2>အပြစ်တင်သူများ The blamers</h2><ul id="cl"></ul></div></section>
 <section id="src"><div class="w"><h2>What each episode is laughing at</h2><dl>
 <dt>The fuel queue</dt><dd>Fuel has been sold by QR code quota since March 2026. The odd/even driving rule ended in September, but odd/even refuelling stayed. <a href="https://www.irrawaddy.com/news/burma/myanmar-fuel-prices-surge-as-digital-rationing-triggers-chaos.html">The Irrawaddy</a>, <a href="https://voiceofmyanmarnews.com/news/2026/09/10/%E1%80%9C%E1%80%99%E1%80%BA%E1%80%B8%E1%80%95%E1%80%B1%E1%80%AB%E1%80%BA%E1%80%9E%E1%80%BD%E1%80%AC%E1%80%B8-%E1%80%85%E1%80%AF%E1%80%B6-%E1%80%99-%E1%80%85%E1%80%94%E1%80%85%E1%80%BA/">Voice of Myanmar</a></dd>
@@ -61,22 +65,21 @@ const B={dad:['#ffb84a','#e8583f'],mom:['#8ff0d8','#e8a0b8'],son:['#7ac0ff','#ff
 $('cl').innerHTML=Object.keys(D).map(c=>{const g=Toon.G(...B[c]);return `<li><svg viewBox="0 0 320 320" aria-hidden="true"><defs></defs><rect width="320" height="320" fill="${g}"/><g transform="translate(160 178) scale(.88)" data-w="${c}">${Toon.build(c)}</g></svg><h3>${K[c].name}<br>${K[c].en}</h3><p>${D[c]}</p></li>`}).join('');
 document.querySelectorAll('#cl svg').forEach(s=>{const c=s.querySelector('[data-w]').dataset.w;Toon.pose(s.querySelector('[data-id]'),c,1.3,.35,{talk:c!=='gran'})});
 document.querySelectorAll('#cl defs').forEach((d,i)=>{if(!i)d.innerHTML=Toon.defs});
-Toon.mount($('stage'));
-$('eps').innerHTML=EPS.map((e,i)=>`<li><button data-i="${i}"><img src="thumbs/${e.id}.jpg" alt="" width="480" height="270"><b>${e.my}</b><span>${e.en}</span></button></li>`).join('');
-const mm=s=>(s/60|0)+':'+String(s%60|0).padStart(2,'0');
+Toon.mount($('stage'));const mm=s=>(s/60|0)+':'+String(s%60|0).padStart(2,'0');
+$('eps').innerHTML=EPS.map((e,i)=>`<li><button data-i="${i}"><img src="thumbs/${e.id}.jpg" alt=""><div><b>${e.my}</b><span>${e.en}<br>${mm(e.dur)}</span></div></button></li>`).join('');
 function draw(){const e=EPS[ep],t=want||au.currentTime||0,r=Toon.render(e,Math.min(t||1.3,e.dur-.05)),k=ep+'/'+(r.intro?'a':r.outro?'z':r.i);
- if(k!==shown){shown=k;const c=r.intro||r.outro;$('who').textContent=c?'':K[r.L.w].name+' '+K[r.L.w].en;$('who').style.color=c?'':K[r.L.w].cap;$('my').textContent=c?(r.intro?e.my:'ပြီးပါပြီ'):r.L.my;$('en').textContent=c?(r.intro?e.en:'The end'):r.L.en}
+ if(k!==shown){shown=k;const c=r.intro||r.outro;$('tp').innerHTML=c?'':`<span>${e.my}</span>`;$('cp').innerHTML=c?'':`<p>${r.L.my}<b lang="en">${r.L.en}</b></p>`}
  if(document.activeElement!==$('seek')||!au.paused)$('seek').value=t;$('time').textContent=mm(t)+' / '+mm(e.dur)}
 let raf=0;function loop(){draw();raf=au.paused?0:requestAnimationFrame(loop)}
 function btn(){$('play').textContent=au.paused?(au.ended?'Replay':'Play'):'Pause'}
 function load(i,play,at=0){ep=i;au.pause();want=at;au.src=`audio/${EPS[i].id}.mp3`;$('seek').max=EPS[i].dur;document.querySelectorAll('#eps button').forEach((b,n)=>b.setAttribute('aria-current',n===i));draw();btn();if(play)go()}
-function go(){au.play().catch(()=>{$('en').textContent='The sound could not start. Press Play again.'})}
+function go(){au.play().catch(()=>{$('time').textContent='Sound blocked, press Play again'})}
 au.onloadedmetadata=()=>{if(want)au.currentTime=want};au.onseeked=()=>{want=0;draw()};
 au.onplay=()=>{btn();if(!raf)raf=requestAnimationFrame(loop)};au.onpause=au.onended=()=>{btn();draw()};
-const toggle=()=>au.paused?go():au.pause();$('play').onclick=$('stage').onclick=toggle;
+const toggle=()=>au.paused?go():au.pause();$('play').onclick=$('pic').onclick=toggle;
 $('seek').oninput=e=>{want=+e.target.value;if(au.readyState)au.currentTime=want;draw()};
 $('next').onclick=()=>load((ep+1)%EPS.length,true);
 $('eps').onclick=e=>{const b=e.target.closest('button');if(b){load(+b.dataset.i,true);$('player').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'nearest'})}};
-const setLang=()=>{$('cap').className=['','my','en'][lang];$('lang').textContent=['မြန်မာ + EN','မြန်မာ','English'][lang]};$('lang').onclick=()=>{lang=(lang+1)%3;setLang()};
+const setLang=()=>{$('player').className=['','my','en'][lang];$('lang').textContent=['မြန်မာ + EN','မြန်မာ','English'][lang]};$('lang').onclick=()=>{lang=(lang+1)%3;setLang()};
 const h=window.claude?.hot;h?.snapshot?.(()=>({ep,lang,t:au.currentTime}));const start=d=>{lang=d?.lang|0;setLang();load(Math.min(d?.ep|0,EPS.length-1),false,+d?.t||0)};h?.ready?h.ready(start):start(h?.data);
 }</script></body></html>
