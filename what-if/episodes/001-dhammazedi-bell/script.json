@@ -1,0 +1,149 @@
+{
+ "id": "001",
+ "title_my": "မြစ်ထဲက ခေါင်းလောင်းကြီး",
+ "title_en": "The Bell in the River",
+ "lead": 0.25,
+ "lines": [
+  {
+   "id": "n01",
+   "v": "nar",
+   "style": "urgent, gripping, cinematic trailer",
+   "text": "ကမ္ဘာ့အကြီးဆုံးလို့ ဆိုကြတဲ့ ခေါင်းလောင်းကြီးကို၊ အာကွာမန်း ကယ်ခဲ့မယ်ဆိုရင်ကော။",
+   "en": "What if Aquaman had saved the bell they call the biggest ever made?",
+   "gap": 0.6,
+   "tag": "if",
+   "seed": 21
+  },
+  {
+   "id": "n02",
+   "v": "nar",
+   "style": "calm, steady storytelling voice",
+   "text": "တစ်ထောင့် ခြောက်ရာ့ ရှစ်ခုနှစ်။ ဒဂုံမြို့၊ ရွှေတိဂုံဘုရား။",
+   "en": "The year 1608.|Dagon. Shwedagon Pagoda.",
+   "gap": 0.5,
+   "tag": "rec",
+   "seed": 21,
+   "cap": "၁၆၀၈ ခုနှစ်။ ဒဂုံမြို့၊ ရွှေတိဂုံဘုရား။"
+  },
+  {
+   "id": "n03",
+   "v": "nar",
+   "style": "calm, awed storytelling voice",
+   "text": "ဓမ္မစေတီမင်း လှူခဲ့တဲ့ ခေါင်းလောင်းကြီးက၊ တန်သုံးရာနီးပါး လေးတယ်လို့ ဆိုကြတယ်။",
+   "en": "King Dhammazedi's great bell. They say it weighed almost 300 tons.",
+   "gap": 0.5,
+   "tag": "trad",
+   "seed": 21
+  },
+  {
+   "id": "n04",
+   "v": "nar",
+   "style": "low, ominous storytelling",
+   "text": "ပေါ်တူဂီလူမျိုး ငဇင်ကာက၊ အမြောက်သွန်းဖို့ အဲဒါကို ယူသွားတယ်။",
+   "en": "The Portuguese Filipe de Brito took it, to melt into cannon.",
+   "gap": 0.5,
+   "tag": "rec",
+   "seed": 21
+  },
+  {
+   "id": "n05",
+   "v": "nar",
+   "style": "low, suspenseful storytelling",
+   "text": "ဖောင်ပေါ်တင်ပြီး သန်လျင်ကို ဆွဲသွားတယ်။ ဒါပေမဲ့ မြစ်ဆုံမှာ၊ ဖောင်ကြီး ကျိုးသွားတယ်။",
+   "en": "He towed it by raft toward Syriam.|But where the rivers meet, the raft broke.",
+   "gap": 0.35,
+   "tag": "rec",
+   "seed": 21
+  },
+  {
+   "id": "d01",
+   "v": "brito",
+   "style": "shouting in panic",
+   "text": "ကြိုးတွေ ဖြတ်လိုက်။ မြန်မြန်။",
+   "en": "\"Cut the ropes! Hurry!\"",
+   "gap": 0.6,
+   "tag": "talk",
+   "seed": 21
+  },
+  {
+   "id": "n06",
+   "v": "nar",
+   "style": "calm, clear, steady storytelling voice",
+   "text": "အဲဒီအချိန်မှာ၊ ရေအောက်ကနေ အာကွာမန်း ရောက်လာခဲ့ရင်ကော။",
+   "en": "What if, at that moment, Aquaman had come up from the deep?",
+   "gap": 0.5,
+   "tag": "if",
+   "seed": 21
+  },
+  {
+   "id": "h01",
+   "v": "hero",
+   "style": "firm, heroic, confident",
+   "text": "ဒီခေါင်းလောင်းက၊ ခင်ဗျားပိုင်တာ မဟုတ်ဘူး။",
+   "en": "\"This bell does not belong to you.\"",
+   "gap": 0.7,
+   "tag": "if",
+   "seed": 21
+  },
+  {
+   "id": "n07",
+   "v": "nar",
+   "style": "intense, epic storytelling",
+   "text": "သူ ရေထဲကို ပြန်ဆင်းတယ်။ တန်သုံးရာကို၊ လက်နှစ်ဖက်နဲ့ ပင့်တင်လိုက်တယ်။",
+   "en": "He dives back down.|He lifts three hundred tons with his two hands.",
+   "gap": 1.5,
+   "tag": "if",
+   "seed": 21
+  },
+  {
+   "id": "n08",
+   "v": "nar",
+   "style": "warm, joyful storytelling",
+   "text": "ခေါင်းလောင်းသံကို၊ တစ်မြို့လုံး ပြန်ကြားရတယ်။",
+   "en": "And the whole city hears the bell again.",
+   "gap": 2.3,
+   "tag": "if",
+   "seed": 21
+  },
+  {
+   "id": "n09",
+   "v": "nar",
+   "style": "quiet, sad, slow",
+   "text": "ဒါပေမဲ့ တကယ့်သမိုင်းမှာ၊ ဘယ်သူမှ ရောက်မလာခဲ့ဘူး။",
+   "en": "But in real history, nobody came.",
+   "gap": 0.9,
+   "tag": "rec",
+   "seed": 21
+  },
+  {
+   "id": "n10",
+   "v": "nar",
+   "style": "quiet, calm storytelling",
+   "text": "ခေါင်းလောင်းကြီး နစ်သွားတယ်။ ရေငုပ်သမားတွေ ရှာပေမဲ့၊ ဒီနေ့ထိ မတွေ့သေးဘူး။",
+   "en": "The bell sank.|Divers have searched. It has still not been found.",
+   "gap": 0.6,
+   "tag": "rec",
+   "seed": 21
+  },
+  {
+   "id": "n11",
+   "v": "nar",
+   "style": "low, mysterious",
+   "text": "သမိုင်းပညာရှင် တချို့ကတော့၊ တကယ် ရှိခဲ့ရဲ့လားလို့တောင် မေးကြတယ်။",
+   "en": "Some historians even ask whether it ever existed.",
+   "gap": 0.8,
+   "tag": "disp",
+   "seed": 21
+  },
+  {
+   "id": "n12",
+   "v": "nar",
+   "style": "friendly, curious, direct",
+   "text": "မင်းသာ စူပါဟီးရိုးဆိုရင်၊ ဘယ်သမိုင်းကို ကယ်မလဲ။",
+   "en": "If you were the superhero, which moment in history would you save?",
+   "gap": 1.6,
+   "tag": "ask",
+   "seed": 21
+  }
+ ]
+}
