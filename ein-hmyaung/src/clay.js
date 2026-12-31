@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
 export const V=(x,y,z)=>new THREE.Vector3(x,y,z);
+export const ST={lump:1,eye:1,pupil:1};
 let seed=1;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
 /* thumb prints and pits, used as a bump map; its offset jumps every frame so the surface "boils" like real stop motion */
 export const prints=(()=>{const c=document.createElement('canvas');c.width=c.height=512;const g=c.getContext('2d');g.fillStyle='#808080';g.fillRect(0,0,512,512);
@@ -10,7 +11,7 @@ export const prints=(()=>{const c=document.createElement('canvas');c.width=c.hei
  const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(1.6,1.6);return t})();
 const mats={};
 export function clay(color,o={}){const k=color+JSON.stringify(o);return mats[k]||(mats[k]=new THREE.MeshStandardMaterial({color,roughness:o.r??.62,metalness:0,bumpMap:o.smooth?null:prints,bumpScale:o.b??1.6,emissive:o.e||0,emissiveIntensity:o.ei??1,side:o.two?2:0}))}
-export function lump(g,a=.02,f=2.6){const p=g.attributes.position,n=g.attributes.normal,s=rnd()*90;for(let i=0;i<p.count;i++){const x=p.getX(i)*f,y=p.getY(i)*f,z=p.getZ(i)*f,d=a*(Math.sin(x*1.7+s)*Math.cos(y*2.1-s)+Math.sin(z*2.3+s*2)*Math.cos(x*1.3+y)*.8);p.setXYZ(i,p.getX(i)+n.getX(i)*d,p.getY(i)+n.getY(i)*d,p.getZ(i)+n.getZ(i)*d)}g.computeVertexNormals();return g}
+export function lump(g,a=.02,f=2.6){a*=ST.lump;const p=g.attributes.position,n=g.attributes.normal,s=rnd()*90;for(let i=0;i<p.count;i++){const x=p.getX(i)*f,y=p.getY(i)*f,z=p.getZ(i)*f,d=a*(Math.sin(x*1.7+s)*Math.cos(y*2.1-s)+Math.sin(z*2.3+s*2)*Math.cos(x*1.3+y)*.8);p.setXYZ(i,p.getX(i)+n.getX(i)*d,p.getY(i)+n.getY(i)*d,p.getZ(i)+n.getZ(i)*d)}g.computeVertexNormals();return g}
 export function mesh(g,m,x=0,y=0,z=0){const q=new THREE.Mesh(g,typeof m==='object'?m:clay(m));q.position.set(x,y,z);q.castShadow=q.receiveShadow=true;return q}
 export const ball=(r,c,x=0,y=0,z=0,s=[1,1,1],a=.02)=>{const q=mesh(lump(new THREE.SphereGeometry(r,36,26),a*r*1.6,2.4/r*.5),c,x,y,z);q.scale.set(...s);return q};
 export const box=(w,h,d,c,x=0,y=0,z=0,r=.06,a=.012)=>mesh(lump(new RoundedBoxGeometry(w,h,d,5,Math.min(r,w/2.01,h/2.01,d/2.01)),a),c,x,y,z);
@@ -33,7 +34,7 @@ export function human(o){const g=new THREE.Group(),H=new THREE.Group(),sk=o.skin
  if(o.print)g.add(...o.print());
  H.position.y=.56;H.add(ball(R,sk,0,0,0,[1,1.06,.95],.012),ball(.13,sk,-.62,-.02,-.02,[.6,1,.9]),ball(.13,sk,.62,-.02,-.02,[.6,1,.9]),ball(.085,o.nose||sk,0,-.07,.6,[1.05,.9,.9]));
  [-1,1].forEach(q=>H.add(ball(.13,clay(o.blush,{r:.8}),q*.37,-.17,.445,[1,.7,.28],0)));
- const eyes=[-1,1].map(q=>{const e=eye(o.eye||.165,{lid:sk});e.position.set(q*.225,.1,.47);H.add(e);return e});
+ const eyes=[-1,1].map(q=>{const e=eye((o.eye||.165)*ST.eye,{lid:sk,iris:ST.iris});e.position.set(q*.225,.1,.47);H.add(e);return e});
  const br=[-1,1].map(q=>{const b=pill(.032*(o.brow||1),.15,o.hair);b.rotation.z=Math.PI/2;const k=group(b);k.position.set(q*.235,.35,.53);H.add(k);return k});
  const mo=mouth(o.mw||.17,{c:o.lip,h:.2,t:.02});mo.position.set(0,-.32,.505);mo.rotation.x=.22;H.add(mo);o.locks(H);
  const arms=[-1,1].map(q=>{const u=limb(.135,o.shirt),l=limb(.095,sk),h=group(ball(.135,sk,0,0,0,[1,1.1,.8]),pill(.045,.09,sk,q*-.1,.07,.05),...[-.07,0,.07].map(x=>pill(.042,.1,sk,x,.15,0)));g.add(u,l,h);return{u,l,h,q}});
@@ -43,7 +44,7 @@ export function human(o){const g=new THREE.Group(),H=new THREE.Group(),sk=o.skin
  g.face=(f)=>{eyes.forEach(e=>{e.open(f.open??1);e.look(f.lx||0,f.ly||0)});br.forEach((b,i)=>{const q=i?1:-1;b.position.y=.35+(f.up||0)*.1;b.rotation.z=q*(f.mad||0)*.45});mo.set(f.talk||0,f.wide??1,f.sad)};return g}
 export const phone=(c='#23233a')=>group(box(.2,.4,.05,c,0,0,0,.04,.003),box(.165,.33,.01,clay('#9fe8ff',{e:'#7fd8ff',ei:.9,smooth:1}),0,0,.026,.02,0),ball(.03,'#0c0c18',-.05,.13,-.03,[1,1,.5],0));
 export const PHYO=()=>human({skin:'#d9935f',nose:'#d08552',shirt:'#f2c230',hair:'#2a1c22',lip:'#8a3a30',blush:'#e0775a',brow:1.35,mw:.2,
- locks:H=>{H.add(ball(.63,'#2a1c22',0,.13,-.09,[1.04,1,.97],.05));[[-.42,.52,.2,.7],[-.15,.66,.26,.25],[.14,.7,.22,-.15],[.42,.55,.18,-.6],[-.56,.3,.1,1.2],[.57,.3,.08,-1.2],[-.28,.72,-.12,.5],[.3,.74,-.14,-.5],[0,.8,-.05,.1],[.1,.55,.42,-.5],[-.2,.52,.42,.7]].forEach(([x,y,z,a],i)=>{const c=mesh(lump(new THREE.ConeGeometry(.17,.42,14,4),.02),'#2a1c22',x,y,z);c.rotation.set(z*1.1,0,a);H.add(c)})},
+ locks:H=>{H.add(ball(.63,'#2a1c22',0,.13,-.09,[1.04,1,.97],.05));[[-.42,.52,.2,.7],[-.15,.66,.26,.25],[.14,.7,.22,-.15],[.42,.55,.18,-.6],[-.56,.3,.1,1.2],[.57,.3,.08,-1.2],[-.28,.72,-.12,.5],[.3,.74,-.14,-.5],[0,.8,-.05,.1],[.1,.55,.42,-.5],[-.2,.52,.42,.7]].forEach(([x,y,z,a],i)=>{const c=ball(.2,'#2a1c22',x,y,z,[.62,1.45,.62],.015);c.rotation.set(z*1.1,0,a);H.add(c)})},
  print:()=>[ball(.15,'#e8503a',0,-.62,.44,[1,1,.2]),ball(.05,'#fff',-.05,-.6,.475,[1,1,.3]),ball(.05,'#fff',.05,-.6,.475,[1,1,.3])]});
 export const NINI=()=>human({skin:'#eab083',nose:'#e2a274',shirt:'#e8486e',hair:'#4a2436',lip:'#c22a48',blush:'#f0806e',eye:.18,brow:.9,mw:.16,
  locks:H=>{const c='#4a2436';H.add(ball(.66,c,0,.1,-.13,[1.06,1.04,.98],.03),ball(.4,c,-.5,-.45,-.18,[.62,1.5,.7],.05),ball(.4,c,.5,-.45,-.18,[.62,1.5,.7],.05),ball(.3,c,-.28,.5,.32,[1.35,.62,.72],.04),ball(.26,c,.3,.52,.3,[1.25,.58,.72],.04));
