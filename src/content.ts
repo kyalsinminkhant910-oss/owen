@@ -285,7 +285,7 @@ export const languages = [
 export const about = {
   text: 'Hi, I’m Owen, from Myanmar, now based in Bangkok. I taught GED Language Arts and Maths for two years, and I got full marks in grammar and reading in the GED Language Arts test myself. Today I teach English online and write practice questions with clear explanations. I’m patient, careful with details, and happy to work across time zones.',
   manga: 'Favourite manga: Chainsaw Man.',
-  caption: 'GED: full marks in grammar and reading',
+  caption: 'Where I started',
   timeline: [
     ['Now', 'English Language Instructor'],
     ['2026 – now', 'English Test-Prep Content Writer'],
