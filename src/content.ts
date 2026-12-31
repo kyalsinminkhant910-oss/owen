@@ -62,6 +62,8 @@ export interface WorkItem {
   tools: string[];
   file: string;
   preview?: string;
+  /** A second PDF for the same item. Hidden if the file is missing. */
+  second?: { label: string; file: string; preview: string };
 }
 
 const allWork: WorkItem[] = [
@@ -90,13 +92,14 @@ const allWork: WorkItem[] = [
   {
     id: 'ged',
     title: ['GED', 'teaching'],
-    summary: 'Language Arts and Maths lessons, planned around each student.',
+    summary: 'Two full 16-week programs: Language Arts and Maths.',
     label: '16-week GED Maths program',
-    goal: 'Move a student from “I can copy the steps” to “I understand why the steps work”.',
-    contains: ['Four phases over 16 weeks', 'Two 90-minute classes a week', 'Checkpoints, spaced review and an error log', 'A week-by-week curriculum'],
-    tools: ['McGraw-Hill, Barron’s and Princeton Review GED books'],
+    goal: 'In Maths, understand why the steps work. In Language Arts, find the line that proves the answer.',
+    contains: ['A 16-week plan for each subject', 'Two 90-minute classes a week', 'Checkpoints, spaced review and an error log', 'A week-by-week curriculum'],
+    tools: ['McGraw-Hill, Princeton Review, Barron’s, For Dummies and LearningExpress GED books'],
     file: 'samples/ged-math-plan.pdf',
     preview: 'samples/previews/ged-math-plan.webp',
+    second: { label: '16-week GED Language Arts program', file: 'samples/ged-rla-plan.pdf', preview: 'samples/previews/ged-rla-plan.webp' },
   },
   {
     id: 'burmese',
@@ -207,6 +210,17 @@ export const gedPlan = {
   cycle: ['Diagnose', 'Explain', 'Model', 'Guided practice', 'Independent practice', 'GED application', 'Feedback', 'Review'],
 };
 
+export const rlaPlan = {
+  title: 'GED Reasoning Through Language Arts',
+  meta: '16 weeks · 32 classes · 48 teaching hours',
+  phases: [
+    { name: 'Sentence Foundations', weeks: 'Weeks 1–4', topics: 'Complete sentences, run-ons, agreement, modifiers', end: 'Phase 1 checkpoint' },
+    { name: 'Reading Informational Texts', weeks: 'Weeks 5–8', topics: 'Main idea, inference, structure and purpose, editing in context', end: 'Phase 2 checkpoint' },
+    { name: 'Literature and Argument', weeks: 'Weeks 9–12', topics: 'Fiction, tone, claims and evidence, comparing two texts', end: 'Phase 3 checkpoint' },
+    { name: 'Extended Response & Exam Readiness', weeks: 'Weeks 13–16', topics: 'Planning, paragraphs, timed writing, final exam preparation', end: 'Posttest and readiness conference' },
+  ],
+};
+
 export const translation = {
   title: 'Learn English in small steps',
   meta: 'Study advice for adult learners · Friendly and simple',
@@ -244,7 +258,7 @@ export const skills: SkillGroup[] = [
       ['General English', 'Part of my teaching now.'],
       ['Cambridge YLE Movers and Flyers', 'Part of my teaching now.'],
       ['One-to-one online lessons', 'Planned and taught on Zoom and Google Meet.'],
-      ['Lesson planning', 'See my 16-week GED Maths program on the Work page.'],
+      ['Lesson planning', 'See my 16-week GED Maths and Language Arts programs on the Work page.'],
     ],
   },
   {
@@ -301,6 +315,13 @@ export const about = {
     ['2026', 'Server (part-time), Gioia, Kuala Lumpur'],
     ['GED', 'All four subjects passed, full marks in grammar and reading (RLA)'],
   ],
+  /** GED scores are out of 200. 145 is a pass. */
+  scores: [
+    ['Science', 200],
+    ['Maths', 196],
+    ['Social Studies', 193],
+    ['Language Arts', 173],
+  ] as [string, number][],
 };
 
 /* ------------------------------------------------------------------ MENU */
