@@ -10,7 +10,7 @@
    "v": "nar",
    "style": "street comedian, fast, laughing, roasting his friends",
    "text": "ဒီကောင် စောက်ရမ်းပြဲပြီး အိမ်မှားသိမ်းတာ၊ ကြည့်ထား။",
-   "en": "This dude got so f***ing geeked he invaded the wrong house. Watch.",
+   "en": "So f***ing geeked he invaded the wrong house.",
    "gap": 0.1,
    "tag": "joke"
   },
@@ -127,7 +127,7 @@
    "v": "nar",
    "style": "street comedian, fast, laughing, roasting his friends",
    "text": "ဗိုလ်ချုပ်ကြီး ချေးထွက်မတတ် ကြောက်ပြီး၊ ရေခဲသေတ္တာထဲ ဝင်ပုန်းတယ်။",
-   "en": "The General nearly sh*ts himself and hides in the fridge.",
+   "en": "He nearly sh*ts himself and hides in the fridge.",
    "gap": 0.4,
    "tag": "joke"
   },
@@ -136,7 +136,7 @@
    "v": "nar",
    "style": "street comedian, fast, laughing, roasting his friends",
    "text": "ဘာမှန်းမသိ အင်းဝခေတ် စစ်မြေပြင်ထဲ အကုန်ပြုတ်ကျရော။",
-   "en": "Somehow they all fall out onto a battlefield in the age of Ava.",
+   "en": "Somehow they all land in an Ava-era war.",
    "gap": 0.4,
    "tag": "joke"
   },
@@ -154,7 +154,7 @@
    "v": "nar",
    "style": "street comedian, fast, laughing, roasting his friends",
    "text": "တကယ့်သမိုင်းမှာ အင်းဝနဲ့ ဟံသာဝတီ စစ်က၊ အနှစ်လေးဆယ်လောက် ကြာခဲ့တာ။",
-   "en": "In real history, the war between Ava and Hanthawaddy dragged on for about forty years.",
+   "en": "Real history: Ava vs Hanthawaddy, about 40 years.",
    "gap": 0.4,
    "tag": "rec"
   },
@@ -163,7 +163,7 @@
    "v": "nar",
    "style": "street comedian, fast, laughing, roasting his friends",
    "text": "တစ်မိနစ်လည်း ကြာရော၊ ဗိုလ်ချုပ်ကြီး ဖိနပ်တောင် မပါဘဲ လစ်ပြီ။",
-   "en": "One minute later the General bails without his shoes.",
+   "en": "One minute later he bails. No shoes.",
    "gap": 0.35,
    "tag": "joke"
   },
@@ -181,7 +181,7 @@
    "v": "nar",
    "style": "street comedian, fast, laughing, roasting his friends",
    "text": "အိမ်ပြန်ရောက်တော့ ဆိုဖာပေါ်မှာ ကြက်တစ်ကောင်၊ တံဆိပ်တွေ အပြည့်နဲ့။",
-   "en": "Back home there's a chicken on the sofa wearing all the medals.",
+   "en": "Back home, a chicken is wearing all the medals.",
    "gap": 0.4,
    "tag": "joke"
   },
