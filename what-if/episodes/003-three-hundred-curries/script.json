@@ -11,7 +11,7 @@
    "style": "street comedian, fast, laughing, roasting his friends",
    "text": "မင်းတို့တွေ စောက်ရမ်းပြဲပြီး၊ မျက်လုံးတောင် မပွင့်တော့ဘူး။",
    "en": "You're all so f***ing geeked your eyes don't even open.",
-   "gap": 0.15,
+   "gap": 0.11,
    "tag": "joke"
   },
   {
@@ -20,7 +20,7 @@
    "style": "street comedian, fast, laughing, roasting his friends",
    "text": "ဗိုက်ဆာလို့ ရေခဲသေတ္တာ ဖွင့်လိုက်တာ၊ ဘာမှန်းမသိ ပုဂံခေတ် ရောက်သွားတယ်။",
    "en": "You open the fridge for a snack. Somehow you end up in ancient Bagan.",
-   "gap": 0.4,
+   "gap": 0.29,
    "tag": "joke"
   },
   {
@@ -29,7 +29,7 @@
    "style": "street comedian, fast, laughing, roasting his friends",
    "text": "ရှေ့မှာ ဟင်းပွဲ သုံးရာ။ နတ်ပြည် ရောက်ပြီ ထင်နေတာ။",
    "en": "Three hundred curries.|You think you died and went to heaven.",
-   "gap": 0.3,
+   "gap": 0.22,
    "tag": "joke"
   },
   {
@@ -38,7 +38,7 @@
    "style": "amazed, giggling, talking to a friend",
    "text": "လခွမ်း။ ဒါ ဘူဖေးလားဟ။",
    "en": "\"Holy sh*t.|Is this a buffet?\"",
-   "gap": 0.3,
+   "gap": 0.22,
    "tag": "joke"
   },
   {
@@ -47,7 +47,7 @@
    "style": "street comedian, fast, laughing, roasting his friends",
    "text": "ဘူဖေး မဟုတ်ဘူး ငတုံးရဲ့။ ဘုရင်ကြီးရဲ့ ညစာ။",
    "en": "Not a buffet, dumbass.|That's the KING'S dinner.",
-   "gap": 0.3,
+   "gap": 0.22,
    "tag": "joke"
   },
   {
@@ -56,7 +56,7 @@
    "style": "street comedian, fast, laughing, roasting his friends",
    "text": "နရသီဟပတေ့ မင်းကြီး။ တစ်နေ့ ဟင်းသုံးရာ စားတယ်လို့၊ ကျောက်စာထိုးပြီး ကြွားခဲ့တဲ့လူ။",
    "en": "King Narathihapate.|He bragged IN STONE that he eats 300 curries a day.",
-   "gap": 0.35,
+   "gap": 0.25,
    "tag": "rec"
   },
   {
@@ -65,7 +65,7 @@
    "style": "deep, slow, hungry",
    "text": "ဘီလူး ဗိုက်ဆာတယ်။ စောက်ရမ်းဆာတယ်။",
    "en": "\"Ogre hungry.|Ogre f***ing STARVING.\"",
-   "gap": 0.9,
+   "gap": 0.65,
    "tag": "joke"
   },
   {
@@ -74,7 +74,7 @@
    "style": "street comedian, fast, laughing, roasting his friends",
    "text": "ခုနစ်မိနစ်ပဲ ကြာတယ်။ ပန်းကန်တောင် လျှာနဲ့ လျက်ထားသေးတယ်။",
    "en": "Seven minutes.|They even licked the plates.",
-   "gap": 0.4,
+   "gap": 0.29,
    "tag": "joke"
   },
   {
@@ -83,7 +83,7 @@
    "style": "funny old king, loud, shouting, shocked",
    "text": "ငါ့ဟင်းတွေ ဘယ်ခွေးကောင် စားသွားတာလဲ။",
    "en": "\"WHICH SON OF A B***H ATE MY CURRIES?!\"",
-   "gap": 0.4,
+   "gap": 0.29,
    "tag": "joke"
   },
   {
@@ -92,7 +92,7 @@
    "style": "deep, slow, sleepy, very polite",
    "text": "ကြောင်က စားသွားတာပါ ဘုရား။",
    "en": "\"The cat ate them, Your Majesty.\"",
-   "gap": 0.35,
+   "gap": 0.25,
    "tag": "joke"
   },
   {
@@ -101,7 +101,7 @@
    "style": "street comedian, fast, laughing, roasting his friends",
    "text": "ပါးစပ်မှာ ဟင်းတွေ ပေနေတာကို၊ ကြောင်ကို လွှဲချတယ်။ စောက်ရှက် မရှိတဲ့ကောင်။",
    "en": "Curry all over his face and he snitches on a CAT.|Zero f***ing shame.",
-   "gap": 0.4,
+   "gap": 0.29,
    "tag": "joke"
   },
   {
@@ -110,7 +110,7 @@
    "style": "street comedian, fast, laughing, roasting his friends",
    "text": "ထီးလေးက ပိုဆိုးတယ်။ ဘုရင့်သရဖူကို၊ လိုက်ဖ်မှာ တင်ရောင်းနေတယ်။",
    "en": "Parasol Kid is even worse.|He's selling the king's crown on live.",
-   "gap": 0.2,
+   "gap": 0.14,
    "tag": "joke"
   },
   {
@@ -119,7 +119,7 @@
    "style": "cheerful online seller, very fast",
    "text": "ဘုရင့်သရဖူ အစစ်နော် အစ်မတို့။ ယူမယ်ဆို တစ် ရိုက်ထား။ မယူရင် ဘလော့မယ်။",
    "en": "\"Real king's crown, sisters!|Type 1 if you want it!|If you don't buy, I block you.\"",
-   "gap": 0.3,
+   "gap": 0.22,
    "tag": "joke"
   },
   {
@@ -128,7 +128,7 @@
    "style": "funny old king, loud, angry",
    "text": "ဟေ့ကောင် ထီးခေါင်း။ အဲဒါ ငါ့သရဖူကွ။",
    "en": "\"Hey, UMBRELLA HEAD!|That's MY crown!\"",
-   "gap": 0.55,
+   "gap": 0.4,
    "tag": "joke"
   },
   {
@@ -137,7 +137,7 @@
    "style": "funny old king, whispering, curious",
    "text": "နေဦး။ ဘယ်လောက်တောင် ရမှာလဲ။",
    "en": "\"Hold on...|How much are we talking?\"",
-   "gap": 0.45,
+   "gap": 0.32,
    "tag": "joke"
   },
   {
@@ -155,7 +155,7 @@
    "style": "street comedian, fast, laughing, roasting his friends, suddenly scared",
    "text": "အဲဒီမှာ မွန်ဂိုတပ်ကြီး ရောက်လာတယ်။ လခွမ်း၊ သေပြီဆရာ။",
    "en": "Then the Mongol army shows up.|Sh*t. We are SO dead, bro.",
-   "gap": 0.6,
+   "gap": 0.43,
    "tag": "joke"
   },
   {
@@ -164,7 +164,7 @@
    "style": "deep, slow, friendly",
    "text": "ဟင်း ပါလာလား ညီလေး။",
    "en": "\"You bring curry, little bro?\"",
-   "gap": 0.5,
+   "gap": 0.36,
    "tag": "joke"
   },
   {
@@ -182,7 +182,7 @@
    "style": "funny old king, loud, panicking, screaming",
    "text": "ပြေးကြဟေ့။ စောက်ရမ်း နံတယ်ကွ။",
    "en": "\"RUN!|IT F***ING STINKS!\"",
-   "gap": 0.5,
+   "gap": 0.36,
    "tag": "joke"
   },
   {
@@ -191,7 +191,7 @@
    "style": "street comedian, fast, laughing, roasting his friends",
    "text": "တကယ့်သမိုင်းမှာလည်း သူ ပြေးခဲ့တာ။ တရုတ်ပြေးမင်း လို့ ခေါ်ကြတယ်။ ဗိုက်ကြီးပေမဲ့ စောက်ရမ်း ပြေးမြန်တယ်။",
    "en": "In real history, he really did run.|They call him \"the king who fled the Taruk.\"|Big belly. F***ing fast legs.",
-   "gap": 0.5,
+   "gap": 0.36,
    "tag": "rec"
   },
   {
@@ -200,7 +200,7 @@
    "style": "street comedian, fast, laughing, roasting his friends",
    "text": "မင်းတို့လည်း ရေခဲသေတ္တာထဲက၊ အထုပ်လိုက် ပြန်ပြုတ်ကျလာတယ်။",
    "en": "You all fall back out of the fridge like a sack of rice.",
-   "gap": 0.35,
+   "gap": 0.25,
    "tag": "joke"
   },
   {
@@ -209,7 +209,7 @@
    "style": "street comedian, fast, laughing, roasting his friends, suspicious",
    "text": "နေဦး။ ဆိုဖာပေါ်က အဘိုးကြီးက ဘယ်ကောင်ကြီးလဲ။",
    "en": "Hold on.|Who the f*** is the old man on the sofa?",
-   "gap": 0.5,
+   "gap": 0.36,
    "tag": "joke"
   },
   {
