@@ -1,5 +1,5 @@
 # အိမ်မြှောင် သိတယ် (The Gecko Knows)
-Two-ink comic look, real human skeletons, recorded human movement.
+Colour comic look (ink lines, printed dots), real human skeletons, recorded human movement.
 
 - `src/script.json` pilot script · `src/voices.py` voices · `src/mix.py` sound and timing
 - `src/build_human.py` makes `models/` from the MakeHuman base mesh (CC0) · `src/human.js` skeleton, reach, motion capture

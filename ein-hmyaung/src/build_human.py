@@ -42,7 +42,7 @@ def make(name,sex,extra,skirt):
     neck=J['neck01____head'];cy=lambda f:v[f].mean(0)
     hem=J['spine05____head'][1]-1.3;el=J['lowerarm01.L____head'];sh=J['upperarm01.L____head']
     def sleeve(c):
-        q=np.array([abs(c[0]),c[1],c[2]]);d=el-sh;t=float((q-sh)@d/(d@d));return t if np.linalg.norm(q-sh-t*d)<.78 else 0.
+        q=np.array([abs(c[0]),c[1],c[2]]);d=el-sh;t=float((q-sh)@d/(d@d));return t if np.linalg.norm(q-sh-t*d)<.78 else (0. if abs(c[0])<sh[0]+.15 else 9.)
     def inshirt(f):
         c=cy(f);return c[1]>hem-.6 and sleeve(c)<cut+.1
     def skin(f):
