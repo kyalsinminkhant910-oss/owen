@@ -159,6 +159,15 @@
    "tag": "joke"
   },
   {
+   "id": "s04",
+   "v": "boy",
+   "style": "cheeky young man, giggling",
+   "text": "ငါတို့တော့ ဟင်းရွက်နဲ့ သေတော့မယ်ကွာ။",
+   "en": "\"We are going to die of vegetables.\"",
+   "gap": 0.5,
+   "tag": "joke"
+  },
+  {
    "id": "n10",
    "v": "nar",
    "style": "street comedian, fast, laughing, roasting his friends",

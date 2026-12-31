@@ -24,6 +24,33 @@
    "tag": "joke"
   },
   {
+   "id": "n21",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "တစ်ယောက်က ဆုတောင်းတယ်။ ချမ်းသာချင်လို့ပါတဲ့။",
+   "en": "One man prays.|He wants to be rich.",
+   "gap": 0.3,
+   "tag": "joke"
+  },
+  {
+   "id": "l03",
+   "v": "lw",
+   "style": "sleepy, relaxed, slow, clear pronunciation",
+   "text": "ငါလည်း ချမ်းသာချင်တယ်။",
+   "en": "\"I want to be rich too.\"",
+   "gap": 0.6,
+   "tag": "joke"
+  },
+  {
+   "id": "n22",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "ဘာမှ မလုပ်ပေးလေ၊ လူတွေက ပိုယုံလေပဲ။",
+   "en": "The less he does, the more they believe.",
+   "gap": 0.35,
+   "tag": "joke"
+  },
+  {
    "id": "s01",
    "v": "boy",
    "style": "cheeky young man, giggling",
@@ -78,6 +105,24 @@
    "tag": "joke"
   },
   {
+   "id": "n23",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "ထီးလေးကတော့ ဝင်ကြေး ကောက်နေပြီ။ စောက်ရှက် မရှိဘူး။",
+   "en": "Htee Lay is already selling tickets.|No f***ing shame.",
+   "gap": 0.35,
+   "tag": "joke"
+  },
+  {
+   "id": "s02",
+   "v": "boy",
+   "style": "cheeky young man, giggling",
+   "text": "နတ်ကြီးနဲ့ ဓာတ်ပုံရိုက်ရင်၊ တစ်ထောင်နော်။",
+   "en": "\"Photo with the spirit, one thousand!\"",
+   "gap": 0.45,
+   "tag": "joke"
+  },
+  {
    "id": "k01",
    "v": "king",
    "style": "pompous old king, loud, clear pronunciation",
@@ -108,8 +153,8 @@
    "id": "b01",
    "v": "pit",
    "style": "deep, sleepy, very polite",
-   "text": "လက်ဖက်သုပ် စားကြည့်ပါ ဘုရား။",
-   "en": "\"Try the tea leaf salad, Your Majesty.\"",
+   "text": "ဆေးခြောက် သောက်ကြည့်လေ ဘုရင်ကြီး။",
+   "en": "\"Try some weed, big king.\"",
    "gap": 0.4,
    "tag": "joke"
   },
@@ -117,8 +162,8 @@
    "id": "n07",
    "v": "nar",
    "style": "street comedian, fast, laughing, roasting his friends",
-   "text": "တစ်လုပ်ပဲ စားရသေးတယ်။ ဘုရင်ကြီး ခေါင်းပါ လွင့်တက်သွားပြီ။",
-   "en": "Just one bite.|Now the king's head is floating too.",
+   "text": "တစ်ဖွာပဲ ရှိသေးတယ်။ ဘုရင်ကြီး ခေါင်းပါ လွင့်တက်သွားပြီ။",
+   "en": "Just one puff.|Now the king's head is floating too.",
    "gap": 0.4,
    "tag": "joke"
   },
@@ -128,6 +173,33 @@
    "style": "happy old king, amazed, clear pronunciation",
    "text": "ငါ့မြို့တော်က စောက်ရမ်း လှတာပဲကွာ။",
    "en": "\"My city is so f***ing beautiful!\"",
+   "gap": 0.6,
+   "tag": "joke"
+  },
+  {
+   "id": "n24",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "တိမ်ပေါ်မှာ နှစ်ယောက်သား၊ သူငယ်ချင်း ဖြစ်သွားကြတယ်။",
+   "en": "Up in the clouds, the two become friends.",
+   "gap": 0.35,
+   "tag": "joke"
+  },
+  {
+   "id": "l04",
+   "v": "lw",
+   "style": "sleepy, relaxed, slow, clear pronunciation",
+   "text": "အောက် မဆင်းနဲ့။ အခွန် ပေးရမယ်။",
+   "en": "\"Don't go down.|They'll make you pay tax.\"",
+   "gap": 0.5,
+   "tag": "joke"
+  },
+  {
+   "id": "k03",
+   "v": "king",
+   "style": "happy old king, loud, clear pronunciation",
+   "text": "အခွန်ကောက်တာ ငါပဲကွ။",
+   "en": "\"I AM the tax!\"",
    "gap": 0.6,
    "tag": "joke"
   },

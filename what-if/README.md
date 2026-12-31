@@ -9,10 +9,11 @@ Daily vertical shorts (1080x1920, 30 fps): a real moment in Myanmar history, the
 ## Rules for every episode
 1. **The label on screen is always true**: HISTORY, TRADITION, DISPUTED, LINE IS IMAGINED or WHAT IF.
 2. **New episodes use our own original heroes**, each with their own name, look and powers. Episodes 001 and 002 are older fan-art episodes with DC and Marvel characters; their posts say so.
-3. **All music is original**: instruments in `mix.py`, a `score.py` per episode. No samples, no loops, no "sounds like" a famous theme.
-4. End on what really happened. Never name someone guilty where the history is disputed.
-5. Change the story shape, setting and palette each time: YouTube does not monetise repetitive, mass-produced videos.
-6. Turn on the platform's AI-generated content label.
+3. **Every video runs 1 to 2 minutes.** Check the length after `timing.py`, before the render.
+4. **All music is original**: instruments in `mix.py`, a `score.py` per episode. No samples, no loops, no "sounds like" a famous theme.
+5. End on what really happened. Never name someone guilty where the history is disputed.
+6. Change the story shape, setting and palette each time: YouTube does not monetise repetitive, mass-produced videos.
+7. Turn on the platform's AI-generated content label.
 
 ## Episode 001 — The Bell in the River
 - Recorded in the usual accounts: King Dhammazedi gave a great bell to Shwedagon in the 1480s; in 1608 Filipe de Brito, who ruled Syriam (Thanlyin), took it to melt down for cannon; the raft broke where the Bago and Yangon rivers meet and the bell sank. Searches have not found it.

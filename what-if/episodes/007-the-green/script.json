@@ -42,6 +42,51 @@
    "tag": "joke"
   },
   {
+   "id": "n21",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "ဈေးဆစ်တာလည်း စောက်ရမ်း ညံ့တယ်။",
+   "en": "He is f***ing terrible at haggling too.",
+   "gap": 0.3,
+   "tag": "joke"
+  },
+  {
+   "id": "b02",
+   "v": "pit",
+   "style": "deep, sleepy, very polite",
+   "text": "ငါးရာနဲ့ ရမလား ခင်ဗျာ။",
+   "en": "\"Would you take five hundred, sir?\"",
+   "gap": 0.35,
+   "tag": "joke"
+  },
+  {
+   "id": "l03",
+   "v": "lw",
+   "style": "sleepy, relaxed, slow, clear pronunciation",
+   "text": "မရဘူး။ သုံးရာပဲ ပေး။",
+   "en": "\"No way.|Three hundred, final.\"",
+   "gap": 0.6,
+   "tag": "joke"
+  },
+  {
+   "id": "n22",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "လျှို့ဝှက်ကုဒ်လည်း ရှိသေးတယ်။ တံခါးကို သုံးချက် ခေါက်ရမယ်။",
+   "en": "There is a secret code.|Knock on the door three times.",
+   "gap": 0.35,
+   "tag": "joke"
+  },
+  {
+   "id": "n23",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "ဒါပေမဲ့ သူ့ဆိုင်မှာ၊ တံခါး မရှိဘူး။",
+   "en": "But his shop has no door.",
+   "gap": 0.5,
+   "tag": "joke"
+  },
+  {
    "id": "n03",
    "v": "nar",
    "style": "street comedian, fast, laughing, roasting his friends",
@@ -56,6 +101,24 @@
    "style": "deep, slow, friendly",
    "text": "ဘီလူး အိတ်ပါ စားပြီးပြီ။",
    "en": "\"Ogre ate the bag too.\"",
+   "gap": 0.4,
+   "tag": "joke"
+  },
+  {
+   "id": "h02",
+   "v": "bil",
+   "style": "deep, slow, friendly",
+   "text": "ဘီလူး အရောင်တွေ မြင်နေရတယ်။",
+   "en": "\"Ogre is seeing colours.\"",
+   "gap": 0.4,
+   "tag": "joke"
+  },
+  {
+   "id": "n24",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "အဲဒါ တီဗွီကွ၊ ငတုံးရဲ့။",
+   "en": "That is the TV, you idiot.",
    "gap": 0.4,
    "tag": "joke"
   },
@@ -84,6 +147,24 @@
    "text": "ဖွင့်လိုက်တော့၊ လခွမ်း၊ လက်ဖက်သုပ်ကြီး။",
    "en": "They open it... holy sh*t, it's tea leaf salad.",
    "gap": 0.6,
+   "tag": "joke"
+  },
+  {
+   "id": "v02",
+   "v": "king",
+   "style": "pompous old general, loud, clear pronunciation",
+   "text": "သက်သေကို ငါ အရင် မြည်းကြည့်မယ်။",
+   "en": "\"I must taste the evidence first.\"",
+   "gap": 0.4,
+   "tag": "joke"
+  },
+  {
+   "id": "n25",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "သက်သေ သုံးပန်းကန် ကုန်သွားပြီ။ စောက်ရမ်း ဆာနေတာကိုး။",
+   "en": "Three plates of evidence, gone.|He was f***ing starving.",
+   "gap": 0.4,
    "tag": "joke"
   },
   {

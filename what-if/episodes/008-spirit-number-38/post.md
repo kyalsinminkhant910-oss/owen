@@ -11,4 +11,4 @@
 
 Sources: https://en.wikipedia.org/wiki/Nat_(deity) (the 37 and King Anawrahta) and https://muse.jhu.edu/article/743504 (a 2019 paper that tests the claim)
 
-Turn on the AI-generated content label. The episode has strong language, so set the audience to adults where the app offers it.
+Turn on the AI-generated content label. The episode has strong language, and characters openly smoke weed, so set the audience to adults. Platforms can limit, demonetise or remove videos that show drug use. Do not add weed hashtags.

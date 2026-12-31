@@ -60,6 +60,33 @@
    "tag": "joke"
   },
   {
+   "id": "n21",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "အိမ်လခ လာတောင်းရင်၊ ခေါင်းကို ပြတင်းပေါက်ကနေ လွှတ်လိုက်တယ်။",
+   "en": "When rent is due, he lets his head out the window.",
+   "gap": 0.3,
+   "tag": "joke"
+  },
+  {
+   "id": "n22",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "ခေါင်းပေါ်က ခရုကတောင်၊ အိမ်လခ မှန်မှန် ပေးသေးတယ်။",
+   "en": "Even the snail on his head pays rent on time.",
+   "gap": 0.3,
+   "tag": "joke"
+  },
+  {
+   "id": "s02",
+   "v": "boy",
+   "style": "cheeky young man, giggling",
+   "text": "ခရုက မင်းထက် တော်တယ်ကွာ။",
+   "en": "\"The snail is better than you, bro.\"",
+   "gap": 0.4,
+   "tag": "joke"
+  },
+  {
    "id": "v01",
    "v": "king",
    "style": "pompous old general, loud, clear pronunciation",
@@ -93,6 +120,51 @@
    "text": "လခွမ်း၊ ဘီလူးပါ မိုးပေါ် ပါသွားပြီ။",
    "en": "Holy sh*t, now the Ogre is flying too.",
    "gap": 0.5,
+   "tag": "joke"
+  },
+  {
+   "id": "n23",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "တစ်ခါက လေယာဉ်နဲ့ တိုက်မိတယ်။ လေယာဉ်က တောင်းပန်သွားတယ်။",
+   "en": "Once he hit a plane.|The plane said sorry.",
+   "gap": 0.4,
+   "tag": "joke"
+  },
+  {
+   "id": "n24",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "မိုးရွာတယ်ဆိုတာလည်း၊ သူ ငိုနေတာ။",
+   "en": "And rain? That is just him crying.",
+   "gap": 0.3,
+   "tag": "joke"
+  },
+  {
+   "id": "n25",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "ဘာလို့ ငိုလဲဆိုတော့၊ ရည်းစားက လေပူဖောင်းနဲ့ ထွက်ပြေးသွားလို့။",
+   "en": "Why? His girlfriend ran off with a balloon.",
+   "gap": 0.5,
+   "tag": "joke"
+  },
+  {
+   "id": "l03",
+   "v": "lw",
+   "style": "sleepy, relaxed, slow, clear pronunciation",
+   "text": "သူက ငါ့ထက် ပေါ့တယ်။",
+   "en": "\"He's lighter than me.\"",
+   "gap": 0.6,
+   "tag": "joke"
+  },
+  {
+   "id": "n26",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "လခွမ်း၊ သနားစရာ စောက်ရမ်းကောင်းတယ်။",
+   "en": "Holy sh*t, that is so f***ing sad.",
+   "gap": 0.4,
    "tag": "joke"
   },
   {
