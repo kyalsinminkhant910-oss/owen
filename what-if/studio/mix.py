@@ -111,6 +111,14 @@ def S(k):
         for a in(0,.22): x=T(.16); i=int(a*SR); y[i:i+len(x)]+=np.tanh(3*swp(520-1400*x)+.8*bp(nz(len(x)),500,2500))*env(x,.16)*.26
         return y
     if k=='crash': x=T(1); return bp(nz(len(x)),600,7000)*np.exp(-x*6)*.4+sum(np.sin(2*np.pi*f*x) for f in(713,1130,1890))*np.exp(-x*8)*.08
+    if k=='meow': x=T(.75); return np.tanh(2.2*swp(520+330*np.sin(np.pi*np.clip(x/.6,0,1))+12*np.sin(2*np.pi*9*x)))*env(x,.75)*.13
+    if k=='clap':
+        y=np.zeros(int(.4*SR))
+        for a in(0,.012,.026): x=T(.2); i=int(a*SR); y[i:i+len(x)]+=bp(nz(len(x)),900,4200)*np.exp(-x*32)*.55
+        return y
+    if k=='gurgle': x=T(1.3); return swp(95+45*np.sin(2*np.pi*5.3*x)+25*np.sin(2*np.pi*11*x))*(.5+.5*np.sin(2*np.pi*13*x+3*np.sin(2*np.pi*2*x)))*env(x,1.3)*.5
+    if k=='burp':
+        x=T(1.9); f=88+34*np.exp(-x*1.5)-20*x/1.9+9*np.sin(2*np.pi*21*x)+R.standard_normal(200)[(x*105).astype(int)]*5; b=np.tanh(3*swp(f)+2*swp(f*2.02))*(.6+.4*np.sin(2*np.pi*(27-6*x)*x)); return (bp(b,140,900)*1.1+bp(b,900,2300)*.6+lp(b,140)*.3)*np.minimum(1,x/.04)*np.clip((1.9-x)/.35,0,1)*.62
     raise KeyError(k)
 for a,k in J["SFX"]: add(fx,a,S(k),1,0 if k in('bell','boom') else R.uniform(-.25,.25))
 n=int(2.6*SR); ir=nz((n,2))*np.exp(-np.linspace(0,8,n))[:,None]; ir/=np.sqrt((ir**2).sum(0))

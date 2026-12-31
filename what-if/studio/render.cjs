@@ -2,9 +2,10 @@
 const {chromium}=require('playwright'),fs=require('fs'),path=require('path'),{spawn}=require('child_process');
 const [ep,out,...r]=process.argv.slice(2),opt=(k,d)=>{const i=r.indexOf(k);return i<0?d:r[i+1]};
 const fps=+opt('--fps',30),nW=+opt('--workers',4),stills=opt('--stills','');
-(async()=>{const b=await chromium.launch({args:['--allow-file-access-from-files']});
+const d3=JSON.parse(fs.readFileSync(path.join(ep,'script.json'),'utf8')).studio==='3d',PAGE=d3?'../studio3d/page.html':'page.html';
+(async()=>{const b=await chromium.launch({args:['--allow-file-access-from-files',...(d3?['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']:[])]});
 const tim=fs.readFileSync(path.join(ep,'timing.json'),'utf8');
-const mk=async()=>{const p=await b.newPage();p.on('pageerror',e=>{console.error('PAGE',e.message);process.exitCode=1});await p.goto('file://'+path.resolve(__dirname,'page.html'));
+const mk=async()=>{const p=await b.newPage();p.on('pageerror',e=>{console.error('PAGE',e.message);process.exitCode=1});await p.goto('file://'+path.resolve(__dirname,PAGE));
  await p.evaluate(async t=>{window.LINES=JSON.parse(t);await Promise.all([document.fonts.load('700 40px Pd','ထ'),document.fonts.load('400 40px Pd','ထ')])},tim);
  await p.addScriptTag({path:path.join(ep,'scene.js')});await p.evaluate(()=>{window.X=document.getElementById('k').getContext('2d',{willReadFrequently:true});window.shot=(t,q)=>{draw(X,t);return k.toDataURL('image/jpeg',q).slice(23)}});return p};
 const p0=await mk();const {DUR,SFX,CUES}=await p0.evaluate(()=>({DUR,SFX,CUES}));fs.writeFileSync(path.join(ep,'cues.json'),JSON.stringify({DUR,SFX,CUES}));

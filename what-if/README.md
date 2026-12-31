@@ -27,6 +27,13 @@ Daily vertical shorts (1080x1920, 30 fps): a real moment in Myanmar history, the
 - Not confirmed by our search: the look of the witch and the long-haired tree ghost. They are our own designs; do not call them traditional portraits.
 - Two cuts: weed, and a tea-leaf salad backup. For the backup, copy the episode folder, change line `n01` in `script.json` and its voice file, then rebuild. `scene.js` drops the smoke when that line mentions လက်ဖက်.
 
+## Episode 003 — Geeked in Bagan: the King of 300 Curries (3D)
+- 3D toy look, built in `studio3d/kit.js` with three.js. Every model is code.
+- Cast is original: Htee Lay (parasol kid), Bilu (hungry ogre), Pyit Taing Htaung (roly-poly toy who always stands back up). Use original heroes in new 3D episodes.
+- History: the king's Mingalazedi inscription calls him "the swallower of three hundred dishes of curry daily" ([Harvey, *History of Burma*](https://www.scribd.com/document/1015629187/G-E-Harvey-a-History-of-Burma-1926), read through search results). He fled the Mongol invasion in 1285 and is remembered as Taruk-Pyay Min, the king who fled from the Taruk ([Wikipedia](https://en.wikipedia.org/wiki/Narathihapate)).
+- Invented: everything else, including the wording and look of the stone on screen, which is a prop and not a copy of the inscription.
+- Build the kit first: `cd studio3d && npm install && npm run build`. `render.cjs` picks the 3D page when `script.json` has `"studio": "3d"`.
+
 ## Build
     python studio/voice.py   episodes/NNN <VoxCPM2 model dir> [line ids]
     python studio/check_voice.py <Burmese Whisper dir> lines.json    # does the speech match the script?

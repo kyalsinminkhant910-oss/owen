@@ -3,3 +3,4 @@ episodes/*/cues.json
 *.mp4.*
 __pycache__/
 out/
+node_modules/

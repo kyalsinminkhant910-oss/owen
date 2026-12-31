@@ -1,0 +1,226 @@
+{
+ "id": "003-three-hundred-curries",
+ "title": "မူးနေတဲ့ မြန်မာ စူပါဟီးရိုးတွေ ပုဂံခေတ် ရောက်သွားတဲ့အခါ",
+ "title_en": "Geeked in Bagan: The King of 300 Curries",
+ "lead": 0.2,
+ "studio": "3d",
+ "lines": [
+  {
+   "id": "n01",
+   "v": "nar",
+   "style": "fast, excited, funny storytelling voice",
+   "text": "မင်းတို့ သုံးယောက်၊ အရမ်းကို မူးနေတယ်။",
+   "en": "You three are SO geeked.",
+   "gap": 0.15,
+   "tag": "joke"
+  },
+  {
+   "id": "n02",
+   "v": "nar",
+   "style": "fast, excited, funny storytelling voice",
+   "text": "ဗိုက်ဆာလို့ ရေခဲသေတ္တာ ဖွင့်လိုက်တာ၊ ပုဂံခေတ်ထဲ ပြုတ်ကျသွားတယ်။",
+   "en": "You open the fridge for a snack and fall into ancient Bagan.",
+   "gap": 0.45,
+   "tag": "joke"
+  },
+  {
+   "id": "n03",
+   "v": "nar",
+   "style": "fast, excited, funny storytelling voice",
+   "text": "ရှေ့မှာ၊ ဟင်းပွဲ သုံးရာ။",
+   "en": "Right in front of you: three hundred curries.",
+   "gap": 0.3,
+   "tag": "joke"
+  },
+  {
+   "id": "s01",
+   "v": "boy",
+   "style": "amazed, giggling",
+   "text": "ဒါ ဘူဖေးလား။",
+   "en": "\"Is this a buffet?\"",
+   "gap": 0.35,
+   "tag": "joke"
+  },
+  {
+   "id": "n04",
+   "v": "nar",
+   "style": "fast, excited, funny storytelling voice",
+   "text": "မဟုတ်ဘူး။ ဒါ နရသီဟပတေ့ မင်းကြီးရဲ့ ညစာ။",
+   "en": "Nope.|It's King Narathihapate's dinner.",
+   "gap": 0.3,
+   "tag": "joke"
+  },
+  {
+   "id": "n05",
+   "v": "nar",
+   "style": "fast, excited, funny storytelling voice",
+   "text": "တစ်နေ့ ဟင်းသုံးရာ စားတယ်လို့၊ ကျောက်စာမှာ ရေးထိုးခဲ့တဲ့ ဘုရင်။",
+   "en": "He carved it in stone: \"I swallow 300 curries a day.\"",
+   "gap": 0.35,
+   "tag": "rec"
+  },
+  {
+   "id": "h01",
+   "v": "bil",
+   "style": "deep, slow, hungry",
+   "text": "ဘီလူး ဗိုက်ဆာတယ်။",
+   "en": "\"Ogre... hungry.\"",
+   "gap": 0.9,
+   "tag": "joke"
+  },
+  {
+   "id": "n06",
+   "v": "nar",
+   "style": "fast, excited, funny storytelling voice",
+   "text": "ခုနစ်မိနစ်အကြာမှာ၊ အကုန် ပြောင်သွားပြီ။",
+   "en": "Seven minutes later. All gone.",
+   "gap": 0.4,
+   "tag": "joke"
+  },
+  {
+   "id": "k01",
+   "v": "king",
+   "style": "funny old king, loud, shouting, shocked",
+   "text": "ငါ့ဟင်းတွေ ဘယ်ရောက်သွားလဲ။",
+   "en": "\"WHERE ARE MY CURRIES?!\"",
+   "gap": 0.4,
+   "tag": "joke"
+  },
+  {
+   "id": "b01",
+   "v": "pit",
+   "style": "deep, slow, sleepy, calm",
+   "text": "ကြောင်က စားသွားတာ။",
+   "en": "\"The cat ate them.\"",
+   "gap": 1.0,
+   "tag": "joke"
+  },
+  {
+   "id": "n07",
+   "v": "nar",
+   "style": "fast, excited, funny storytelling voice",
+   "text": "ထီးလေးက၊ လိုက်ဖ် လွှင့်ပြီး ဈေးရောင်းနေပြီ။",
+   "en": "Parasol Kid is already selling things on live.",
+   "gap": 0.2,
+   "tag": "joke"
+  },
+  {
+   "id": "s02",
+   "v": "boy",
+   "style": "cheerful online seller, very fast",
+   "text": "သရဖူ အစစ်နော်။ ယူမယ်ဆို တစ် ရိုက်ထားပေး။",
+   "en": "\"Genuine crown, guys!|Type 1 if you want it!\"",
+   "gap": 0.3,
+   "tag": "joke"
+  },
+  {
+   "id": "k02",
+   "v": "king",
+   "style": "funny old king, loud, angry",
+   "text": "အဲဒါ ငါ့သရဖူ။",
+   "en": "\"That's MY crown!\"",
+   "gap": 0.55,
+   "tag": "joke"
+  },
+  {
+   "id": "k03",
+   "v": "king",
+   "style": "funny old king, whispering, curious",
+   "text": "ဘယ်လောက် ရမလဲ။",
+   "en": "\"...How much can we get?\"",
+   "gap": 0.45,
+   "tag": "joke"
+  },
+  {
+   "id": "n08",
+   "v": "nar",
+   "style": "fast, excited, funny storytelling voice",
+   "text": "ဆယ်မိနစ်အကြာမှာ၊ ဘုရင်ကြီး တစ်တော့ခ် ကနေပြီ။",
+   "en": "Ten minutes later, the king is dancing on TikTok.",
+   "gap": 1.9,
+   "tag": "joke"
+  },
+  {
+   "id": "n09",
+   "v": "nar",
+   "style": "fast, excited, funny storytelling voice, worried",
+   "text": "အဲဒီအချိန်မှာပဲ၊ မွန်ဂိုတပ်ကြီး ရောက်လာတယ်။",
+   "en": "And right then, the Mongol army shows up.",
+   "gap": 0.7,
+   "tag": "joke"
+  },
+  {
+   "id": "h02",
+   "v": "bil",
+   "style": "deep, slow, happy",
+   "text": "ဟင်း ပါလာလား။",
+   "en": "\"You bring curry?\"",
+   "gap": 0.5,
+   "tag": "joke"
+  },
+  {
+   "id": "n10",
+   "v": "nar",
+   "style": "fast, excited, funny storytelling voice",
+   "text": "ပြီးတော့ ဘီလူးက၊ လေချဉ် တက်လိုက်တယ်။",
+   "en": "Then the Ogre lets out a burp.",
+   "gap": 2.0,
+   "tag": "joke"
+  },
+  {
+   "id": "k04",
+   "v": "king",
+   "style": "funny old king, loud, panicking, screaming",
+   "text": "ပြေးဟေ့။ ပြေး။",
+   "en": "\"RUN!|RUUUN!\"",
+   "gap": 0.5,
+   "tag": "joke",
+   "cap": "ပြေးဟေ့။ ပြေး။"
+  },
+  {
+   "id": "n11",
+   "v": "nar",
+   "style": "calm, clear, steady storytelling voice",
+   "text": "တကယ့်သမိုင်းမှာလည်း သူ ပြေးခဲ့တယ်။ တရုတ်ပြေးမင်း လို့ ခေါ်ကြတယ်။",
+   "en": "In real history, he really did run.|They call him \"the king who fled the Taruk.\"",
+   "gap": 0.5,
+   "tag": "rec"
+  },
+  {
+   "id": "n12",
+   "v": "nar",
+   "style": "fast, excited, funny storytelling voice",
+   "text": "မင်းတို့ ရေခဲသေတ္တာထဲက ပြန်ထွက်လာတယ်။",
+   "en": "You crawl back out of the fridge.",
+   "gap": 0.35,
+   "tag": "joke"
+  },
+  {
+   "id": "n13",
+   "v": "nar",
+   "style": "fast, excited, funny storytelling voice, suspicious",
+   "text": "ဒါပေမဲ့၊ လူတစ်ယောက် ပိုနေတယ်။",
+   "en": "But there's one person too many.",
+   "gap": 0.6,
+   "tag": "joke"
+  },
+  {
+   "id": "k05",
+   "v": "king",
+   "style": "funny old king, relaxed, bossy",
+   "text": "ဟင်းသုံးရာ မှာပေး။",
+   "en": "\"Order me three hundred curries.\"",
+   "gap": 1.3,
+   "tag": "joke"
+  },
+  {
+   "id": "n14",
+   "v": "nar",
+   "style": "fast, excited, funny storytelling voice",
+   "text": "နောက်တစ်ခါ၊ ဘယ်ခေတ်ကို သွားဖျက်ကြမလဲ။",
+   "en": "Which era should they wreck next?",
+   "gap": 1.4,
+   "tag": "ask"
+  }
+ ]
+}

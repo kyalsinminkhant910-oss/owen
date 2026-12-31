@@ -1,0 +1,13 @@
+{
+ "name": "what-if-studio3d",
+ "private": true,
+ "scripts": {
+  "build": "esbuild kit.js --bundle --format=iife --global-name=K3 --outfile=out/kit.bundle.js --minify"
+ },
+ "dependencies": {
+  "three": "^0.188.0"
+ },
+ "devDependencies": {
+  "esbuild": "^0.28.2"
+ }
+}
