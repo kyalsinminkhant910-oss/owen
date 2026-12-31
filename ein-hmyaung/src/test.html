@@ -1,9 +1,0 @@
-<!DOCTYPE html><meta charset="utf-8"><style>body{margin:0}</style><script type="importmap">{"imports":{"three":"/three/build/three.module.js","three/addons/":"/three/examples/jsm/"}}</script><script type="module">
-import * as THREE from 'three';import * as C from './clay.js';
-const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setSize(1200,700);document.body.append(r.domElement);r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.05;
-const s=new THREE.Scene();s.background=new THREE.Color('#3a8a86');const cam=new THREE.PerspectiveCamera(30,12/7,.1,60);cam.position.set(0,1.2,8);cam.lookAt(0,.1,0);
-s.add(new THREE.HemisphereLight('#cfe4ff','#8a5a40',1.1));const k=new THREE.DirectionalLight('#ffe2b8',3.2);k.position.set(-3,5,5);k.castShadow=true;k.shadow.mapSize.set(2048,2048);Object.assign(k.shadow.camera,{left:-4,right:4,top:4,bottom:-4});k.shadow.radius=5;k.shadow.bias=-.0006;k.shadow.normalBias=.02;s.add(k);const rim=new THREE.DirectionalLight('#7ab8ff',1.6);rim.position.set(4,3,-4);s.add(rim);
-s.add(C.box(20,.2,8,'#d8884a',0,-1.6,0));const a=C.PHYO(),b=C.NINI(),g=C.GEK(),z=C.SIS();a.position.set(-2.6,-.2,0);b.position.set(-.9,-.2,0);g.position.set(.9,-1.5,.6);z.position.set(2.6,-1.5,.6);g.scale.setScalar(1.35);z.scale.setScalar(1.35);s.add(a,b,g,z);
-a.face({talk:.9,up:1});a.hand(1,.72,.2,.25,-.3).add(C.phone());b.face({talk:.5,mad:1,open:.8});g.face({talk:0});z.face({talk:.6,open:.6});
-const t=performance.now();for(let i=0;i<5;i++){C.prints.offset.x=i*.3;r.render(s,cam);r.getContext().readPixels(0,0,1,1,6408,5121,new Uint8Array(4))}window.ms=(performance.now()-t)/5;window.ok=1;
-</script>
