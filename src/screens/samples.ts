@@ -1,4 +1,4 @@
-import { gedPlan, questions, speakingLesson, translation, type WorkId, type WorkItem } from '../content';
+import { gedPlan, hasFile, questions, rlaPlan, speakingLesson, translation, type WorkId, type WorkItem } from '../content';
 import { tick } from '../lib/fx';
 import { workIcons } from '../lib/icons';
 import { $, $$, el, esc, my } from '../lib/util';
@@ -6,17 +6,20 @@ import { sound } from '../audio';
 
 /** The page that opens inside a Work panel: facts on the left, the real sample on the right. */
 export function sampleHtml(w: WorkItem, i: number): string {
+  const two = w.second && hasFile(w.second.file) ? w.second : undefined;
+  const figure = (p: { label: string; file: string; preview?: string }) => p.preview
+    ? `<figure class="page li"><a href="${p.file}" target="_blank" rel="noopener"><img src="${p.preview}" alt="First page of the PDF: ${esc(p.label)}" loading="lazy"></a><figcaption class="cap">${esc(p.label)}</figcaption></figure>`
+    : '';
   const side = `<p class="cap num">${String(i + 1).padStart(2, '0')}</p>
     <h1 class="ttl mid" tabindex="-1">${w.title.map((t) => `<span>${esc(t)}</span>`).join('')}</h1>
     <div class="note li"><h2>The goal</h2><p>${esc(w.goal)}</p></div>
     <div class="note li"><h2>What’s inside</h2><ul>${w.contains.map((c) => `<li>${esc(c)}</li>`).join('')}</ul></div>
     ${w.tools.length ? `<div class="note li"><h2>Tools used</h2><p>${esc(w.tools.join(' · '))}</p></div>` : ''}
-    ${w.file.endsWith('.pdf') ? `<a class="btn gold li" href="${w.file}" target="_blank" rel="noopener">Open PDF</a>` : ''}
+    ${w.file.endsWith('.pdf') ? `<a class="btn gold li" href="${w.file}" target="_blank" rel="noopener">${two ? 'Open Maths PDF' : 'Open PDF'}</a>` : ''}
+    ${two ? `<a class="btn gold li" href="${two.file}" target="_blank" rel="noopener">Open Language Arts PDF</a>` : ''}
     <div class="ic">${workIcons[w.id]}</div>`;
-  const page = w.preview
-    ? `<figure class="page li"><a href="${w.file}" target="_blank" rel="noopener"><img src="${w.preview}" alt="First page of the PDF: ${esc(w.label)}" loading="lazy"></a><figcaption class="cap">${esc(w.label)}</figcaption></figure>`
-    : '';
-  return `<div class="side">${side}</div><div class="read" tabindex="0" role="region" aria-label="${esc(w.label)}"><p class="cap tag">${esc(w.label)}</p>${body[w.id](w)}${page}</div>`;
+  const page = two ? `<div class="pages">${figure(w)}${figure(two)}</div>` : figure(w);
+  return `<div class="side">${side}</div><div class="read" tabindex="0" role="region" aria-label="${esc(two ? 'Two 16-week programs' : w.label)}"><p class="cap tag">${esc(two ? 'Two 16-week programs' : w.label)}</p>${body[w.id](w)}${page}</div>`;
 }
 
 const head = (t: string, m: string) => `<h2 class="h2">${esc(t)}</h2><p class="meta">${esc(m)}</p>`;
@@ -31,9 +34,10 @@ export const body: Record<WorkId, (w: WorkItem) => string> = {
     <h3 class="h3">Lesson plan</h3><ol class="plan">${s.plan.map(([m, t, d]) => `<li class="li"><span class="min">${esc(m)}<small> min</small></span><span><b>${esc(t)}</b> ${esc(d)}</span></li>`).join('')}</ol>`;
   },
   questions: () => `${head('Try all three', 'Answer first, then see the explanation.')}${quiz()}`,
-  ged: () => {
+  ged: (w) => {
     const g = gedPlan;
-    return `${head(g.title, g.meta)}<ol class="phases">${g.phases.map((p, i) => `<li class="li p${i + 1}"><span class="cap">${esc(p.weeks)}</span><b>${esc(p.name)}</b><span>${esc(p.topics)}</span><em>${esc(p.end)}</em></li>`).join('')}</ol>
+    const plan = (g: typeof rlaPlan) => `${head(g.title, g.meta)}<ol class="phases">${g.phases.map((p, i) => `<li class="li p${i + 1}"><span class="cap">${esc(p.weeks)}</span><b>${esc(p.name)}</b><span>${esc(p.topics)}</span><em>${esc(p.end)}</em></li>`).join('')}</ol>`;
+    return `${plan(g)}${w.second && hasFile(w.second.file) ? `<div class="plan2">${plan(rlaPlan)}</div>` : ''}
     <blockquote class="say big li">${esc(g.quote)}</blockquote>
     <h3 class="h3">How every lesson runs</h3><ol class="cycle">${g.cycle.map((c) => `<li class="li">${esc(c)}</li>`).join('')}</ol>`;
   },

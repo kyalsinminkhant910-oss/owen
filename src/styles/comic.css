@@ -484,3 +484,7 @@ html:not(.flow) .sunset .photo{top:calc(var(--u)*38 + 54px);height:calc(100% - v
 .scores dd{margin:0;font:italic 800 54px/.95 "Barlow Condensed",sans-serif}
 .scores dt{font-weight:600;font-size:16px}
 .flow .scores{grid-template-columns:1fr 1fr}
+.plan2{margin-top:44px}
+.pages{display:flex;flex-wrap:wrap;gap:0 40px}
+.pages .page{flex:1 1 260px;max-width:420px}
+.note~.btn+.btn{margin-top:10px}
