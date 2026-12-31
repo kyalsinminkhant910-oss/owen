@@ -17,6 +17,7 @@ You need [Node.js](https://nodejs.org) 20 or newer.
 
 All text and links are in **`src/content.ts`**. Edit it, save, and both the comic and Quick View change.
 
+- **Background song:** `backgroundSong` in `src/content.ts` loops part of a YouTube video (`from` and `to` in seconds). YouTube's rules need its player to stay visible, so it sits in a strip beside the page. If YouTube is not available, or you set it to `null`, `public/audio/theme.mp3` plays.
 - **Favourite song:** paste a Spotify or YouTube link into `favouriteSong`. A "Play my favourite song" button then appears on About.
 - **Colours and timings:** `src/theme.ts`.
 

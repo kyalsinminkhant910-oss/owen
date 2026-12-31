@@ -1,3 +1,4 @@
+import { room } from '../radio';
 export type Pt = [number, number];
 export type Poly = Pt[];
 
@@ -40,7 +41,7 @@ export interface View {
   portrait: boolean;
 }
 export function measure(): View {
-  const w = innerWidth, h = innerHeight;
+  const { w, h } = room();
   const ux = w / 1440, uy = h / 900;
   return { w, h, ux, uy, u: Math.min(ux, uy), flow: w < 820 || h < 560 || w < h, portrait: w < h };
 }

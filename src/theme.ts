@@ -24,7 +24,7 @@ export const time = {
   musicFade: 1.5,
 };
 export const ease = { out: 'expo.out', overshoot: 'back.out(1.7)', in: 'power3.in' };
-export const music = { file: 'audio/theme.mp3', volume: 0.35, menuHz: 20000, pageHz: 1700 };
+export const music = { file: 'audio/theme.mp3', volume: 0.35, songMenu: 45, songPage: 25, menuHz: 20000, pageHz: 1700 };
 
 export function applyTheme() {
   for (const [k, v] of Object.entries(colours)) document.documentElement.style.setProperty(`--${k}`, v);

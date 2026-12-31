@@ -39,7 +39,15 @@ export const contact = {
 export const soundEffect = 'ဒုန်း!';
 
 /** Optional: paste a Spotify or YouTube link to show a player on About. */
-export const favouriteSong = 'https://www.youtube.com/watch?v=JvT0p9QoPX4';
+export const favouriteSong = '';
+
+/**
+ * Background music after ENTER WITH MUSIC, in YouTube's own player. `from` and `to` are seconds.
+ * Set it to null to use public/audio/theme.mp3, which also plays if YouTube is not available.
+ */
+export const backgroundSong: { youtube: string; title: string; artists: string; from: number; to: number } | null = {
+  youtube: 'JvT0p9QoPX4', title: 'Miles Away', artists: 'XBOXIN, MAIRY, COLAN', from: 26.7, to: 106.2,
+};
 
 /* ------------------------------------------------------------------ WORK */
 

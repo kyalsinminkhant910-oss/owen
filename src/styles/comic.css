@@ -461,3 +461,17 @@ html:not(.flow) .five .col .ic{width:calc(var(--u)*184);height:calc(var(--u)*220
 html:not(.flow) .five .col .glyphs b{font-size:calc(var(--u)*140)}
 html:not(.flow) .five .col .glyphs b+b{font-size:calc(var(--u)*112)}
 html:not(.flow) .five .col.on .ic{transform:translate(-46%,-82%) scale(.66)}
+
+/* ---- the YouTube strip: beside the page, or under it on upright screens ---- */
+#radio{display:none;position:fixed;z-index:90;right:0;bottom:0;width:216px;height:100%;padding:8px;background:var(--ink);color:#fff;flex-direction:column;justify-content:flex-end;gap:12px}
+.radio:not(.is-quick) #radio{display:flex}
+.radio #stage{right:216px}
+#radio .tv{width:200px;height:200px;flex:none;background:#000}
+#radio iframe{display:block;border:0;width:200px;height:200px}
+#radio p{margin:0;order:-1;padding:0 6px;font:600 15px/1.35 Barlow,sans-serif}
+#radio b{display:block;font:italic 800 26px/1.1 "Barlow Condensed",sans-serif;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+@media(max-aspect-ratio:1/1){
+ #radio{width:100%;height:216px;flex-direction:row;justify-content:flex-start;align-items:center}
+ #radio p{order:0}
+ .radio #stage{right:0;bottom:216px}
+}

@@ -1,3 +1,5 @@
+import { backgroundSong } from './content';
+import { Radio } from './radio';
 import { music } from './theme';
 import { time } from './theme';
 
@@ -16,6 +18,7 @@ class Sound {
   private loading?: Promise<void>;
   private ducked = false;
   private soft = false;
+  private radio = backgroundSong ? new Radio(() => { this.radio = null; if (this.on) { this.file(); this.level(time.musicFade); } }) : null;
   private noise?: AudioBuffer;
   private listeners: Listener[] = [];
 
@@ -42,11 +45,17 @@ class Sound {
       this.gain = new GainNode(this.ctx, { gain: 0 });
       this.filter.connect(this.gain).connect(this.ctx.destination);
       document.addEventListener('visibilitychange', () => {
+        this.tune();
         if (document.hidden) void this.ctx!.suspend();
         else if (this.on) void this.ctx!.resume();
       });
     }
     void this.ctx.resume();
+    if (this.radio) this.radio.start();
+    else this.file();
+  }
+  private tune() { this.radio?.set(this.on, this.on && !this.ducked && !document.hidden, this.soft ? music.songPage : music.songMenu); }
+  private file() {
     this.loading ??= fetch(music.file)
       .then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.arrayBuffer(); })
       .then((b) => this.ctx!.decodeAudioData(b))
@@ -59,6 +68,7 @@ class Sound {
       .catch(() => { this.loading = undefined; /* offline: the site simply stays quiet */ });
   }
   private level(fade: number) {
+    this.tune();
     if (!this.ctx || !this.gain) return;
     const target = !this.on ? 0 : this.ducked ? 0 : music.volume;
     const now = this.ctx.currentTime, g = this.gain.gain;
@@ -71,6 +81,7 @@ class Sound {
   /** Full on the menu, softer on the other pages. */
   mood(menu: boolean) {
     this.soft = !menu;
+    this.tune();
     if (this.ctx && this.filter) this.filter.frequency.setTargetAtTime(menu ? music.menuHz : music.pageHz, this.ctx.currentTime, 0.25);
   }
 
