@@ -25,7 +25,7 @@ for ei,e in enumerate(json.load(open(D+'/script.json'))):
         x,sr=sf.read(f"{W}/{e['id']}-{l['k']}.wav");assert sr==SR;x=trim(x);r=np.sqrt((x[np.abs(x)>.02]**2).mean());x=np.tanh(x/r*.15*1.1)
         d=len(x)/SR;h=SR//25;en=np.array([np.sqrt((x[j:j+h]**2).mean()) for j in range(0,len(x),h)]);en=np.clip((en/np.percentile(en,92))**.8,0,1);en[en<.13]=0
         L.append(dict(l,s=round(t,3),d=round(d,3),e=''.join(str(int(v*9)) for v in en)));vo.append((t,x))
-        t+=d+(.75 if i>=len(e['lines'])-2 else .34)
+        t+=d+(.75 if i>=len(e['lines'])-2 else .44)
     end=round(t,3);dur=end+3.4;N=int(dur*SR);V=np.zeros(N);M=np.zeros(N);rg=np.random.default_rng(ei+3);bt=60/[112,120,108,116,124][ei]
     for a,x in vo:add(V,a,x)
     k=4;q=0
