@@ -1,0 +1,135 @@
+{
+ "id": "007-the-green",
+ "title": "ငလွင့်ရဲ့ အစိမ်းဆိုင်",
+ "title_en": "Nga Lwint Sells the Green",
+ "lead": 0.2,
+ "studio": "3d",
+ "lines": [
+  {
+   "id": "n01",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "ငလွင့်က အစိမ်းရောင်းစားမယ်တဲ့။ ကိုယ့်ခေါင်းကိုယ်တောင် မနိုင်တဲ့ကောင်ကွာ။",
+   "en": "Nga Lwint is selling \"the green\" now.|He can't even hold on to his own head.",
+   "gap": 0.15,
+   "tag": "joke"
+  },
+  {
+   "id": "l01",
+   "v": "lw",
+   "style": "sleepy, relaxed, slow, clear pronunciation",
+   "text": "အစိမ်း ရမယ်နော်။",
+   "en": "\"Got that green...\"",
+   "gap": 0.35,
+   "tag": "joke"
+  },
+  {
+   "id": "n02",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "တစ်ထောင်ဖိုးဝယ်ရင် တစ်သောင်း ပြန်အမ်းတယ်။ စောက်ရမ်း ရက်ရောတယ်။",
+   "en": "Pay one thousand, get ten thousand back.|So f***ing generous.",
+   "gap": 0.3,
+   "tag": "joke"
+  },
+  {
+   "id": "s01",
+   "v": "boy",
+   "style": "cheeky young man, giggling",
+   "text": "ငါ နေ့တိုင်း ဝယ်မယ်ကွာ။",
+   "en": "\"I'm buying every day!\"",
+   "gap": 0.4,
+   "tag": "joke"
+  },
+  {
+   "id": "n03",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "ဒီနေ့မှာရင် နောက်နှစ်မှ ရောက်တယ်။",
+   "en": "Order today, it arrives next year.",
+   "gap": 0.35,
+   "tag": "joke"
+  },
+  {
+   "id": "h01",
+   "v": "bil",
+   "style": "deep, slow, friendly",
+   "text": "ဘီလူး အိတ်ပါ စားပြီးပြီ။",
+   "en": "\"Ogre ate the bag too.\"",
+   "gap": 0.4,
+   "tag": "joke"
+  },
+  {
+   "id": "n04",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "ခဏလေးပဲ၊ အားလုံး ပြဲကုန်ပြီ။ နံရံကို ဆရာလို့ ခေါ်နေကြတယ်။",
+   "en": "One minute later, everyone is geeked.|They are calling the wall \"teacher\".",
+   "gap": 0.4,
+   "tag": "joke"
+  },
+  {
+   "id": "v01",
+   "v": "king",
+   "style": "pompous old general, loud, clear pronunciation",
+   "text": "မလှုပ်နဲ့။ အိတ်ကို ဖွင့်စမ်း။",
+   "en": "\"Don't move!|Open that bag!\"",
+   "gap": 0.35,
+   "tag": "joke"
+  },
+  {
+   "id": "n05",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "ဖွင့်လိုက်တော့၊ လခွမ်း၊ လက်ဖက်သုပ်ကြီး။",
+   "en": "They open it... holy sh*t, it's tea leaf salad.",
+   "gap": 0.6,
+   "tag": "joke"
+  },
+  {
+   "id": "n06",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "လက်ဖက်သုပ်စားပြီး ပြဲနေကြတာ။ စောက်ရှက်ကွဲတယ်။",
+   "en": "They got geeked on SALAD.|F***ing embarrassing.",
+   "gap": 0.35,
+   "tag": "joke"
+  },
+  {
+   "id": "b01",
+   "v": "pit",
+   "style": "deep, sleepy, very polite",
+   "text": "ပုစွန်ခြောက် ပါကတည်းက ထင်သားပဲ။",
+   "en": "\"I did wonder about the dried shrimp.\"",
+   "gap": 0.5,
+   "tag": "joke"
+  },
+  {
+   "id": "l02",
+   "v": "lw",
+   "style": "sleepy, relaxed, slow, clear pronunciation",
+   "text": "လက်ဖက်က အစိမ်းရောင်လေ။",
+   "en": "\"But tea leaves ARE green.\"",
+   "gap": 0.7,
+   "tag": "joke"
+  },
+  {
+   "id": "n07",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "အခုတော့ တစ်ရပ်ကွက်လုံး တန်းစီဝယ်နေကြပြီ။",
+   "en": "Now the whole block is lining up for it.",
+   "gap": 0.35,
+   "tag": "joke"
+  },
+  {
+   "id": "n08",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "မင်းအုပ်စုထဲက ငလွင့်က ဘယ်သူလဲ။ ကော့မန့်မှာ ခေါ်ခဲ့။",
+   "en": "Who is the Nga Lwint of your group?|Tag them in the comments.",
+   "gap": 0.9,
+   "tag": "ask"
+  }
+ ]
+}
