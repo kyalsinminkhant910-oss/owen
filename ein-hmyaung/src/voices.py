@@ -36,7 +36,7 @@ def rec(name,text,plan):  # stage 1: record takes only, so the two models never 
         f=f'{O}/takes/{name}@{j}.wav'
         if os.path.exists(f):continue
         torch.manual_seed(seed);k=dict(reference_wav_path=ref) if ref else {}
-        x=np.asarray(tts.generate(text=(f'({p})' if p else '')+text,cfg_value=cfg,inference_timesteps=8,max_len=170,**k),dtype=np.float32);sf.write(f,x,sr);print(name,j,round(len(x)/sr,2),flush=True)
+        x=np.asarray(tts.generate(text=(f'({p})' if p else '')+text,cfg_value=cfg,inference_timesteps=int(os.environ.get('STEPS','8')),max_len=170,**k),dtype=np.float32);sf.write(f,x,sr);print(name,j,round(len(x)/sr,2),flush=True)
 def pick(name,text):  # stage 2: clearest lively take wins
     r=[]
     for f in sorted(glob.glob(f'{O}/takes/{name}@*.wav')):

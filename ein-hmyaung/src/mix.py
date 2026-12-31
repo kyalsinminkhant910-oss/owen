@@ -3,6 +3,13 @@ usage: python mix.py WAVDIR OUTDIR [ep1|ep2]"""
 import json,sys,os,numpy as np,soundfile as sf
 D=os.path.dirname(os.path.abspath(__file__));src=open(D+'/../../mee-lar-pyi/src/mix.py').read();W,O=sys.argv[1:3];EP=(sys.argv+['ep1'])[3];SR=48000
 exec(src[src.index('T=lambda'):src.index("beep=")])
+def mouth(x):
+    # mouth shape 50 times a second from the sound: how open, how wide, how round
+    h=SR//50;o=[];w=np.hanning(2048);fr=np.fft.rfftfreq(2048,1/SR);y=np.pad(x,(1024,2048));B=lambda P,a,b:P[(fr>=a)&(fr<b)].sum()
+    for j in range(0,len(x),h):
+        P=np.abs(np.fft.rfft(y[j:j+2048]*w))**2;e=P[fr<5000].sum();o.append([e**.5,B(P,600,1300)/(B(P,150,600)+1e-9),B(P,1800,3200)/(B(P,300,1300)+1e-9)])
+    o=np.array(o);L=np.clip(o[:,0]/np.percentile(o[:,0],90),0,1)**.7;L[L<.14]=0;a=np.clip(o[:,1]*1.3,0,1);b=np.clip(o[:,2]*5,0,1)
+    op=L*(.38+.72*a);wd=L*b*(1-.5*a);ro=L*np.clip(1-a*1.6-b*1.5,0,1);k=np.array([.25,.5,.25]);return np.round(np.stack([np.convolve(q,k,'same') for q in(op,wd,ro)],1),2).tolist()
 E=json.load(open(D+'/../'+EP+'/script.json'));t=.1;TT={};EE={};V=np.zeros(SR*150);F=np.zeros(SR*150);M=np.zeros(SR*150);quiet=[]
 for l in E['lines']:
     if not l['w']:quiet.append((t,t+l['d']));TT[l['k']]=dict(s=round(t,3),e=round(t+l['d'],3));t+=l['d'];continue
@@ -11,7 +18,7 @@ for l in E['lines']:
     else:print('PLACEHOLDER',l['k']);x=noise(2.6)*.1*(np.sin(T(2.6)*20)>0)
     x=trim(x);r=np.sqrt((x[np.abs(x)>.02]**2).mean());x=np.tanh(x/r*.16);d=len(x)/SR;h=SR//25
     en=np.array([np.sqrt((x[j:j+h]**2).mean()) for j in range(0,len(x),h)]);en=np.clip((en/np.percentile(en,92))**.8,0,1);en[en<.13]=0
-    TT[l['k']]=dict(s=round(t,3),e=round(t+d,3),w=l['w'],my=l['my'],en=l['en'],cap=l.get('cap'));EE[l['k']]=''.join(str(int(v*9)) for v in en);add(V,t,x)
+    TT[l['k']]=dict(s=round(t,3),e=round(t+d,3),w=l['w'],my=l['my'],en=l['en'],cap=l.get('cap'));EE[l['k']]=''.join(str(int(v*9)) for v in en);add(V,t,x);EE['v%s'%l['k']]=mouth(x)
     if l['gap']>=.45:quiet.append((t+d,t+d+l['gap']))
     t+=d+l['gap']
 end=max(v['e'] for v in TT.values())+E.get('tail',1.0);N=int(end*SR);S=lambda k:TT[k]['s'];Z=lambda k:TT[k]['e'];U=lambda k,u:S(k)+(Z(k)-S(k))*u

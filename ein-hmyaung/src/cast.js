@@ -40,7 +40,7 @@ export async function HTOO(){const H=await loadHuman('htoo',{fit:{teeth:jaw(6.17
  const m=ink({id:4,c:'#1f1824'}),h=V(0,H.E.L.y+.5,H.E.L.z-1.0),st=strandOn(H,h,m);
  cap(H,h,[.93,.80,1.04],m,(x,y,z)=>{const top=Math.hypot(x,(z-.15)*.9);if(y>.15){const k=Math.max(0,1-top/.86);y-=k*.42;x*=1-k*.05}if(z>.1&&y<.5){const k=.5-y;z=Math.max(-.05,z-k*2.1)}if(y<-.55)y=-.55+(y+.55)*.4;return[x,y,z]});
  /* the comb-over: a few proud strands across the top */for(let i=0;i<8;i++){const z=-.45+i*.13,l=Math.cos((z-.05)*1.25),d=.62*z*z;st([[-.93*l,.10,z],[-.72*l,.48*l-.25*d,z+.03],[0,.66-d,z+.05],[.60*l,.50*l-.25*d,z+.04],[.88*l,.12,z]],.075,.6)}
- /* moustache */const L=H.E.L;for(const s of[-1,1])for(let i=0;i<5;i++)H.wear(lock(V(s*(.03+i*.045),L.y-.565-i*.008,L.z+.365-i*.022),V(s*1,-.18-.05*i,-.05),.20,.052,V(0,-.6,-.35),m),'head');
+ /* moustache */const L=H.E.L;for(const s of[-1,1])for(let i=0;i<5;i++)H.wear(lock(V(s*(.02+i*.036),L.y-.565-i*.008,L.z+.355-i*.026),V(s*1,-.2-.06*i,-.55),.17,.055,V(-s*.25,-.7,-.5),m),'head');
  /* gold chain */{const n=H.J.joints.neck01,pts=[];for(let i=0;i<=24;i++){const a=(i/24)*Math.PI*2;pts.push(V(Math.sin(a)*1.0,n[1]+.02-.62*Math.max(0,Math.cos(a))-.1*Math.cos(a),n[2]+.12+Math.cos(a)*.95))}const g=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts,true),60,.055,8,true),ink({id:75,c:'#ffc93c'}));H.chain=g;H.wear(g,'spine01')}
  return H}
 export async function AUNTIE(){const H=await loadHuman('auntie',{fit:{teeth:jaw(5.12),shirt:puff(.12),skirt:puff(.34,.7)},
