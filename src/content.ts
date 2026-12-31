@@ -281,16 +281,15 @@ export const languages = [
 /* ----------------------------------------------------------------- ABOUT */
 
 export const about = {
-  text: 'Hi, I’m Owen, from Myanmar, now based in Bangkok. I taught GED Language Arts and Maths for two years, and I got full marks in GED Language Arts myself. Today I teach English online and write practice questions with clear explanations. I’m patient, careful with details, and happy to work across time zones.',
+  text: 'Hi, I’m Owen, from Myanmar, now based in Bangkok. I taught GED Language Arts and Maths for two years, and I got full marks in grammar and reading in the GED Language Arts test myself. Today I teach English online and write practice questions with clear explanations. I’m patient, careful with details, and happy to work across time zones.',
   manga: 'Favourite manga: Chainsaw Man.',
-  caption: 'GED: full marks in Language Arts',
+  caption: 'GED: full marks in grammar and reading',
   timeline: [
     ['Now', 'English Language Instructor'],
     ['2026 – now', 'English Test-Prep Content Writer'],
     ['2024 – 2026', 'GED RLA & Mathematics Instructor, One For All'],
     ['2026', 'Server (part-time), Gioia, Kuala Lumpur'],
-    ['GED', 'All four subjects passed, full marks in Language Arts'],
-    ['University', 'Software Engineering coursework, Asia Pacific University (70% scholarship)'],
+    ['GED', 'All four subjects passed, full marks in grammar and reading (RLA)'],
   ],
 };
 
