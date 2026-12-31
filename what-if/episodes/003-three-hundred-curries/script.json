@@ -9,8 +9,8 @@
    "id": "n01",
    "v": "nar",
    "style": "street comedian, fast, laughing, roasting his friends",
-   "text": "မင်းတို့သုံးကောင် စောက်ရမ်းပြဲနေတာ၊ မျက်လုံးတောင် မပွင့်တော့ဘူး။",
-   "en": "You three are so f***ing geeked your eyes don't even open.",
+   "text": "မင်းတို့တွေ စောက်ရမ်းပြဲပြီး၊ မျက်လုံးတောင် မပွင့်တော့ဘူး။",
+   "en": "You're all so f***ing geeked your eyes don't even open.",
    "gap": 0.15,
    "tag": "joke"
   },
@@ -18,8 +18,8 @@
    "id": "n02",
    "v": "nar",
    "style": "street comedian, fast, laughing, roasting his friends",
-   "text": "ဗိုက်ဆာလို့ ရေခဲသေတ္တာ ဖွင့်လိုက်တာ၊ စောက်ရမ်းပြဲပြီး ပုဂံခေတ် ရောက်သွားတယ်။",
-   "en": "You open the fridge for a snack. So geeked you end up in ancient Bagan.",
+   "text": "ဗိုက်ဆာလို့ ရေခဲသေတ္တာ ဖွင့်လိုက်တာ၊ ဘာမှန်းမသိ ပုဂံခေတ် ရောက်သွားတယ်။",
+   "en": "You open the fridge for a snack. Somehow you end up in ancient Bagan.",
    "gap": 0.4,
    "tag": "joke"
   },
