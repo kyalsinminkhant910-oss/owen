@@ -1,242 +1,80 @@
 <!DOCTYPE html>
 <html lang="my"><head><meta charset="utf-8">
 <title>မီးလာပြီ! Power's back</title>
-<meta name="claude:search" content="A playable animated cartoon episode about a Yangon family, their nosy neighbour and a gecko narrator, in Burmese with English subtitles. Watch it with play, pause, scene jumps and sound. Drawn as cubist-inspired 2D illustration in turmeric, teal and vermilion. Also: Burmese sitcom, family comedy, power cut jokes, adult-animation style satire.">
+<meta name="claude:search" content="An animated cartoon series with Burmese voices and English subtitles: a Yangon family, their gossiping neighbour and a gecko narrator argue about whose fault everyday problems are. Pick one of five short episodes and watch, with play, seek and subtitle controls. Soft, rounded storybook-style 2D animation with lip-sync. Also: Myanmar sitcom, family comedy, satire cartoon.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;600;900&family=Familjen+Grotesk:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;600;800&family=Baloo+2:wght@500;600;800&display=swap">
 <style>
-:root{--bg:#f5b91a;--ink:#1c1236;--red:#e2402f;--teal:#0d7f86;--pale:#fff3cf}
+:root{--sun:#ffc93f;--ink:#33133f;--red:#d92f4c;--sea:#0f6f7d;--cream:#fff4d2}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;color-scheme:light;background:var(--bg);color:var(--ink);font:500 16px/1.6 "Familjen Grotesk","Noto Sans Myanmar","Myanmar Text",Padauk,sans-serif;overflow-x:clip}
+body{margin:0;color-scheme:light;background:var(--sun);color:var(--ink);font:500 17px/1.6 "Baloo 2","Noto Sans Myanmar","Myanmar Text",Padauk,sans-serif;overflow-x:clip}
 .w{max-width:1120px;margin:auto;padding-inline:16px}
-header{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 16px;padding-block:14px 10px}
-h1{font:900 clamp(30px,6vw,46px)/1.45 "Noto Sans Myanmar","Myanmar Text",Padauk,sans-serif;margin:0}
-header p{margin:0;font-size:17px}
-#player{background:var(--ink);color:#fff;clip-path:polygon(0 0,99% .6%,100% 99%,1% 100%)}
-#stage{display:block;width:100%;aspect-ratio:8/5;background:#1c1236;cursor:pointer}
-#cap{min-height:142px;padding:12px 22px 6px;text-align:center}
-#who{font-weight:700;font-size:15px;color:var(--bg)}
-#my{font:600 clamp(18px,2.7vw,25px)/1.75 "Noto Sans Myanmar","Myanmar Text",Padauk,sans-serif}
-#en{font-size:clamp(16px,2vw,19px);line-height:1.4;color:#d9d2f2}
-.only-my #en,.only-en #my{display:none}
-#ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 20px 20px}
-button{font:inherit;font-weight:700;min-height:44px;min-width:44px;border:0;padding:4px 16px;background:#392a63;color:#fff;cursor:pointer}
-button:hover{background:#4d3a82}#play{background:var(--red);min-width:104px}
-:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 6px var(--ink)}
-#seek{flex:1 1 160px;accent-color:var(--bg);height:44px}
-#chips{display:flex;flex-wrap:wrap;gap:8px;padding-block:18px 34px}
-#chips button{background:var(--pale);color:var(--ink)}#chips button.on{background:var(--teal);color:#fff}
-#cast{background:var(--teal);color:#fff;padding-block:36px 44px}
-h2{font-size:32px;line-height:1.2;margin:0 0 20px}
-#cast ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:26px 22px}
-#cast svg{display:block;width:100%;aspect-ratio:1.15}
-#cast li:last-child{grid-column:1/-1}#cast li:last-child svg{aspect-ratio:auto;height:clamp(190px,30vw,300px)}#cast h3{margin:10px 0 0;font-size:19px;line-height:1.7}#cast p{margin:0}
-footer{background:var(--ink);color:#fff;padding-block:22px}footer p{margin:0;max-width:70ch}
-.mo{transform-box:fill-box;transform-origin:50% 20%;transform:scaleY(.22)}
-.ey{transform-box:fill-box;transform-origin:center;animation:bl 4.3s infinite}
-@keyframes bl{0%,95%,100%{transform:scaleY(1)}97%{transform:scaleY(.08)}}
-.talk .mo{animation:mo .26s infinite alternate}@keyframes mo{to{transform:scaleY(1.1)}}
-.talk .hd{animation:hd .42s infinite alternate ease-in-out}.hd{transform-box:fill-box;transform-origin:50% 90%}
-@keyframes hd{from{transform:rotate(-3deg)}to{transform:rotate(3deg) translateY(-6px)}}
-.talk .am{animation:am .55s infinite alternate ease-in-out}.am{transform-box:fill-box;transform-origin:15% 90%}
-@keyframes am{to{transform:rotate(-13deg)}}
-.spin{transform-box:fill-box;transform-origin:center;animation:sp .5s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
-.jit{animation:ji .12s infinite alternate}@keyframes ji{to{transform:translate(5px,-4px)}}
-.fl{transform-box:fill-box;transform-origin:50% 100%;animation:fl .5s infinite alternate}@keyframes fl{to{transform:scale(.85,1.12) skewX(5deg)}}
-.pop{transform-box:fill-box;transform-origin:center;animation:po .35s cubic-bezier(.2,1.6,.5,1)}@keyframes po{from{transform:scale(.2)}}
-.roll{animation:ro 1.6s ease-out}@keyframes ro{from{transform:translateY(-420px)}}
-.paused :not(.pop,.roll){animation-play-state:paused!important}
-@media(prefers-reduced-motion:reduce){#stage *,#cast *{animation:none!important}}
+header{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 18px;padding-block:12px 8px}
+h1{margin:0;font:800 clamp(30px,6vw,46px)/1.5 "Noto Sans Myanmar","Myanmar Text",Padauk,sans-serif}
+header p{margin:0;font-size:18px}
+#player{background:var(--ink);color:#fff;border-radius:26px;overflow:hidden}
+#stage{display:block;width:100%;aspect-ratio:16/9;background:#5b2a6a;cursor:pointer}
+#cap{min-height:136px;padding:10px 20px 2px;text-align:center}
+#who{font-weight:600;font-size:16px}
+#my{font:600 clamp(18px,2.6vw,25px)/1.8 "Noto Sans Myanmar","Myanmar Text",Padauk,sans-serif}
+#en{font-size:clamp(16px,2vw,19px);line-height:1.35;color:#ecdcf5}
+.my #en,.en #my{display:none}
+#ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:8px 20px 20px}
+button{font:inherit;font-weight:600;min-height:46px;border:0;border-radius:23px;padding:4px 20px;cursor:pointer;background:#57306a;color:#fff}
+button:hover{background:#6d4182}#play{background:var(--red);min-width:112px}#play:hover{background:#c02440}
+:focus-visible{outline:4px solid #fff;outline-offset:2px;box-shadow:0 0 0 8px var(--ink)}
+#seek{flex:1 1 170px;height:46px;accent-color:var(--sun)}#time{font-variant-numeric:tabular-nums;font-size:15px}
+h2{font-size:32px;line-height:1.25;margin:0 0 18px}
+#eps{list-style:none;margin:0;padding:26px 0 42px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:18px}
+#eps button{display:block;width:100%;height:100%;text-align:start;padding:0 0 12px;border-radius:20px;overflow:hidden;background:var(--cream);color:var(--ink);line-height:1.35}
+#eps button:hover{background:#fff}#eps button[aria-current=true]{background:var(--red);color:#fff}
+#eps img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+#eps b{display:block;font:800 19px/1.8 "Noto Sans Myanmar","Myanmar Text",Padauk,sans-serif;padding:6px 14px 0}#eps span{display:block;padding:0 14px}
+#cast{background:var(--sea);color:#fff;padding-block:38px 46px}
+#cast ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:26px 20px}
+#cast svg{display:block;width:100%;aspect-ratio:1;border-radius:24px}
+#cast h3{margin:10px 0 0;font-size:19px;line-height:1.6}#cast p{margin:0;line-height:1.45}
+#src{background:var(--cream);padding-block:38px 46px}#src dl{margin:0;display:grid;grid-template-columns:minmax(0,1fr);gap:14px}#src dt{font-weight:800;font-size:19px}#src dd{margin:0;max-width:76ch}
+a{color:#a31f3a}footer{background:var(--ink);color:#fff;padding-block:20px}footer p{margin:0;max-width:75ch}
 </style></head><body>
-<div class="w"><header><h1>မီးလာပြီ!</h1><p>Power's Back! Episode 1: “Nine o'clock, which year?”</p></header>
-<section id="player" aria-label="Episode player">
-<svg id="stage" viewBox="0 0 1200 750" role="img" aria-label="Cartoon stage"></svg>
+<div class="w"><header><h1>မီးလာပြီ!</h1><p>Power's Back! One family, five problems, and it's always somebody else's fault.</p></header>
+<section id="player" aria-label="Episode player"><svg id="stage" role="img" aria-label="Cartoon"></svg>
 <div id="cap"><div id="who"></div><div id="my" lang="my"></div><div id="en" lang="en"></div></div>
-<div id="ctl"><button id="play">Play</button><button id="prev" aria-label="Previous line">Back</button><button id="next" aria-label="Next line">Next</button>
-<input id="seek" type="range" min="0" value="0" aria-label="Position in episode"><button id="lang">မြန်မာ + EN</button><button id="snd" aria-pressed="true">Sound on</button></div>
-</section>
-<nav id="chips" aria-label="Scenes"></nav></div>
-<section id="cast"><div class="w"><h2>အိမ်သားများ The people in the dark</h2><ul id="cl"></ul></div></section>
-<footer><div class="w"><p>All characters are invented. Any resemblance to your actual neighbour is your neighbour's fault. Prices and dates are jokes.</p></div></footer>
+<div id="ctl"><button id="play">Play</button><input id="seek" type="range" min="0" max="60" step="0.1" value="0" aria-label="Position in episode"><span id="time"></span><button id="lang">မြန်မာ + EN</button><button id="next">Next episode</button></div>
+<audio id="au" preload="auto"></audio></section>
+<ul id="eps" aria-label="Episodes"></ul></div>
+<section id="cast"><div class="w"><h2>အပြစ်တင်သူများ The blamers</h2><ul id="cl"></ul></div></section>
+<section id="src"><div class="w"><h2>What each episode is laughing at</h2><dl>
+<dt>The fuel queue</dt><dd>Fuel has been sold by QR code quota since March 2026. The odd/even driving rule ended in September, but odd/even refuelling stayed. <a href="https://www.irrawaddy.com/news/burma/myanmar-fuel-prices-surge-as-digital-rationing-triggers-chaos.html">The Irrawaddy</a>, <a href="https://www.nmg-news.net/2026/04/09/35602">NMG</a></dd>
+<dt>Where is the bus?</dt><dd>A gas pipeline fault in December 2026 left about 3,200 of Yangon's 5,311 registered buses running each day. <a href="https://english.dvb.no/cng-shortage-disrupts-yangon-bus-service-after-gas-pipeline-fault/">DVB</a></dd>
+<dt>Whiter in three days</dt><dd>In October 2026 Thai police seized counterfeit skin creams of brands popular in Myanmar, sold cheaply online. <a href="https://www.thestar.com.my/aseanplus/aseanplus-news/2026/10/14/thai-police-seize-counterfeit-cosmetics-popular-in-myanmar">The Star</a></dd>
+<dt>Whose son is A.I.?</dt><dd>AI-made videos of Myanmar have fooled huge audiences on Facebook, including fake footage after the 2025 earthquake. <a href="https://www.aap.com.au/factcheck/ai-generated-videos-go-viral-after-deadly-myanmar-earthquake/">AAP FactCheck</a></dd>
+<dt>Two little ducks</dt><dd>UN findings reported in July 2026 say illegal betting groups pay influencers to make gambling look normal to young people. <a href="https://www.thestar.com.my/aseanplus/aseanplus-news/2026/07/28/how-youth-in-south-east-asia-get-hooked-on-illegal-online-gambling">The Star</a></dd></dl></div></section>
+<footer><div class="w"><p>Every character is invented, and every voice is computer-generated from a written description. No real person was copied.</p></div></footer>
+<script src="art.js"></script><script src="episodes.js"></script>
 <script>{
-const $=i=>document.getElementById(i),INK='#1c1236';let uid=0;
-const P=(d,f,s=0)=>`<path d="${d}" fill="${f}"${s?` stroke="${INK}" stroke-width="${s}" stroke-linejoin="round" stroke-linecap="round"`:''}/>`;
-const T=(x,y,s,f,t,a='middle',r=0)=>`<text x="${x}" y="${y}" font-size="${s}" fill="${f}" text-anchor="${a}" font-weight="900" font-family="'Noto Sans Myanmar','Myanmar Text',Padauk,sans-serif"${r?` transform="rotate(${r} ${x} ${y})"`:''}>${t}</text>`;
-const C=(x,y,r,f,s=0)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"${s?` stroke="${INK}" stroke-width="${s}"`:''}/>`;
-const rnd=s=>()=>((s=Math.imul(s^s>>>15,1|s)+0x6D2B79F5|0)>>>0)/4294967296;
-// Fractured ground: jittered grid cut into triangles
-function shards(seed,cols,x0=0,y0=0,w=1200,h=750,nx=6,ny=4){const r=rnd(seed),p=[];let o='';
- for(let j=0;j<=ny;j++){p[j]=[];for(let i=0;i<=nx;i++)p[j][i]=[x0+(i+(i&&i<nx?(r()-.5)*.9:0))*w/nx,y0+(j+(j&&j<ny?(r()-.5)*.8:0))*h/ny]}
- for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const [a,b,c,d]=[p[j][i],p[j][i+1],p[j+1][i+1],p[j+1][i]];
-  for(const t of r()<.5?[[a,b,c],[a,c,d]]:[[a,b,d],[b,c,d]]){const f=cols[Math.min(cols.length-1,(j/ny*cols.length*.75+r()*cols.length*.4)|0)];o+=`<path d="M${t.map(q=>q.map(n=>n|0)).join('L')}Z" fill="${f}" stroke="${f}"/>`}}
- return o}
-const hatch=(x,y,n,l,c,a=.35)=>`<g stroke="${c}" stroke-width="4" opacity="${a}">${Array.from({length:n},(_,i)=>`<path d="M${x+i*13} ${y}l${-l*.4} ${l}"/>`).join('')}</g>`;
-const K={
-dad:{n:'ဦးဘတုတ်',e:'U Ba Toke, Dad',c:'#ffb35c',f:120,L:'#e99a5b',R:'#b9502f',H:'#ffd08d',head:'M-92-88L8-116 94-78 86 44 42 114-42 110-96 34Z',w:165,top:'#f7f0dc',top2:'#c9c2dd',low:'#7a1f3d',low2:'#0d7f86',
- back:'',hair:P('M-96-70L-84-112-20-132 40-124 98-84 90-50 60-84 0-96-50-86-82-62Z',INK),x:P('M-52 40L-8 28 44 44 6 52Z',INK),mouth:'#d3122a',a:'#e99a5b',
- d:'Facebook-certified expert in everything. Chews betel, trusts the schedule, has been wrong since birth.'},
-mom:{n:'ဒေါ်မြသီ',e:'Daw Mya Thi, Mom',c:'#5fe0d2',f:235,L:'#f0b27a',R:'#c9683f',H:'#ffe0a3',head:'M-74-84L4-112 78-74 74 34 16 112-22 110-78 30Z',w:112,top:'#12a29b',top2:'#0b6670',low:'#e2402f',low2:'#f5b91a',
- back:P('M-96 70L-108-60-60-138 30-150 100-80 104 70 60 40-60 40Z',INK)+P('M-30-126L-52-190 0-226 58-196 40-128Z','#33245e',5),hair:P('M-80-40L-86-96 0-130 84-84 82-30 40-84 2-96-40-78Z',INK)+P('M52-190l20-26 16 26 28 4-20 20 6 28-28-10-26 14 0-30-22-18Z','#ff5f8f',4)+C(76,-176,9,'#ffd23f'),
- x:C(-46,30,23,'#fff0b8')+C(48,26,23,'#ffe9a0')+`<path d="M-60 24l28 12M-60 34l22 9M36 20l26 12M36 30l20 9" stroke="#d8a94c" stroke-width="4"/>`,mouth:'#c2183c',a:'#f0b27a',
- d:'Runs the house, the budget and a TikTok shop with one loyal viewer. That viewer is Grandma.'},
-son:{n:'ဇော်ဇော်',e:'Zaw Zaw, Son',c:'#ff8f5a',f:175,L:'#f2b98a',R:'#a8583c',H:'#ffdcae',head:'M-62-92L6-112 66-84 62 40 12 122-20 118-66 38Z',w:100,top:'#ff7a2f',top2:'#c7431a',low:'#2f4ea8',low2:'#1d2f73',
- back:'',hair:P('M-70-60L-92-128-46-118-40-168 0-128 30-176 44-122 92-134 70-56 36-92-30-92Z','#2a1d52',4),x:P('M-68-72L68-84 68-58-66-46Z','#fff',4)+T(0,-56,21,'#e2402f','N4'),mouth:'#c2183c',a:'#f2b98a',
- d:'Leaving for Japan any day now, as soon as he passes N4. He has taken N4 four times.'},
-girl:{n:'မီမီ',e:'Mi Mi, Daughter',c:'#e4a4ff',f:310,L:'#f6c39a',R:'#c8745a',H:'#ffe6c4',head:'M-72-80L2-104 74-74 72 30 10 104-20 102-74 28Z',w:98,top:'#a45be0',top2:'#6c2fb0',low:'#ff5f8f',low2:'#c22e62',
- back:P('M-98 84L-104-60-50-128 40-132 104-66 100 90 50 60-50 60Z','#2a1240')+P('M66-100L104-66 100 90 70 70Z','#ff5f8f'),hair:P('M-78-20L-82-90 0-122 82-82 80-14 58-60-60-46Z','#2a1240'),x:`<path d="M-94-10C-110-170 110-176 98-10" fill="none" stroke="#12a29b" stroke-width="14"/>`+P('M-108-30L-80-36-78 26-104 30Z','#f5b91a',4)+P('M80-36L108-28 104 32 78 26Z','#f5b91a',4),mouth:'#c2183c',a:'#f6c39a',
- d:'Sixteen, fluent in sarcasm. The only one who can tell which Facebook cats are AI.'},
-gran:{n:'ဘွားဘွား',e:'Bwar Bwar, Grandma',c:'#ffe07a',f:155,L:'#dda06f',R:'#96553c',H:'#f6cd98',head:'M-76-70L0-96 78-62 82 30 34 98-34 98-84 28Z',w:112,top:'#f3d9e6',top2:'#c79ab8',low:'#5b3a1f',low2:'#8d6233',
- back:P('M-34-92L-46-142 6-164 52-138 38-90Z','#cfcbe0',5),hair:P('M-82-30L-84-80 0-114 86-72 86-24 50-70 0-82-44-66Z','#e9e6f3',4),x:`<path d="M-66 44l20 8M-62 56l18 4M50 40l20-8M52 54l18-4M-28-66l54-4" stroke="${INK}" stroke-width="4"/>`,glass:1,cig:1,mouth:'#7a2032',a:'#dda06f',
- d:'Wants one thing in life: to be moved in front of the fan. Professionally destroys phone scammers.'},
-cc:{n:'ဒေါ်စီစီ',e:'Daw CC, the neighbour',c:'#a9ec6b',f:270,L:'#f3a6a0',R:'#a83f62',H:'#ffd0bd',head:'M-78-84L4-108 80-78 74 40 10 128-24 120-80 30Z',w:130,top:'#7bbf2a',top2:'#3f7d1f',low:'#e2402f',low2:'#8d1530',
- back:P('M-120 40L-140-50-112-150-30-200 60-194 130-136 138-30 112 50 40 20-50 20Z','#5a2394',5)+[[-96,-110],[-36,-160],[40,-156],[100,-100],[108,-20],[-108,-34]].map(([x,y])=>P(`M${x-26} ${y-12}l48-8 6 24-48 8Z`,'#ff8fb4',4)).join(''),hair:P('M-84-30L-86-92 0-130 86-88 82-24 44-82-30-88Z','#7a3cc0',4),x:C(-50,34,13,'#ff6b7e')+C(50,30,13,'#ff6b7e'),bino:1,mouth:'#d3122a',a:'#f3a6a0',
- d:'Nicknamed after CCTV. Sees everything, stores it forever, owns the loudest generator in Yangon.'},
-agent:{n:'အေးဂျင့်',e:'Overseas job agent',c:'#ffd23f',f:140,L:'#e7ac77',R:'#8c4a35',H:'#ffd9a0',head:'M-74-90L4-112 76-80 70 40 20 114-24 112-78 34Z',w:125,top:'#33245e',top2:'#1c1236',low:'#33245e',low2:'#1c1236',back:'',hair:P('M-80-50L-78-104 10-138 90-96 82-40 50-86-40-84Z','#0d0820'),x:P('M-70-44L-6-40-14-2-58 0Z',INK)+P('M8-44L72-52 62-6 20-4Z',INK)+P('M-60-36l22 2-14 14Z','#7d6bc0')+P('M-24 130L0 122 14 240-8 262-30 236Z','#e2402f',4),shade:1,mouth:'#ffd23f',a:'#e7ac77'},
-scam:{n:'လိမ်သူ',e:'Phone scammer',c:'#8fb8ff',f:190,L:'#a9c08d',R:'#4f7468',H:'#d3e0ae',head:'M-66-88L4-108 72-80 70 34 18 112-22 110-70 34Z',w:115,top:'#4a5a78',top2:'#2b3652',low:'#2b3652',low2:'#1c1236',back:'',hair:P('M-74-40L-90-100-30-120-14-150 20-118 84-104 74-40 40-80-40-78Z','#2b2140',4),x:`<path d="M-84-20C-90-160 96-160 86-20M-84-6L-50 74" fill="none" stroke="#e2402f" stroke-width="10"/>`+P('M-60-2l34 6M20 0l36-8','none',5),mouth:'#7a2032',a:'#a9c08d'},
-shop:{n:'ရွှေဆိုင်ရှင်',e:'Gold shop owner',c:'#ffd23f',f:215,L:'#f6c39a',R:'#b8684a',H:'#ffe6c4',head:'M-70-84L4-108 76-76 72 34 14 110-22 108-74 30Z',w:115,top:'#b3164f',top2:'#73103a',low:'#f5b91a',low2:'#b87a08',back:P('M-90-20L-60-150 40-170 100-60 96 30Z',INK),hair:P('M-78-30L-80-94 0-130 84-84 80-24 44-80-30-84Z',INK),x:C(-78,42,12,'#ffd23f',4)+C(78,40,12,'#ffd23f',4)+P('M-50 126L0 168 54 126 44 118 0 144-42 118Z','#ffd23f',4),mouth:'#d3122a',a:'#f6c39a'}};
-function ch(id,x,y,s=1,o={}){const k=K[id],i='c'+uid++,w=k.w,b='b'+uid++;
- const body=`M${-w*.62} 112L${w*.5} 104 ${w} 170 ${w*.86} 300 ${w*.95} 520 ${-w*.95} 520 ${-w*.84} 300 ${-w} 178Z`;
- const mouth=`<g class="mo">${P('M-36 66L-4 60 34 68 18 98-12 100Z',k.mouth,5)}${P('M-24 68L22 70 16 78-20 77Z','#fff')}</g>`;
- const eyes=k.shade?'':`<g class="ey">${P('M-72-22L-44-46-12-24-40-4Z','#fff',5)}${C(-38,-25,11,INK)}${C(-42,-29,4,'#fff')}</g><g class="ey">${C(42,-32,25,'#fff',5)}${C(34,-30,12,INK)}${C(30,-34,4,'#fff')}</g>`;
- const gl=k.glass?C(-42,-24,36,'none',6)+C(42,-32,36,'none',6)+P('M-8-28L8-30','none',6):'';
- const brow=k.shade?'':P('M-78-56L-16-66','none',8)+P('M16-72L74-62','none',8);
- return `<g transform="translate(${x} ${y}) scale(${o.flip?-s:s} ${s})" data-c="${id}">
- <clipPath id="${b}"><path d="${body}"/></clipPath><clipPath id="${i}"><path d="${k.head}"/></clipPath>
- ${P(`M${w*.8} 170L${w*1.16} 300 ${w*.7} 372 ${w*.56} 330 ${w*.8} 290 ${w*.5} 200Z`,k.top2,5)}
- ${P(body,k.top)}<g clip-path="url(#${b})">${P(`M10 90L${w*1.2} 90 ${w*1.2} 540 30 540-26 330 34 220Z`,k.top2)}${P(`M${-w} 178L-20 240 ${-w} 320Z`,'#ffffff','').replace('/>',' opacity=".28"/>')}
- ${P(`M-220 312L220 296 220 540-220 540Z`,k.low)}${P('M0 304L70 298 40 540-46 540Z',k.low2)}${P('M110 300L150 290 190 540 100 540Z',k.low2)}${hatch(-w+20,330,Math.max(4,w/16|0),190,'#fff',.22)}</g>${P(body,'none',6)}
- <g class="am">${P(`M${-w*.86} 176L${-w*1.24} 250 ${-w*1.02} 336 ${-w*.72} 322 ${-w*.86} 262 ${-w*.55} 208Z`,k.top,5)}${P(`M${-w*1.02} 336L${-w*.72} 322 ${-w*.5} 356 ${-w*.62} 372 ${-w*.76} 366 ${-w*.68} 392 ${-w*.86} 384 ${-w*1.04} 388Z`,k.a,5)}</g>
- ${P('M-28 84L30 80 38 134 0 152-36 134Z',k.R,5)}
- <g class="hd">${k.back}<path d="${k.head}" fill="${k.L}"/><g clip-path="url(#${i})">
- ${P('M4-140L10-56-36 12-10 24-18 42-8 54-16 72 6 140 150 140 150-140Z',k.R)}${P('M-110-120L4-120-60-40Z',k.H)}${P('M30-20L110-60 110 60 58 34Z',k.H).replace('/>',' opacity=".55"/>')}${P('M-110 30L-40 60-10 140-110 140Z',k.R).replace('/>',' opacity=".55"/>')}${P('M0 60L110 50 80 140Z',INK).replace('/>',' opacity=".22"/>')}</g>
- ${P(k.head,'none',6)}<path d="M9-52L-36 12-10 24-18 42" fill="none" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/>
- ${o.beard?P('M-90 30L-40 60 40 56 92 30 66 170 24 232-6 180-36 240-70 160Z','#b9b3cf',5):''}${eyes}${brow}${k.hair}${o.flip?k.x.replace('<text ','<text transform="scale(-1 1)" '):k.x}${gl}${mouth}${k.cig?P('M14 80L92 104 88 118 10 92Z','#a8793f',4)+C(92,111,7,'#ff5a1f'):''}</g>
- ${k.bino&&!o.nob?`<g transform="translate(0 200)">${P('M-52-60L-30 0M50-64L34 0','none',6)}${P('M-60-4L-8-8-4 56-66 60Z','#33245e',5)}${P('M4-8L58-6 66 58 4 56Z','#4d3a82',5)}${C(-34,58,20,'#8fe3ee',5)}${C(34,58,20,'#8fe3ee',5)}</g>`:''}
- ${o.phone?`<g transform="translate(${-w*.62} 330) rotate(-12)">${P('M-34-60L30-62 34 48-32 50Z',INK,5)}${P('M-26-50L22-52 26 38-24 40Z','#8fe3ee')}</g>`:''}</g>`}
-function gecko(x,y,s,r=0){return `<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})" data-c="gecko">
- ${P('M60 40L130 90 240 60 330 120 350 60 250 10 140 30 90-10Z','#3f7fa8',5)}
- ${[[-70,40,-120,110],[50,44,30,120],[-60,-40,-110,-110],[60,-34,60,-110]].map(([a,b,c,d])=>P(`M${a} ${b}L${c} ${d}l-26 ${d>0?10:-10}m26 ${d>0?-10:10}l4 ${d>0?28:-28}m-4 ${d>0?-28:28}l28 ${d>0?14:-14}`,'none',20).replace(INK,'#2f6288')).join('')}
- ${P('M-100-34L0-56 90-34 110 10 70 44-20 56-100 36Z','#6fb6cf',6)}${P('M-20-54L90-34 110 10 20 10Z','#4a92b8')}
- ${[[-60,-10],[-30,24],[0,-26],[34,20],[60,-10],[90,8],[160,44],[230,34]].map(([a,b],i)=>P(`M${a} ${b-10}l11 9-8 12-13-6Z`,i%2?'#ff7a2f':'#ffb35c')).join('')}
- <g class="hd">${P('M-90-60L-170-78-240-24-236 22-160 58-90 44Z','#8fd0dd',6)}${P('M-90-60L-170-78-150 0-90 10Z','#5ba6c4')}${P('M-240 6L-170 18-112 8','none',6)}<g class="mo">${P('M-236 6L-170 18-116 8-160 50-214 36Z','#d3122a',5)}</g>
- <g class="ey">${C(-168,-44,28,'#ffd23f',6)}${P('M-168-68L-160-44-168-20-176-44Z',INK)}</g></g></g>`}
-const flame=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})">${P('M-18 0L16-4 20 90-20 90Z','#fff3cf',5)}${P('M2 0L16-4 20 90 4 90Z','#d8b98a')}<g class="fl">${P('M0-72L22-24 6 2-14 0-22-26Z','#ff7a2f')}${P('M0-46L10-18 0 0-11-16Z','#fff08a')}</g></g>`;
-const dim=(x,y,a=.8)=>{const i='g'+uid++;return `<radialGradient id="${i}" gradientUnits="userSpaceOnUse" cx="${x}" cy="${y}" r="720"><stop offset="0" stop-color="#ff9a2f" stop-opacity=".12"/><stop offset=".3" stop-color="#241550" stop-opacity=".42"/><stop offset="1" stop-color="#0c0628" stop-opacity="${a}"/></radialGradient><path d="M0 0H1200V750H0Z" fill="url(#${i})"/>`};
-const sign=(t,y=120,s=104,c='#ffd23f')=>`<g class="pop"><path d="M90 ${y-105}L1120 ${y-125} 1080 ${y+55} 60 ${y+65}Z" fill="${INK}"/>${T(590,y+12,s,c,t,'middle',-1)}</g>`;
-const block=(x,y,w,h,a,b,lit)=>{let o=P(`M${x} ${y}L${x+w*.62} ${y-26} ${x+w*.62} 750 ${x} 750Z`,a,5)+P(`M${x+w*.62} ${y-26}L${x+w} ${y+14} ${x+w} 750 ${x+w*.62} 750Z`,b,5);for(let r=0;r<h;r++)for(let c=0;c<2;c++)o+=P(`M${x+w*(.08+c*.27)} ${y+36+r*110}l${w*.19}-6 0 58-${w*.19} 4Z`,lit?((r+c)%3?'#ffd23f':'#fff3a8'):'#1a1140',4);return o};
-const S={
-ext:v=>shards(7,['#1b1150','#2a1a70','#3c2590','#5a2f96','#933a86'])+P('M900 80L960 60 1010 100 1014 160 970 200 910 190 874 140Z','#ffe9a0')+P('M960 60L1010 100 1014 160 970 200 950 130Z','#f5b91a')
- +block(30,270,270,5,'#3f6fa0','#264670',0)+block(300,190,330,6,'#b8456a','#6f2150',v.lit)+block(660,310,250,4,'#1b8b88','#0d4e5b',0)+block(900,240,290,5,'#8d5bc0','#50308a',v.gen)
- +`<path d="M0 250C300 310 500 230 700 320S1100 260 1200 300M0 280C340 360 620 280 1200 340" fill="none" stroke="${INK}" stroke-width="5"/>`+P('M0 640L1200 600V750H0Z','#120a30')
- +(v.title?`<g class="pop"><path d="M150 110L1070 60 1020 330 190 350Z" fill="#e2402f"/><path d="M620 85L1070 60 1020 330 540 341Z" fill="#b3202e"/>${T(605,240,132,'#ffd23f','မီးလာပြီ!','middle',-3)}${T(400,318,40,'#fff',"POWER'S BACK!",'middle',-3)}</g>`:'')+gecko(560,v.title?545:480,1.25,-4),
-room:v=>{const all=v.who||[['girl',150,350,.86,{phone:1}],['son',385,300,.92],['dad',640,320,1],['mom',905,325,.95],['gran',1090,440,.72]];
- return shards(21,['#f2a13b','#e9793a','#e25a4a','#c23f5e','#8f2f63'])+P('M0 600L1200 560V750H0Z','#5a2050')+P('M400 590L1200 560V750H620Z','#7a2c5c')
- +P('M70 70L290 50 300 260 60 280Z','#fff3cf',6)+P('M80 82L180 72 182 262 72 268Z','#1b1150')+P('M190 70L280 62 288 250 192 260Z','#3c2590')
- +'<g transform="translate(42 -45)">'+P('M960 60L1150 74 1140 270 950 250Z','#fff',6)+T(1050,108,25,'#e2402f','မီးဇယား')+T(1050,152,22,INK,'၉ - ၁ လာ')+T(1050,190,22,INK,'၁ - ၅ ပျက်')+T(1050,230,22,'#7d6bc0','(ထင်တာပဲ)')+'</g>'
- +`<path d="M600 0V60" stroke="${INK}" stroke-width="12"/><g transform="translate(600 72)"><g class="${v.lit?'spin':''}" style="animation-duration:.9s">${P('M-170-14L0-10 170-16 176 12 0 10-174 16Z','#12a29b',5)}${P('M-14-46L16-46 14 46-14 46Z','#0b6670',5)}</g></g>`
- +(v.jump?`<g class="jit">`:'')+all.map(a=>ch(...a)).join('')+(v.jump?'</g>':'')+(v.lit?'':flame(520,640,1.1)+dim(520,600,.8))+(v.cat?`<g transform="translate(-225 14) scale(.72)">${P('M420 40L800 20 820 262 400 270Z',INK,6)}${P('M434 54L788 36 804 248 416 256Z','#8fe3ee')}${P('M530 120L540 70 580 100 640 96 680 62 690 120 670 190 560 194Z','#ff9a2f',5)}${C(580,132,11,INK)}${C(644,130,11,INK)}${P('M604 154l18-2-8 12Z',INK)}${P('M690 170L770 162 760 200 700 204Z','#33245e',5)}${P('M540 74L560 30 650 26 676 68Z','#fff',5)}${T(610,238,24,'#e2402f','ကြောင်စားဖိုမှူး')}</g>`:'')+(v.sign?sign('မီးလာပြီ!!!'):'')},
-lift:()=>shards(4,['#5d6f8c','#46587a','#33425f','#27314c'])+P('M330 40L900 30 910 750 320 750Z','#aebccd',8)+P('M610 36L900 30 910 750 620 750Z','#7f90a8')+hatch(660,120,14,300,'#fff')+ch('dad',620,330,1.06,{beard:1})
- +P('M360 590L880 570 900 750 350 750Z','#8a4b23',6)+[430,520,610,700,790].map(x=>P(`M${x-34} 610L${x} 582 ${x+36} 606 ${x+4} 640Z`,'#3f9b3a',5)+P(`M${x} 582L${x+36} 606 ${x+4} 640Z`,'#24692b')).join('')+T(620,700,38,'#ffd23f','ကွမ်းယာ ၅၀၀')
- +P('M480 10L760 4 756 76 486 82Z',INK)+T(620,58,40,'#ff5a4a','၃ ↑ ... ၂၀၁၉')+P('M60 160L270 140 280 380 70 400Z','#fff',6)+T(172,235,28,INK,'ဓာတ်လှေကား')+T(172,300,34,'#e2402f','ခဏပျက်')+T(172,355,24,INK,'(၇ နှစ်)'),
-fence:v=>shards(33,['#ffd23f','#ffb52e','#ff8f4a','#f0665a'])+block(-30,170,360,5,'#b8456a','#6f2150',0)+block(900,140,330,5,'#8d5bc0','#50308a',1)+ch('mom',330,330,1.02,{flip:1})+ch('cc',820,310,1.1)
- +(v.scroll?`<g class="roll">${P('M520 250L690 240 700 750 510 750Z','#fff3cf',5)}${P('M610 245L690 240 700 750 606 750Z','#e6cf98')}${Array.from({length:13},(_,i)=>`<path d="M540 ${290+i*34}l${90+i*37%50} -4" stroke="${INK}" stroke-width="7"/>`).join('')}</g>`:'')
- +Array.from({length:13},(_,i)=>P(`M${i*96-20} ${600+(i%3)*12}l44-44 40 46 4 170-90 0Z`,i%2?'#0d7f86':'#12a29b',5)).join('')
- +`<g class="${v.dead?'':'jit'}">${P('M960 560L1160 545 1170 700 950 710Z','#e2402f',6)}${P('M1070 552L1160 545 1170 700 1080 704Z','#8d1530')}${C(1020,632,38,'#ffd23f',6)}${C(1020,632,14,INK)}${v.dead?'':P('M1120 540l10-60 40 10 20-50 40 30-30 60-40 10Z','#4a4560')+T(575,100,64,'#b3202e','ဒုန်း ဒုန်း ဒုန်း','middle',-4)}</g>`,
-news:()=>shards(12,['#0d3f86','#1259b5','#0b2f6b','#0a2050'])+P('M60 60L430 40 440 330 50 350Z','#fff3cf',6)+P('M120 140L230 130 236 240 124 248Z','#c98a4a',6)+P('M260 170L370 162 374 262 264 268Z','#a86a34',6)+T(246,316,30,'#e2402f','ပါဆယ် ၂ ထုပ်')+T(318,232,54,'#fff','?')
- +ch('cc',760,300,1.12,{nob:1})+P('M0 580L1200 548V750H0Z','#e2402f')+P('M0 660L1200 636V750H0Z',INK)+T(40,640,48,'#fff','CC တီဗွီ · နောက်ဆုံးရ','start',-1.5)+T(40,714,30,'#ffd23f','၂၄ နာရီ ချောင်းကြည့်ပြီး တင်ဆက်သည် · မီးပျက်လည်း မရပ်','start',-1),
-fuji:v=>shards(9,['#d9a441','#b9774a','#8b5a4a','#6a4a55'])+block(-40,150,260,5,'#8c8378','#5d5550',0)+block(1010,190,260,5,'#a08a70','#6b5a50',0)
- +P('M180 60L1030 40 1040 560 170 580Z','#8fd6ee',7)+P('M600 50L1030 40 1040 560 620 570Z','#b9ecf2')+P('M260 560L560 170 640 150 960 552Z','#3c5fb0')+P('M600 156L640 150 960 552 660 558Z','#27418a')+P('M560 170L640 150 730 264 680 240 650 290 600 236 560 280 480 276Z','#fff')+C(880,150,52,'#e2402f')+P('M180 60l-40-24M1030 40l40-24M170 580l-40 30M1040 560l44 28','none',7)
- +P('M0 640L1200 610V750H0Z','#6a4a35')+P('M100 690L320 676 280 716Z','#8fb8c8')+ch('son',380,340,1.05,{flip:1})+ch('agent',820,335,1.08)+(v.made?`<g class="pop">${P('M890 440L1170 420 1160 530 900 545Z','#fff',6)}${T(1030,496,33,'#e2402f','MADE IN JAPAN')}</g>`:''),
-live:v=>shards(15,['#ff5f8f','#e23d78','#a8276f','#5b1c66'])+P('M320 10L890 0 900 750 310 750Z',INK,8)+`<clipPath id="ph"><path d="M340 40L870 32 878 750 332 750Z"/></clipPath><g clip-path="url(#ph)">${shards(18,['#ffe07a','#ffb35c','#f27a5a'],330,30,560,720,4,4)}${ch('mom',600,300,1)}${P('M690 330L800 320 850 420 800 440 806 610 680 616 684 440 640 430Z','#e2402f',6)}${v.lit?'':'<path d="M320 0H900V750H320Z" fill="#0a0522" opacity=".84"/>'}</g>
- ${P('M360 60L486 56 484 100 362 104Z','#e2402f')}${T(424,92,28,'#fff','LIVE')}${T(850,92,26,'#fff','ကြည့်သူ ၁ ယောက်','end')}
- ${[['ဘွားဘွား','ဈေးဘယ်လောက်လဲ'],['ဘွားဘွား','ဈေးပါ ရှင်'],['ဘွားဘွား','ဟဲလို']].slice(0,v.n||1).map((c,i)=>`<path d="M356 ${560+i*60}h380v50h-380z" fill="${INK}" opacity=".85"/>`+T(372,594+i*60,23,'#ffd23f',c[0],'start')+T(496,594+i*60,23,'#fff',c[1],'start')).join('')}`+(v.gran?ch('gran',1040,350,1.05,{phone:1}):'')+P('M80 200C40 150 100 120 130 170C170 120 230 160 180 220L128 280Z','#fff',5)+T(130,220,34,'#e2402f','၀'),
-gold:()=>shards(28,['#8d1530','#b3202e','#d8432f','#6f1040'])+P('M60 40L1140 24 1130 130 70 146Z','#f5b91a',7)+T(600,112,58,'#8d1530','ရွှေဆီ ရွှေဆိုင်')+ch('dad',300,370,.98,{flip:1})+ch('shop',850,360,1)
- +P('M0 610L1200 590V750H0Z','#fff3cf',6)+P('M20 630L1180 612V730H20Z','#8fe3ee')+hatch(80,630,18,80,'#fff',.8)+P('M470 590L730 584 700 510 500 514Z','#73103a',6)+P('M560 350L640 344 640 390 668 420 672 516 532 520 534 424 562 394Z','#ffd23f',6)+P('M604 348L640 344 640 390 668 420 672 516 606 518Z','#e69a12')+P('M572 322L630 318 632 346 570 350Z','#e2402f',5)+T(602,478,40,'#73103a','ဆီ')
- +`<g fill="none" stroke="#fff" stroke-width="7"><path d="M470 330l-40-30M460 420h-56M730 320l40-32M745 410h52M600 280v-44"/></g>`+[150,960].map(x=>C(x,665,24,'none',10).replace(INK,'#f5b91a')+P(`M${x-14} 640l14-20 16 20-14 14Z`,'#ffb52e',4)).join(''),
-call:v=>shards(40,['#f2a13b','#e9793a','#c23f5e'],0,0,1200,750,5,4)+`<clipPath id="hf"><path d="M640 0H1200V750H540Z"/></clipPath><g clip-path="url(#hf)">${shards(41,['#1d5a55','#174440','#102f3a'],520,0,680,750,4,4)}${ch('scam',890,330,1.08)}${P('M560 640L1200 610V750H540Z','#2b3652',6)}${v.end?`<g class="fl">${P('M838 330l-14 40 14 16 14-16Z','#8fe3ee',4)}${P('M948 324l-14 40 14 16 14-16Z','#8fe3ee',4)}</g>`:''}</g><path d="M640 0L540 750" stroke="${INK}" stroke-width="14"/>`+ch('gran',290,360,1.12,{phone:1})+(v.t?`<g class="pop">${P('M410 40L780 24 770 130 420 142Z',INK)}${T(596,104,48,'#ffd23f',v.t)}</g>`:''),
-lane:v=>shards(7,['#150c44','#21145e','#33207a','#5a2f80'])+block(20,190,230,5,'#3f6fa0','#264670',v.lit)+block(960,170,250,5,'#8d5bc0','#50308a',v.lit)+block(480,90,240,3,'#b8456a','#6f2150',v.lit)+P('M0 600L1200 570V750H0Z','#33205c')
- +(v.solo?ch('gran',600,390,1):ch('girl',130,370,.82)+ch('son',330,330,.86)+ch('dad',545,345,.92)+ch('gran',735,450,.7)+ch('mom',895,345,.86)+ch('cc',1085,340,.84))
- +P('M400 650L800 638 830 690 380 700Z','#8a4b23',6)+flame(640,580,1)+[460,540,740].map(x=>P(`M${x-26} 616l52-2-8 34-36 1Z`,'#fff',5)+P(`M${x-20} 620l40-2-3 8-34 1Z`,'#c9682f')).join('')+(v.lit?'':dim(640,580,.7))+(v.sign?sign('မီးလာပြီ!!!'):'')+(v.g?gecko(990,220,.8,-14):''),
-};
-const F=[['girl',150,350,.86,{phone:1}],['son',385,300,.92],['dad',640,320,1],['mom',905,325,.95],['gran',1090,440,.72]];
-// [scene, props, speaker, Burmese, English, sound, chapter]
-const B=[
-['ext',{title:1},'gecko','တောက်တဲ့! တောက်တဲ့!','Tokay! Tokay!','gecko','Opening'],
-['ext',{},'gecko','ဒီအိမ်မှာ နေတာ ၃ နှစ်ရှိပြီ။ မီတာခ တစ်ပြားမှ မပေးဖူးဘူး။','I have lived in this house three years and never paid an electric bill.'],
-['ext',{},'gecko','မီးမှ မလာတာကိုး။','There has to be electricity first.','sting'],
-['room',{},'dad','၉ နာရီ မီးလာမယ်။ ဇယားမှာ ပါတယ်။','Power comes back at nine. It says so on the schedule.','','Nine o\'clock'],
-['room',{},'mom','ဘယ်နှစ်ခုနှစ်က ၉ နာရီလဲ။','Nine o\'clock of which year?','sting'],
-['room',{cat:1},'dad','ဟေ့၊ ဒီမှာကြည့်! ကြောင်က ထမင်းချက်နေတာ! တကယ်ကြီး!','Hey, look at this! A cat cooking rice! It\'s real!'],
-['room',{cat:1},'girl','အဖေရယ်... အဲဒါ AI ကြီးလေ။','Dad... that\'s AI.'],
-['room',{cat:1},'dad','အေအိုင်? ဘယ်သူ့သားလဲ။','A.I.? Whose son is he?','sting'],
-['room',{lit:1,sign:1,jump:1},'all','မီးလာပြီ!!!','POWER\'S BACK!!!','on'],
-['room',{lit:1,jump:1},'mom','ရေတင်! ထမင်းအိုးတည်! မီးပူတိုက်! အကုန် တစ်ပြိုင်တည်း!','Pump the water! Rice cooker! Iron! Everything at once!'],
-['room',{lit:1,jump:1},'son','ဝိုင်ဖိုင်! ဝိုင်ဖိုင်!','Wi-Fi! Wi-Fi!'],
-['room',{lit:1},'gran','ငါ့ကို ပန်ကာရှေ့ ရွှေ့ပေးကြဦး။','Somebody move me in front of the fan.'],
-['room',{lit:1},'dad','တွေ့လား! ငါ ပြောသားပဲ၊ ဇယားဆိုတာ...','See? I told you, a schedule is a...'],
-['room',{},'','(မီးပျက်သွားသည်)','(The power goes out.)','off'],
-['room',{},'mom','ရှင် ပါးစပ်ဟလိုက်တာနဲ့ မီးပျက်တာပဲ။','You open your mouth and the whole grid collapses.'],
-['room',{},'dad','ဒါ ဘာမှမဟုတ်သေးဘူး။ ငါ ဓာတ်လှေကားထဲ ပိတ်မိတုန်းကဆို...','This is nothing. Remember when I got stuck in that lift...'],
-['lift',{},'dad','ကွမ်းတစ်ယာ ၅၀၀။ အပေါ်တက်မှာလား၊ ဒီအတိုင်း စောင့်မှာလား။','Betel, five hundred. Going up, or just waiting?','sting','The lift'],
-['fence',{},'cc','မမြသီရေ... ကျွန်မက သူများအကြောင်း ပြောတတ်တဲ့သူ မဟုတ်ပါဘူး။','Sister Mya Thi... you know I never talk about other people.','gen','Daw CC'],
-['fence',{scroll:1},'cc','ဒါပေမဲ့...','But...','sting'],
-['news',{},'cc','နောက်ဆုံးရသတင်း။ ၃ လွှာက ကောင်မလေး ပါဆယ် ၂ ထုပ် ရပါတယ်။ တစ်ထုပ်က ဘယ်သူ့ဟာလဲ။','Breaking news. The girl on the third floor got two parcels. Who is the second one for?','news'],
-['fence',{},'mom','အစ်မသတင်းက မီးထက်တောင် ပုံမှန်လာသေးတယ်။','Your news comes more regularly than the electricity.','gen'],
-['fence',{},'cc','ဟာ! ကျွန်မက စေတနာနဲ့ ချောင်းကြည့်တာပါ။','Excuse me! I spy out of kindness.','gen'],
-['room',{who:[['son',350,310,1.05,{flip:1}],['mom',820,325,1.05]]},'son','အမေ၊ သား ဂျပန်သွားတော့မယ်။ N4 အောင်တာနဲ့။','Mum, I\'m leaving for Japan. The moment I pass N4.','','Zaw Zaw\'s Japan'],
-['room',{who:[['son',350,310,1.05,{flip:1}],['mom',820,325,1.05]]},'mom','မင်း ဖြေတာ ၄ ခါ ရှိပြီလေ။','You\'ve sat it four times.'],
-['room',{who:[['son',350,310,1.05,{flip:1}],['mom',820,325,1.05]]},'son','အဲဒါကြောင့် N4 လို့ ခေါ်တာပေါ့။','That\'s why they call it N4.','sting'],
-['fuji',{},'agent','ရောက်ပြီ ညီလေး! ဟိုမှာ ဖူဂျီတောင်! သိန်း ၅၀ ကျန်သေးတယ်နော်။','We\'ve arrived, little brother! There\'s Mount Fuji! You still owe me five million.'],
-['fuji',{},'son','ဒါ ဗီနိုင်းကြီးလေ!','This is a vinyl banner!'],
-['fuji',{made:1},'agent','ဂျပန်လုပ် ဗီနိုင်းပါကွ။','A Japanese-made vinyl banner.','sting'],
-['live',{lit:1},'mom','ညီမလေးတို့ရေ၊ ဒီအင်္ကျီလေး လှတယ်နော်။ ဈေးကတော့ အင်ဘောက်လာခဲ့!','Hello my lovelies, isn\'t this blouse pretty? For the price, come to my inbox!','','Mom goes live'],
-['live',{n:2},'mom','အရောင်က အမည်း မဟုတ်ဘူးနော်။ မီးပျက်သွားတာ။','The colour is not black, okay. The power went out.','off'],
-['live',{n:3,gran:1},'gran','ဈေးဘယ်လောက်လဲ လို့ မေးနေတာ ကြာပြီ!','I have been asking the price for ages!'],
-['live',{n:3,gran:1},'mom','အမေ! ဘေးမှာ ထိုင်နေတာလေ! လှမ်းမေးပါလား!','Mother! You\'re sitting right next to me! Just ask!'],
-['live',{n:3,gran:1},'gran','ဘေးကမေးလည်း အင်ဘောက်လာခဲ့ ပြောမှာပဲ။','You\'d still tell me to come to your inbox.','sting'],
-['gold',{},'dad','ဆီလေး တစ်ကျပ်သားလောက် လိုချင်လို့ပါ။','I\'d like some cooking oil, please. About one tical.','','Cooking oil'],
-['gold',{},'shop','ရပါတယ်ရှင်။ လက်စွပ်နဲ့ စီမလား၊ ဆွဲကြိုးနဲ့ တွဲမလား။','Certainly, sir. Set in a ring, or on a necklace?','sting'],
-['gold',{},'dad','...အရစ်ကျ ရလား။','...Do you do instalments?'],
-['call',{t:'၁ မိနစ်'},'scam','မင်္ဂလာပါ အဘွား! ဖုန်းကံစမ်းမဲ ပေါက်ပါတယ်။ OTP လေး ပြောပေးပါ။','Hello Grandma! You won our lucky draw. Just read me your OTP.','','Grandma vs scammer'],
-['call',{t:'၁ မိနစ်'},'gran','အေး အေး... ၂... ၇... နေဦး၊ မျက်မှန် ရှာလိုက်ဦးမယ်။','Yes, yes... two... seven... wait, let me find my glasses.'],
-['call',{t:'၄ နာရီ'},'gran','...အဲဒါ ငါ့တူမရဲ့ ပထမယောက်ျား အကြောင်းပဲ ရှိသေးတယ်။','...and that was only my niece\'s first husband.','sting'],
-['call',{t:'၄ နာရီ',end:1},'scam','အဘွားရယ်... တော်ပါပြီ။ ကျွန်တော် အလုပ်ထွက်လိုက်ပါပြီ။','Grandma, please... enough. I have quit my job.'],
-['call',{t:'၄ နာရီ',end:1},'gran','ထမင်းစားပြီးပြီလား သား။','Have you eaten yet, son?'],
-['fence',{dead:1},'cc','ဟင်! ကျွန်မ မီးစက် ဆီကုန်ပြီ!','What! My generator is out of fuel!','off','Lights out'],
-['lane',{},'cc','မှောင်နေတော့ ဘာမှ မမြင်ရဘူး။ ဒီနေ့ သတင်း မရှိတော့ဘူး။','It\'s so dark I can\'t see anyone. There will be no news today.','','The lane'],
-['lane',{},'girl','ဒါ သမီးတို့ မိသားစု ပထမဆုံး စကားထိုင်ပြောဖူးတာပဲ။','This is the first time our family has ever sat down and talked.'],
-['lane',{},'dad','အေးကွာ... မီးမရှိတာလည်း တစ်မျိုးတော့ ကောင်းသား...','You know... maybe no electricity isn\'t so bad...'],
-['lane',{lit:1,sign:1},'all','မီးလာပြီ!!!','POWER\'S BACK!!!','on'],
-['lane',{lit:1,solo:1},'','(အကုန်ပျောက်သွားသည်)','(Everyone has vanished.)'],
-['lane',{lit:1,solo:1},'gran','...ငါ့ကို ပန်ကာရှေ့ ရွှေ့ပေးဖို့ ပြောတာလေ။','...I only asked to be moved in front of the fan.','sting'],
-['lane',{lit:1,solo:1,g:1},'gecko','တောက်တဲ့။','Tokay.','gecko'],
-['ext',{title:1},'','ပြီးပါပြီ။ (မီးပျက်လို့)','The end. (The power went out.)','off'],
-];
-const svg=$('stage'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-let i=0,on=false,tm,bt,key='',lang=0,sound=true,ac;
-function tone(f,t,d,v=.05,type='triangle',to){if(!ac||!sound)return;const o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+t;o.type=type;o.frequency.setValueAtTime(f,s);if(to)o.frequency.exponentialRampToValueAtTime(to,s+d);g.gain.setValueAtTime(v,s);g.gain.exponentialRampToValueAtTime(.0001,s+d);o.connect(g).connect(ac.destination);o.start(s);o.stop(s+d)}
-const FX={on(){[392,523,659,784].forEach((f,n)=>tone(f,n*.08,.35,.09,'square'))},off(){tone(420,0,.9,.12,'sawtooth',45)},sting(d){tone(150,d,.12,.2,'sine',70);tone(150,d+.17,.12,.2,'sine',70);tone(3200,d+.4,.3,.03,'square',1800)},gecko(){for(let n=0;n<2;n++){tone(330,n*.7,.12,.13,'square',420);tone(240,n*.7+.17,.3,.13,'square',150)}},gen(){for(let n=0;n<22;n++)tone(62,n*.11,.08,.1,'square')},news(){[523,523,698,523,880].forEach((f,n)=>tone(f,n*.13,.14,.08,'square'))}};
-const dur=b=>Math.max(b[2]?2300:2600,1300+b[4].length*46+(b[5]?350:0));
-function show(){const b=B[i],[s,v,w,my,en]=b,k=s+JSON.stringify(v);clearTimeout(tm);clearInterval(bt);
- if(k!==key){svg.innerHTML=S[s](v);key=k}
- svg.setAttribute('aria-label',en);svg.classList.toggle('paused',!on&&!still);
- const talk=()=>svg.querySelectorAll('[data-c]').forEach(g=>g.classList.toggle('talk',on&&(w==='all'||g.dataset.c===w)));talk();
- $('who').textContent=w==='all'?'အားလုံး Everyone':w==='gecko'?'တောက်တဲ့ The gecko':w?K[w].n+' '+K[w].e:'';
- $('my').textContent=my;$('en').textContent=en;$('seek').value=i;$('seek').setAttribute('aria-valuetext',en);$('play').textContent=on?'Pause':i===B.length-1?'Replay':'Play';
- let c=0;B.forEach((q,n)=>{if(q[6]&&n<=i)c=n});document.querySelectorAll('#chips button').forEach(x=>x.classList.toggle('on',+x.dataset.i===c));
- if(on){const d=dur(b);if(b[5])b[5]==='sting'?FX.sting(d/1000-.9):FX[b[5]]();
-  if(w){const f=w==='gecko'?290:w==='all'?330:K[w].f,end=Date.now()+d-1100;bt=setInterval(()=>{if(Date.now()>end){clearInterval(bt);svg.querySelectorAll('.talk').forEach(g=>g.classList.remove('talk'));return}tone(f*(.88+Math.random()*.3),0,.075,.045,w==='cc'||w==='scam'?'sawtooth':'triangle')},105)}
-  tm=setTimeout(()=>{if(i<B.length-1)i++;else on=false;show()},d)}}
-function go(n){i=Math.max(0,Math.min(B.length-1,n));show()}
-function toggle(){if(!on){try{ac=ac||new AudioContext();ac.resume().catch(()=>{})}catch(e){}if(i===B.length-1)i=0}on=!on;show()}
-function setLang(){document.getElementById('cap').className=['','only-my','only-en'][lang];$('lang').textContent=['မြန်မာ + EN','မြန်မာ','English'][lang]}
-$('seek').max=B.length-1;$('play').onclick=svg.onclick=toggle;$('prev').onclick=()=>go(i-1);$('next').onclick=()=>go(i+1);$('seek').oninput=e=>go(+e.target.value);
-$('lang').onclick=()=>{lang=(lang+1)%3;setLang()};
-$('snd').onclick=e=>{sound=!sound;e.target.textContent=sound?'Sound on':'Sound off';e.target.setAttribute('aria-pressed',sound)};
-$('chips').innerHTML=B.map((b,n)=>b[6]?`<button data-i="${n}">${b[6]}</button>`:'').join('');$('chips').onclick=e=>{if(e.target.dataset.i)go(+e.target.dataset.i)};
-const bgs=['#ffd23f','#ff8f4a','#1b1150','#12a29b','#e2402f','#33245e'];
-$('cl').innerHTML=['dad','mom','son','girl','gran','cc'].map((c,n)=>`<li><svg viewBox="0 0 460 400" aria-hidden="true">${shards(50+n,[bgs[n],bgs[(n+1)%6],bgs[n]],0,0,460,400,3,3)}${ch(c,230,220,.86)}</svg><h3>${K[c].n}<br>${K[c].e}</h3><p>${K[c].d}</p></li>`).join('')
- +`<li><svg viewBox="0 0 1200 330" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${shards(61,['#5a2f96','#e2402f','#ff8f4a'],0,0,1200,330,7,3)}${gecko(570,170,.8,-6)}</svg><h3>တောက်တဲ့<br>The gecko, narrator</h3><p>Lives on the wall, pays nothing, judges everyone.</p></li>`;
-const hot=window.claude?.hot;hot?.snapshot?.(()=>({i,lang}));const start=d=>{i=Math.min(d?.i|0,B.length-1);lang=d?.lang|0;setLang();show()};
-hot?.ready?hot.ready(start):start(hot?.data);
+const $=i=>document.getElementById(i),au=$('au'),K=Toon.C;let ep=0,lang=0,shown='',want=0;
+const D={dad:'Expert in everything, right about nothing. Usually the actual culprit.',mom:'Runs the house and the final verdict. Do not ask her where the rice money went.',son:'Blames the signal, the gas, the app. Made the dragon video himself.',girl:'Sixteen and the only one who reads the label.',gran:'Seventy-eight years genuine. Has made a scammer cry.',cc:'Named after CCTV. Shares first, checks never.',star:'Paid to say it is easy. Has never tried it.',gecko:'Lives on the wall, sees everything, has the last word.'};
+const B={dad:['#ffb84a','#e8583f'],mom:['#8ff0d8','#e8a0b8'],son:['#7ac0ff','#ffd890'],girl:['#ffb0d0','#8a5ad0'],gran:['#ffe08a','#d88a60'],cc:['#ffe07a','#5fae5a'],star:['#8a4ae0','#ff8ac0'],gecko:['#ff9a6a','#7a2f7a']};
+$('cl').innerHTML=Object.keys(D).map(c=>{const g=Toon.G(...B[c]);return `<li><svg viewBox="0 0 320 320" aria-hidden="true"><defs></defs><rect width="320" height="320" fill="${g}"/><g transform="translate(160 178) scale(.88)" data-w="${c}">${Toon.build(c)}</g></svg><h3>${K[c].name}<br>${K[c].en}</h3><p>${D[c]}</p></li>`}).join('');
+document.querySelectorAll('#cl svg').forEach(s=>{const c=s.querySelector('[data-w]').dataset.w;Toon.pose(s.querySelector('[data-id]'),c,1.3,.35,{talk:c!=='gran'})});
+document.querySelectorAll('#cl defs').forEach((d,i)=>{if(!i)d.innerHTML=Toon.defs});
+Toon.mount($('stage'));
+$('eps').innerHTML=EPS.map((e,i)=>`<li><button data-i="${i}"><img src="thumbs/${e.id}.jpg" alt="" width="480" height="270"><b>${e.my}</b><span>${e.en}</span></button></li>`).join('');
+const mm=s=>(s/60|0)+':'+String(s%60|0).padStart(2,'0');
+function draw(){const e=EPS[ep],t=want||au.currentTime||0,r=Toon.render(e,Math.min(t||1.6,e.dur-.05)),k=ep+'/'+(r.intro?'a':r.outro?'z':r.i);
+ if(k!==shown){shown=k;const c=r.intro||r.outro;$('who').textContent=c?'':K[r.L.w].name+' '+K[r.L.w].en;$('who').style.color=c?'':K[r.L.w].cap;$('my').textContent=c?(r.intro?e.my:'ပြီးပါပြီ'):r.L.my;$('en').textContent=c?(r.intro?e.en:'The end'):r.L.en}
+ if(document.activeElement!==$('seek')||!au.paused)$('seek').value=t;$('time').textContent=mm(t)+' / '+mm(e.dur)}
+let raf=0;function loop(){draw();raf=au.paused?0:requestAnimationFrame(loop)}
+function btn(){$('play').textContent=au.paused?(au.ended?'Replay':'Play'):'Pause'}
+function load(i,play,at=0){ep=i;au.pause();want=at;au.src=`audio/${EPS[i].id}.mp3`;$('seek').max=EPS[i].dur;document.querySelectorAll('#eps button').forEach((b,n)=>b.setAttribute('aria-current',n===i));draw();btn();if(play)go()}
+function go(){au.play().catch(()=>{$('en').textContent='The sound could not start. Press Play again.'})}
+au.onloadedmetadata=()=>{if(want)au.currentTime=want};au.onseeked=()=>{want=0;draw()};
+au.onplay=()=>{btn();if(!raf)raf=requestAnimationFrame(loop)};au.onpause=au.onended=()=>{btn();draw()};
+const toggle=()=>au.paused?go():au.pause();$('play').onclick=$('stage').onclick=toggle;
+$('seek').oninput=e=>{want=+e.target.value;if(au.readyState)au.currentTime=want;draw()};
+$('next').onclick=()=>load((ep+1)%EPS.length,true);
+$('eps').onclick=e=>{const b=e.target.closest('button');if(b){load(+b.dataset.i,true);$('player').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'nearest'})}};
+const setLang=()=>{$('cap').className=['','my','en'][lang];$('lang').textContent=['မြန်မာ + EN','မြန်မာ','English'][lang]};$('lang').onclick=()=>{lang=(lang+1)%3;setLang()};
+const h=window.claude?.hot;h?.snapshot?.(()=>({ep,lang,t:au.currentTime}));const start=d=>{lang=d?.lang|0;setLang();load(Math.min(d?.ep|0,EPS.length-1),false,+d?.t||0)};h?.ready?h.ready(start):start(h?.data);
 }</script></body></html>
