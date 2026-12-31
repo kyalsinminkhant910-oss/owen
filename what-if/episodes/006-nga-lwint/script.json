@@ -44,7 +44,7 @@
   {
    "id": "l01",
    "v": "lw",
-   "style": "extremely sleepy, dreamy, very slow, whispering",
+   "style": "sleepy, relaxed, slow, clear pronunciation",
    "text": "ဟုတ်တယ်။ မနေ့က အင်္ဂါနေ့။",
    "en": "\"Yes.|Yesterday was Tuesday.\"",
    "gap": 0.4,
@@ -62,7 +62,7 @@
   {
    "id": "v01",
    "v": "king",
-   "style": "pompous old general, very drunk, slow, dramatic, shouting",
+   "style": "pompous old general, loud, clear pronunciation",
    "text": "ဟေ့ကောင်၊ ငါ့ကို အလေးပြုစမ်း။",
    "en": "\"You there! SALUTE me!\"",
    "gap": 0.3,
@@ -116,7 +116,7 @@
   {
    "id": "l02",
    "v": "lw",
-   "style": "extremely sleepy, dreamy, very slow, whispering",
+   "style": "sleepy, relaxed, slow, clear pronunciation",
    "text": "စားပြီးပြီ။",
    "en": "\"I already ate.\"",
    "gap": 0.8,
