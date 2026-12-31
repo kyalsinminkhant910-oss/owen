@@ -1,0 +1,199 @@
+{
+ "id": "002",
+ "title_my": "မူးနေတဲ့ စူပါဟီးရိုးများနဲ့ မြန်မာသရဲများ",
+ "title_en": "Geeked Heroes vs Myanmar Ghosts",
+ "lead": 0.25,
+ "lines": [
+  {
+   "id": "n01",
+   "v": "nar",
+   "style": "calm, clear, steady storytelling voice",
+   "text": "ဒီည စူပါဟီးရိုး သုံးယောက်လုံး၊ ဆေးခြောက် အရမ်း မူးနေတယ်။",
+   "en": "Tonight all three superheroes are high. Like, REALLY high.",
+   "gap": 0.3,
+   "tag": "joke",
+   "seed": 57
+  },
+  {
+   "id": "c01",
+   "v": "nar",
+   "style": "calm, clear, steady storytelling voice",
+   "text": "တစ်မြို့လုံးမှာ၊ ကမောက်ကမ လျှောက်လုပ်နေကြတယ်။",
+   "en": "And they are causing chaos all over town.",
+   "gap": 0.5,
+   "tag": "joke",
+   "seed": 57
+  },
+  {
+   "id": "n02",
+   "v": "nar",
+   "style": "calm, clear, steady storytelling voice",
+   "text": "အဲဒီအချိန်မှာ၊ မြန်မာသရဲတွေနဲ့ သွားတိုးတယ်။",
+   "en": "And right then, they ran into the ghosts of Myanmar.",
+   "gap": 0.5,
+   "tag": "joke",
+   "seed": 57
+  },
+  {
+   "id": "n03",
+   "v": "nar",
+   "style": "calm, clear, steady storytelling voice",
+   "text": "ပထမတစ်ယောက်။ ခေါင်းတလားထမ်းတဲ့ မဖဲဝါ။",
+   "en": "Number one.|Ma Phae Wah, who carries a coffin.",
+   "gap": 0.45,
+   "tag": "leg",
+   "seed": 57
+  },
+  {
+   "id": "w01",
+   "v": "maph",
+   "style": "cold, threatening",
+   "text": "ဒီအိမ်က တစ်ယောက်၊ သေရမယ်။",
+   "en": "\"Someone in this house must die.\"",
+   "gap": 0.9,
+   "tag": "leg",
+   "seed": 57
+  },
+  {
+   "id": "b01",
+   "v": "bat",
+   "style": "deep, slow, sleepy, confused",
+   "text": "ငါ ဘာမှ မမှာထားဘူး။",
+   "en": "\"I didn't order anything.\"",
+   "gap": 0.5,
+   "tag": "joke",
+   "seed": 57
+  },
+  {
+   "id": "w02",
+   "v": "maph",
+   "style": "annoyed, shouting",
+   "text": "ဒါ ပါဆယ် မဟုတ်ဘူး။ ခေါင်းတလား။",
+   "en": "\"It's not a parcel!|It's a COFFIN!\"",
+   "gap": 0.6,
+   "tag": "joke",
+   "seed": 57
+  },
+  {
+   "id": "b02",
+   "v": "bat",
+   "style": "deep, sleepy, happy",
+   "text": "အိုး။ ငါ့အိပ်ရာ ရောက်ပြီ။",
+   "en": "\"Ohh. My bed is here.\"",
+   "gap": 1.5,
+   "tag": "joke",
+   "seed": 57
+  },
+  {
+   "id": "n04",
+   "v": "nar",
+   "style": "calm, clear, steady storytelling voice",
+   "text": "ဒုတိယတစ်ယောက်။ ညဘက် မီးလုံးစိမ်းနဲ့ ပျံလာတဲ့ စုန်းမကြီး။",
+   "en": "Number two.|The witch who flies at night with a green fireball.",
+   "gap": 0.4,
+   "tag": "leg",
+   "seed": 57
+  },
+  {
+   "id": "g01",
+   "v": "gran",
+   "style": "evil cackling old witch",
+   "text": "ဟီးဟီးဟီး။ ငါ့ကို ကြောက်ပြီလား။",
+   "en": "\"Hee hee hee!|Scared of me yet?\"",
+   "gap": 0.6,
+   "tag": "leg",
+   "seed": 57
+  },
+  {
+   "id": "s01",
+   "v": "boy",
+   "style": "amazed, dreamy, giggling",
+   "text": "ဟာ။ မီးပုံးပျံလေး။ ချစ်စရာလေး။",
+   "en": "\"Whoa. A little sky lantern.|So cute!\"",
+   "gap": 0.6,
+   "tag": "joke",
+   "seed": 57,
+   "cap": "ဟာ မီးပုံးပျံလေး။ ချစ်စရာလေး။"
+  },
+  {
+   "id": "g02",
+   "v": "gran",
+   "style": "angry, shouting",
+   "text": "ငါ့မီးလုံး ပြန်ပေး။ ငါက စုန်းကွ။",
+   "en": "\"Give me back my fireball!|I'm a WITCH!\"",
+   "gap": 0.9,
+   "tag": "joke",
+   "seed": 57
+  },
+  {
+   "id": "n05",
+   "v": "nar",
+   "style": "calm, clear, steady storytelling voice",
+   "text": "တတိယတစ်ယောက်။ သစ်ပင်ပေါ်က ဆံပင်ရှည် သရဲမ။",
+   "en": "Number three.|The long-haired ghost in the tree.",
+   "gap": 1.0,
+   "tag": "leg",
+   "seed": 57
+  },
+  {
+   "id": "h01",
+   "v": "hulk",
+   "style": "very deep, slow, gentle giant",
+   "text": "ဟာ့ခ်။ ဆံပင် ကျစ်ပေးမယ်။",
+   "en": "\"Hulk... braid hair.\"",
+   "gap": 1.2,
+   "tag": "joke",
+   "seed": 57
+  },
+  {
+   "id": "n06",
+   "v": "nar",
+   "style": "calm, clear, steady storytelling voice",
+   "text": "သရဲမက၊ ဘဝမှာ ပထမဆုံးအကြိမ် လှသွားတယ်။",
+   "en": "For the first time ever, the ghost felt pretty.",
+   "gap": 0.9,
+   "tag": "joke",
+   "seed": 57
+  },
+  {
+   "id": "n07",
+   "v": "nar",
+   "style": "calm, clear, steady storytelling voice",
+   "text": "မနက်လင်းတော့၊ အားလုံး မုန့်ဟင်းခါး အတူတူ ထိုင်စားကြတယ်။",
+   "en": "At dawn, everyone sat down for mohinga together.",
+   "gap": 0.6,
+   "tag": "joke",
+   "seed": 57
+  },
+  {
+   "id": "w03",
+   "v": "maph",
+   "style": "sweet, smiling, dangerous",
+   "text": "ပန်းကန် ငါးဆယ်။ ပိုက်ဆံ ရှင်းဦး။",
+   "en": "\"Fifty bowls.|Now pay the bill.\"",
+   "gap": 1.1,
+   "tag": "joke",
+   "seed": 57
+  },
+  {
+   "id": "n08",
+   "v": "nar",
+   "style": "calm, clear, steady storytelling voice",
+   "text": "အဲဒီတော့မှ၊ စူပါဟီးရိုးတွေ တကယ် ကြောက်သွားတယ်။",
+   "en": "And only THEN were the superheroes truly scared.",
+   "gap": 1.5,
+   "tag": "joke",
+   "seed": 57
+  },
+  {
+   "id": "n09",
+   "v": "nar",
+   "style": "calm, clear, steady storytelling voice",
+   "text": "နောက်တစ်ခါ၊ ဘယ်ဟီးရိုးနဲ့ ဘယ်သရဲ တွေ့ခိုင်းမလဲ။",
+   "en": "Next time: which hero should meet which ghost?",
+   "gap": 1.7,
+   "tag": "ask",
+   "seed": 57
+  }
+ ]
+}

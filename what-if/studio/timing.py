@@ -14,6 +14,6 @@ from scipy.signal import fftconvolve
 def ir(T,seed):
     r=np.random.default_rng(seed); n=int(T*SR); x=r.standard_normal((n,2))*np.exp(-np.linspace(0,7,n))[:,None]; return x/np.sqrt((x**2).sum(0))
 for s,a,v in clips:
-    i=int(s*SR); wet={"nar":.03,"hero":.12,"brito":.10}.get(v,.05); st=np.stack([a,a],1); rv=fftconvolve(st,ir(1.6 if v=="hero" else .6,3),axes=0)
+    i=int(s*SR); wet={"nar":.03,"hero":.12,"brito":.10,"maph":.14,"gran":.14,"bat":.05,"hulk":.08}.get(v,.05); st=np.stack([a,a],1); rv=fftconvolve(st,ir(1.6 if v=="hero" else .6,3),axes=0)
     w[i:i+len(st)]+=st; j=min(len(w),i+len(rv)); w[i:j]+=rv[:j-i]*wet
 sf.write(ep/"voice_track.wav",w,SR); print("duration",round(t,2)); [print(o["id"],o["s"],o["e"]) for o in out]

@@ -40,7 +40,7 @@ let TEX;function finish(){if(!TEX){TEX=[];for(let q=0;q<3;q++){const k=new Offsc
 function grade(sat,bri=1){c.save();c.setTransform(1,0,0,1,0,0);c.filter=`saturate(${sat}) brightness(${bri})`;c.drawImage(c.canvas,0,0);c.restore()}
 
 /* captions: Burmese has no spaces between words, so lines break only at the spaces written in the script */
-const CC={nar:'#fff4dc',brito:'#ff9d7a',hero:'#ffc64a'};
+const CC={nar:'#fff4dc',brito:'#ff9d7a',hero:'#ffc64a',bat:'#b9c4ff',boy:'#ff8f7a',hulk:'#a6e86a',maph:'#ffe34d',gran:'#9affa0'};
 function wrap(text,maxW){const u=text.split(' '),sp=c.measureText(' ').width,lay=W=>{const L=[[]];let x=0;for(const s of u){const m=c.measureText(s).width;if(x+m>W&&x>0){L.push([]);x=0}L[L.length-1].push([s,x,m]);x+=m+sp}return L},wide=r=>r[r.length-1][1]+r[r.length-1][2];
   const n=lay(maxW).length;let W=maxW;while(W>200&&lay(W-20).length===n&&lay(W-20).every(r=>wide(r)<=maxW))W-=20;return lay(W)}
 // one sentence at a time: "a|b" in the English pairs with the Burmese sentences
@@ -51,6 +51,6 @@ function captions(t,L0,y=360){const lines=L0.flatMap(cues);lines.forEach((l,z)=>
   c.globalAlpha=a;c.textAlign='center';let z2=34;const F=()=>c.font=`600 ${z2}px "DejaVu Sans","Liberation Sans",sans-serif`;F();while(c.measureText(l.en).width>940){z2--;F()}
   c.lineWidth=11;c.strokeStyle='#160f22';const Y=y+W.length*102-28;c.strokeText(l.en,540,Y);c.fillStyle='#e8e0ee';c.fillText(l.en,540,Y);c.restore()})}
 // the honesty tag: always says whether the picture is record, tradition, disputed or imagined
-const TAGS={rec:['သမိုင်း','HISTORY','#2f7f86'],trad:['အဆိုအရ','TRADITION','#9a6a1e'],talk:['စကားပြောက စိတ်ကူး','LINE IS IMAGINED','#a23b2c'],if:['စိတ်ကူး','WHAT IF','#d9542b'],disp:['အငြင်းပွားဆဲ','DISPUTED','#6a4a8c'],ask:['မင်းအလှည့်','YOUR TURN','#d9542b']};
+const TAGS={rec:['သမိုင်း','HISTORY','#2f7f86'],trad:['အဆိုအရ','TRADITION','#9a6a1e'],talk:['စကားပြောက စိတ်ကူး','LINE IS IMAGINED','#a23b2c'],if:['စိတ်ကူး','WHAT IF','#d9542b'],disp:['အငြင်းပွားဆဲ','DISPUTED','#6a4a8c'],joke:['ဟာသ','JUST A JOKE','#c2456a'],leg:['ဒဏ္ဍာရီ','LEGEND','#5a4a9a'],ask:['မင်းအလှည့်','YOUR TURN','#d9542b']};
 function tag(k,a){const[m,e,col]=TAGS[k];if(a<=0)return;c.save();c.font='700 38px Pd';const w1=c.measureText(m).width;c.font='700 26px "DejaVu Sans","Liberation Sans",sans-serif';const w2=c.measureText(e).width,w=w1+w2+84,x=540-w/2,y=196;c.translate(540,y+30);c.scale(1,a);c.translate(-540,-y-30);
   flat([[x-6,y+4,1],[x+w+10,y-4,1],[x+w,y+62,1],[x+4,y+66,1]],INK);flat([[x,y+9,1],[x+w+3,y+2,1],[x+w-5,y+56,1],[x+9,y+60,1]],col);c.fillStyle='#fff6e4';c.textBaseline='alphabetic';c.fillText(e,x+w1+58,y+42);c.font='700 38px Pd';c.fillText(m,x+28,y+44);c.restore()}

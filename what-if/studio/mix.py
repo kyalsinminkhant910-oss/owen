@@ -9,6 +9,7 @@ bp=lambda x,lo,hi:sosfilt(butter(2,[lo,hi],'band',fs=SR,output='sos'),x)
 lp=lambda x,f:sosfilt(butter(2,f,fs=SR,output='sos'),x)
 nz=lambda n:R.standard_normal(n)
 nf=lambda m:440*2**((m-69)/12)
+DUCK=(.58,.45)   # how far music and effects drop under speech; a score.py may change it
 mus=np.zeros((N+SR*8,2)); fx=np.zeros_like(mus)
 def add(b,t,x,g=1,pan=0):
     i=int(max(0,t)*SR); x=x[:max(0,len(b)-i)]; b[i:i+len(x),0]+=x*g*np.sqrt((1-pan)/2)*1.41; b[i:i+len(x),1]+=x*g*np.sqrt((1+pan)/2)*1.41
@@ -44,16 +45,6 @@ def groove(a,b,step,line,g,bass,drums=1,oct=0,str_=None):
         if str_ and i==0:
             for m in str_[(k//16)%len(str_)]: add(mus,t,strings(m,min(step*17,b-t+.3),.3,.35),.085*g)
         t+=step; k+=1
-c=C; hook=[5,None,7,8,9,None,8,7,10,None,9,7,8,None,5,None]; walk=[5,None,None,7,None,8,None,7,5,None,None,4,None,5,None,None]; low=[0,None,2,None,0,None,3,2]; hope=[7,8,9,10,12,None,10,9,10,None,12,14,12,10,9,10]
-groove(0,c['dagon'],.155,hook,1,[38,43],1,0,[(50,57,62),(55,59,62)])
-groove(c['dagon'],c['brito'],.24,walk,.95,[38,43,45],.35,0,[(50,57,66),(55,59,67),(57,64,69)])
-groove(c['brito'],c['raft'],.19,low,.8,[38,37],.9,0,[(38,50,53),(37,49,56)])
-groove(c['raft'],c['snap'],.17,low,.9,[38,41],1,0,[(50,53,57),(49,53,58)])
-for t0,t1 in((c['snap'],c['sky']),): add(mus,t0,strings(38,t1-t0+.2,.05),.3); add(mus,t0,strings(49,t1-t0+.2,.05,.3,2600),.12); add(mus,t0,strings(50,t1-t0+.2,.05,.3,2600),.12)
-groove(c['sky']+.05,c['dive'],.16,hope,1.0,[43,45],1,0,[(55,62,67,71),(57,61,64,69)])
-groove(c['dive'],c['burst'],.145,hook,1.0,[38,41,43],1.2,0,[(50,57,62),(53,57,65),(55,59,67)])
-groove(c['burst'],c['hit1'],.145,hope,.9,[45],1,0,[(57,61,64,69)])
-groove(c['hit1']+.9,c['nobody'],.29,[12,None,10,None,9,10,None,7],.8,[43,38,45],0,0,[(55,62,67,71),(50,57,62,66),(57,61,64,69)])
 def sparse(a,b,seq,step,g,ch):
     t=a;k=0
     while t<b-.3:
@@ -62,9 +53,7 @@ def sparse(a,b,seq,step,g,ch):
         if k%8==0:
             for m in ch[(k//8)%len(ch)]: add(mus,t,strings(m,min(step*9,b-t+.6),1.0,1.0,1100),.10*g)
         t+=step;k+=1
-sparse(c['nobody']+.5,c['sketch'],[9,None,7,None,5,None,4,None,5,None,None,None,2,None,None,None],.42,1,[(47,54,59),(43,50,59),(40,47,55)])
-groove(c['sketch'],c['ask'],.21,[5,None,None,6,None,None,3,None],.6,[45],.25,0,[(57,64),])
-groove(c['ask'],D,.155,hook,1,[38,43],1,0,[(50,57,62),(55,59,62)])
+exec(compile((ep/"score.py").read_text(),"score.py","exec"))   # each episode has its own music
 # ---- effects
 def S(k):
     if k=='hit': return big(.8)
@@ -93,12 +82,41 @@ def S(k):
         y=np.zeros(int(2.5*SR))
         for i in range(7): x=T(.14); a=int((i*.31+.08*(i%2))*SR); y[a:a+len(x)]+=np.sin(2*np.pi*np.cumsum(2400+300*(i%3)+900*np.sin(np.pi*x/.14))/SR)*np.sin(np.pi*x/.14)*.07
         return y
+    env=lambda x,d:np.sin(np.pi*np.clip(x/d,0,1)); swp=lambda f:np.sin(2*np.pi*np.cumsum(f)/SR)
+    if k=='clink': x=T(.4); return sum(np.sin(2*np.pi*f*x) for f in(2150+R.uniform(-150,150),3720,5210))*np.exp(-x*16)*.07
+    if k=='wobble': x=T(2.4); return swp(260+90*np.sin(2*np.pi*3*x))*env(x,2.4)*.10
+    if k=='crick': x=T(2.6); return np.sin(2*np.pi*4150*x)*np.clip(np.sin(2*np.pi*31*x),0,1)*(np.sin(2*np.pi*1.7*x)>.1)*env(x,2.6)*.05
+    if k=='spook': x=T(1.6); return swp(420+180*np.sin(2*np.pi*.6*x)+9*np.sin(2*np.pi*6*x))*env(x,1.6)*.12
+    if k=='thud': x=T(.35); return swp(70+70*np.exp(-x*40))*np.exp(-x*12)*.9
+    if k=='ding':
+        y=np.zeros(int(1.6*SR))
+        for a,n in((0,88),(.32,84)): x=T(1.2); i=int(a*SR); y[i:i+len(x)]+=(np.sin(2*np.pi*nf(n)*x)+.3*np.sin(2*np.pi*nf(n)*2.01*x))*np.exp(-x*4)*.28
+        return y
+    if k=='boing': x=T(.7); return swp(200+130*np.sin(2*np.pi*10*x)*np.exp(-x*4))*np.exp(-x*5)*.42
+    if k=='snore':
+        y=np.zeros(int(1.5*SR)); x=T(.75); y[:len(x)]+=np.tanh(3*np.sin(2*np.pi*62*x+2*np.sin(2*np.pi*23*x)))*env(x,.75)*.16; w=T(.6); y[int(.8*SR):int(.8*SR)+len(w)]+=swp(900-300*w/.6)*env(w,.6)*.08; return y
+    if k=='fly': x=T(1.3); return swp(300+900*x/1.3+60*np.sin(2*np.pi*7*x))*env(x,1.3)*.11+bp(nz(len(x)),500,3000)*env(x,1.3)*.2
+    if k=='thwip': x=T(.22); return bp(nz(len(x)),1500,9000)*np.exp(-x*14)*.6+swp(1800-5200*x)*np.exp(-x*22)*.25
+    if k=='sting': x=T(1.5); return sum(np.tanh(2*np.sin(2*np.pi*nf(n)*x*(1+.004*np.sin(2*np.pi*7*x)))) for n in(62,63,68,74,75))*np.exp(-x*2.6)*.13+np.pad(big(.8),(0,max(0,len(x)-len(big(.8)))))[:len(x)]
+    if k=='scratch':
+        y=np.zeros(int(1.2*SR))
+        for i in range(4): x=T(.2); a=int(i*.28*SR); y[a:a+len(x)]+=bp(nz(len(x)),2200,8000)*env(x,.2)*.16
+        return y
+    if k=='slurp': x=T(.8); return bp(nz(len(x)),900+0,3800)*(.5+.5*np.sin(2*np.pi*26*x))*env(x,.8)*(x/.8)*.55
+    if k=='paper': x=T(.8); return bp(nz(len(x)),2500,9000)*(R.random(400)[(x*400).astype(int)]>.5)*np.exp(-x*2.5)*.22
+    if k=='bubble': x=T(1.4); return sum(np.where((x>a)&(x<a+.08),np.sin(2*np.pi*(500+400*h+3000*(x-a))*(x-a))*np.sin(np.pi*np.clip((x-a)/.08,0,1)),0) for a,h in zip(R.random(9)*1.25,R.random(9)))*.16
+    if k=='horn': x=T(.42); return np.tanh(2*(np.sin(2*np.pi*349*x)+np.sin(2*np.pi*440*x)))*env(x,.42)**.3*.15
+    if k=='bark':
+        y=np.zeros(int(.5*SR))
+        for a in(0,.22): x=T(.16); i=int(a*SR); y[i:i+len(x)]+=np.tanh(3*swp(520-1400*x)+.8*bp(nz(len(x)),500,2500))*env(x,.16)*.26
+        return y
+    if k=='crash': x=T(1); return bp(nz(len(x)),600,7000)*np.exp(-x*6)*.4+sum(np.sin(2*np.pi*f*x) for f in(713,1130,1890))*np.exp(-x*8)*.08
     raise KeyError(k)
 for a,k in J["SFX"]: add(fx,a,S(k),1,0 if k in('bell','boom') else R.uniform(-.25,.25))
 n=int(2.6*SR); ir=nz((n,2))*np.exp(-np.linspace(0,8,n))[:,None]; ir/=np.sqrt((ir**2).sum(0))
 mus,fx=mus[:N],fx[:N]
 def eqdip(x): return x-.42*sosfiltfilt(butter(1,[900,3800],'band',fs=SR,output='sos'),x,axis=0)   # leave room for speech
 e=np.sqrt(sosfiltfilt(butter(2,4,fs=SR,output='sos'),(v**2).mean(1)).clip(0)); k=np.clip(e/.05,0,1)[:,None]
-bus=eqdip(mus)*(1-.58*k)*.62+fx*(1-.45*k)*.62; bus=bus+fftconvolve(bus,ir,axes=0)[:N]*.24
+bus=eqdip(mus)*(1-DUCK[0]*k)*.62+fx*(1-DUCK[1]*k)*.62; bus=bus+fftconvolve(bus,ir,axes=0)[:N]*.24
 m=v*1.25+bus*.62; g=int(.06*SR); m[-g:]*=np.linspace(1,0,g)[:,None]; m=np.tanh(m*1.2); sp=k[:,0]>.5
 db=lambda x:20*np.log10(np.sqrt((x**2).mean())+1e-9); print("speech over music while talking, dB:",round(db(v[sp]*1.25)-db(bus[sp]*.62),1),"peak",abs(m).max().round(2)); sf.write(sys.argv[2],m*.95,SR)
