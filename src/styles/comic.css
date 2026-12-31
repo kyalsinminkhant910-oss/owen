@@ -475,3 +475,6 @@ html:not(.flow) .five .col.on .ic{transform:translate(-46%,-82%) scale(.66)}
  #radio p{order:0}
  .radio #stage{right:0;bottom:216px}
 }
+/* My childhood photo starts below the buttons, so they never cover my face. */
+html:not(.flow) .sunset .photo{top:calc(var(--u)*38 + 54px);height:calc(100% - var(--u)*38 - 54px);object-position:32% 0}
+.flow .sunset .photo{object-position:50% 0}
