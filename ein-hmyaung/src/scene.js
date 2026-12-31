@@ -1,10 +1,10 @@
 // The stage and every shot. render(t) is a pure function of time.
-import * as THREE from 'three';import {ink,printer} from './ink.js';import {loadBVH,play,reach,hand,setWorld,worldP,V,Q} from './human.js';import {PHYO} from './cast.js';import {GECKO} from './gecko.js';
+import * as THREE from 'three';import {ink,printer} from 'look';import {loadBVH,play,reach,hand,setWorld,worldP,V,Q} from './human.js';import {PHYO} from './cast.js';import {GECKO} from './gecko.js';
 const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),sm=x=>{x=cl(x);return x*x*(3-2*x)},mix=(a,b,u)=>a+(b-a)*u;
 const box=(w,h,d,m,x,y,z)=>{const q=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);q.position.set(x,y,z);q.castShadow=q.receiveShadow=true;return q};
 export async function stage(W,H,T,ENV){const P=printer(W,H),s=new THREE.Scene(),cam=new THREE.PerspectiveCamera(32,W/H,.3,190);
  /* room: 38 wide, 27 high, floor at 0 */
- const wall=ink({id:41,c:'#22b8b0'}),side=ink({id:42,c:'#128f9c'}),floor=ink({id:43,c:'#f0913f',paint:'float b=floor(rp.x*.32);col*=.9+.14*fract(sin(b*12.9)*43.7);if(fract(rp.x*.32)<.03)tone=.25;'}),ceil=ink({id:44,c:'#8f6cf0',paint:'lit=lit*.45+.66;'}),wood=ink({id:45,c:'#8a3b2e'}),white=ink({id:46,c:'#fff6e0'});
+ const wall=ink({id:41,c:'#22b8b0'}),side=ink({id:42,c:'#128f9c'}),floor=ink({id:43,c:'#d9813f',paint:'float b=floor(rp.x*.32);col*=.9+.14*fract(sin(b*12.9)*43.7);if(fract(rp.x*.32)<.03)tone=.25;'}),ceil=ink({id:44,c:'#8f6cf0',paint:'lit=lit*.45+.66;'}),wood=ink({id:45,c:'#8a3b2e'}),white=ink({id:46,c:'#fff6e0'});
  const plane=(w,h,m,p,r)=>{const q=new THREE.Mesh(new THREE.PlaneGeometry(w,h),m);q.position.set(...p);q.rotation.set(...r);q.receiveShadow=true;s.add(q);return q};
  plane(38,27,wall,[0,13.5,-16],[0,0,0]);plane(44,27,side,[-19,13.5,2],[0,Math.PI/2,0]);plane(44,27,side,[19,13.5,2],[0,-Math.PI/2,0]);plane(38,44,floor,[0,0,2],[-Math.PI/2,0,0]);plane(38,44,ceil,[0,27,2],[Math.PI/2,0,0]);plane(38,27,wall,[0,13.5,24],[0,Math.PI,0]);
  s.add(box(38,1.0,.4,white,0,.5,-15.8));
@@ -12,6 +12,11 @@ export async function stage(W,H,T,ENV){const P=printer(W,H),s=new THREE.Scene(),
  const w=new THREE.Group();w.add(box(8.4,10,.5,white,0,0,0),box(7.4,9,.6,ink({id:47,c:'#7fdcff',flat:1}),0,0,.02),box(.35,9,.8,white,0,0,.1),box(7.4,.35,.8,white,0,0,.1));const sun=new THREE.Mesh(new THREE.CircleGeometry(1.5,40),ink({id:48,c:'#ffd21f',flat:1}));sun.position.set(1.7,1.9,.4);w.add(sun);w.position.set(11.5,17,-15.7);s.add(w);
  /* clock: 12:15 */
  const ck=new THREE.Group(),cyl=(r,d,m)=>{const q=new THREE.Mesh(new THREE.CylinderGeometry(r,r,d,44),m);q.rotation.x=Math.PI/2;q.castShadow=true;return q};ck.add(cyl(2.2,.5,wood),cyl(1.85,.6,ink({id:49,c:'#fffdf2'})));const h1=box(.24,1.05,.1,wood,0,.45,.4),h2=box(.18,1.5,.1,wood,.7,0,.42);h2.rotation.z=-Math.PI/2;ck.add(h1,h2);ck.position.set(-9.5,19.5,-15.6);s.add(ck);
+ /* wall and floor dressing */
+ const pic=(x,y,w,h,c1,c2,k)=>{const g=new THREE.Group();g.add(box(w+.5,h+.5,.3,ink({id:45,c:'#fff6e0'}),0,0,0),box(w,h,.34,ink({id:63,c:c1}),0,0,.01));const q=new THREE.Mesh(k?new THREE.CircleGeometry(w*.3,40):new THREE.CircleGeometry(w*.36,3),ink({id:64,c:c2}));q.position.set(0,h*.06,.2);q.rotation.z=k?0:Math.PI/2;g.add(q);g.position.set(x,y,-15.7);s.add(g)};pic(3.6,17.2,3,4,'#ff8a3c','#ffe14a',1);pic(6.0,21.6,2.4,2.4,'#ff6fa3','#fff6e0',0);
+ s.add(box(6.4,.35,1.7,ink({id:45,c:'#8a4a2e'}),-3.2,15.6,-15));[['#ff5a4a',2.2],['#ffd23c',2.6],['#3f7bff',2.0],['#ff8fc0',2.4],['#7adf6a',1.8]].forEach(([c,h],i)=>{const b=box(.52,h,1.2,ink({id:65+i,c}),-5.6+i*.58,15.8+h/2,-15);if(i==4){b.rotation.z=-.2;b.position.x+=.25}s.add(b)});
+ {const pot=new THREE.Mesh(new THREE.CylinderGeometry(.62,.45,1.1,24),ink({id:70,c:'#fff0d8'}));pot.position.set(-1.1,16.35,-15);pot.castShadow=true;s.add(pot);for(let i=0;i<9;i++){const l=new THREE.Mesh(new THREE.SphereGeometry(1,14,10),ink({id:71,c:i%2?'#3fc46a':'#2a9d55'}));const a=i/9*6.28;l.scale.set(.2,.75,.09);l.position.set(-1.1+Math.cos(a)*.42,17.45+.25*(i%3),-15+Math.sin(a)*.35);l.rotation.set(Math.sin(a)*.6,0,-Math.cos(a)*.6);l.castShadow=true;s.add(l)}}
+ {const rug=new THREE.Mesh(new THREE.CylinderGeometry(8,8,.12,60),ink({id:72,c:'#ff7f9f',paint:'float q=fract(length(rp.xz)*.32);if(q<.3)col=vec3(1.,.93,.80);'}));rug.scale.z=.6;rug.position.set(3,.06,11);rug.receiveShadow=true;s.add(rug)}
  /* wardrobe, door */
  s.add(box(8,18,5,wood,-14.6,9,-13));s.add(box(.25,3,.4,white,-11.6,9,-10.4),box(.12,17,.12,white,-14.6,9,-10.45));
  const door=new THREE.Group();door.add(box(.5,19,8.6,white,0,9.5,0),box(.6,17.8,7.4,ink({id:51,c:'#ff8fb0'}),.02,9,0),box(.9,.5,.5,wood,-.5,9,2.8));door.position.set(18.7,0,3);s.add(door);
@@ -24,7 +29,7 @@ export async function stage(W,H,T,ENV){const P=printer(W,H),s=new THREE.Scene(),
  const G=GECKO();G.scale.setScalar(.95);s.add(G);
  const M={};for(const [k,f] of [['angry','018/18_10'],['talk','018/18_08'],['walk','007/07_01'],['yawn','056/56_02']])M[k]=await loadBVH(`/mocap/${f}.bvh`);
  /* light */
- const amb=new THREE.AmbientLight('#fff',.8),k=new THREE.DirectionalLight('#fff',3);k.castShadow=true;k.shadow.mapSize.set(2048,2048);k.shadow.normalBias=.07;k.shadow.bias=-.0006;s.add(amb,k,k.target);const light=(x,y,z,tx,ty,tz,r=18,a=.8,i=3)=>{k.position.set(x,y,z);k.target.position.set(tx,ty,tz);Object.assign(k.shadow.camera,{left:-r,right:r,top:r,bottom:-r,near:1,far:90});k.shadow.camera.updateProjectionMatrix();amb.intensity=a;k.intensity=i};
+ const amb=P.soft?new THREE.HemisphereLight('#dff0ff','#c98a6a',1):new THREE.AmbientLight('#fff',.8),k=new THREE.DirectionalLight(P.soft?'#ffe3bd':'#fff',3);if(P.soft){const rim=new THREE.DirectionalLight('#9fc4ff',1.5);rim.position.set(16,20,-15);s.add(rim);k.shadow.radius=5;k.shadow.blurSamples=16}k.castShadow=true;k.shadow.mapSize.set(2048,2048);k.shadow.normalBias=.07;k.shadow.bias=-.0006;s.add(amb,k,k.target);const light=(x,y,z,tx,ty,tz,r=18,a=.8,i=3)=>{k.position.set(x,y,z);k.target.position.set(tx,ty,tz);Object.assign(k.shadow.camera,{left:-r,right:r,top:r,bottom:-r,near:1,far:90});k.shadow.camera.updateProjectionMatrix();amb.intensity=P.soft?a*.72:a;k.intensity=P.soft?i*.98:i};
  const noCast=o=>o;
  const env=(k,t)=>{const l=T[k];if(!l)return 0;const e=ENV[k],i=(t-l.s)*25;if(i<0||i>=e.length)return 0;return(+e[Math.floor(i)]+ +(e[Math.floor(i)+1]||0))/18};
  const shake=(t,a)=>V(Math.sin(t*7.3)+Math.sin(t*3.1),Math.sin(t*5.9+1)+Math.sin(t*2.7),0).multiplyScalar(a);

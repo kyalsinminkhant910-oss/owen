@@ -1,5 +1,5 @@
 // Loads a rigged human (163 bones + face muscles), dresses it, and plays motion-capture recordings on it.
-import * as THREE from 'three';import {ink} from './ink.js';
+import * as THREE from 'three';import {ink} from 'look';
 const V=(x,y,z)=>new THREE.Vector3(x,y,z),Q=()=>new THREE.Quaternion();
 export async function loadHuman(name,look){const [J,B]=await Promise.all([fetch(`/src/../models/${name}.json`).then(r=>r.json()),fetch(`/src/../models/${name}.bin`).then(r=>r.arrayBuffer())]);
  const bones=J.bones.map(([n])=>{const b=new THREE.Bone();b.name=n;return b}),idx={},head={},tail={};

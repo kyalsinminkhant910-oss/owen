@@ -1,5 +1,5 @@
 // A real-looking house gecko: lofted body with a live spine, sticky toes, slit eyes, a jaw that opens and a tongue that licks its own eye.
-import * as THREE from 'three';import {ink} from './ink.js';import {V} from './human.js';
+import * as THREE from 'three';import {ink} from 'look';import {V} from './human.js';
 const N=22;
 function loft(secs,mat){const g=new THREE.BufferGeometry(),n=secs.length,p=new Float32Array(n*(N+1)*3),rest=new Float32Array(p.length),ix=[];for(let i=0;i<n-1;i++)for(let j=0;j<N;j++){const a=i*(N+1)+j,b=a+N+1;ix.push(a,a+1,b,b,a+1,b+1)}g.setAttribute('position',new THREE.BufferAttribute(p,3));g.setIndex(ix);const m=new THREE.Mesh(g,mat);m.castShadow=m.receiveShadow=true;m.frustumCulled=false;
  m.shape=S=>{const f=V(0,0,1);S.forEach((s,i)=>{const a=S[Math.max(0,i-1)].c,b=S[Math.min(n-1,i+1)].c;f.copy(b).sub(a).normalize();const x=V(f.z,0,-f.x).normalize(),y=f.clone().cross(x);for(let j=0;j<=N;j++){const t=j/N*Math.PI*2,cs=Math.cos(t),sn=Math.sin(t),e=s.e||1,X=Math.sign(cs)*Math.abs(cs)**e*s.w,Y=Math.sign(sn)*Math.abs(sn)**e*(sn>0?s.h:(s.b??s.h)),k=(i*(N+1)+j)*3;p[k]=s.c.x+x.x*X+y.x*Y;p[k+1]=s.c.y+x.y*X+y.y*Y;p[k+2]=s.c.z+x.z*X+y.z*Y}});g.attributes.position.needsUpdate=true;g.computeVertexNormals()};m.shape(secs);return m}
