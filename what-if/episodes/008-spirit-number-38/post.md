@@ -9,6 +9,6 @@
 
 **Tags:** #ငလွင့် #ပုဂံ #မြန်မာ့သမိုင်း #ဟာသ #ဘီလူး #ထီးလေး #3danimation
 
-Sources: https://en.wikipedia.org/wiki/Thagyamin and https://en.wikipedia.org/wiki/Shwezigon_Pagoda
+Sources: https://en.wikipedia.org/wiki/Nat_(deity) (the 37 and King Anawrahta) and https://muse.jhu.edu/article/743504 (a 2019 paper that tests the claim)
 
 Turn on the AI-generated content label. The episode has strong language, so set the audience to adults where the app offers it.
