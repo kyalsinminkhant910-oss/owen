@@ -168,6 +168,24 @@
    "tag": "joke"
   },
   {
+   "id": "h02",
+   "v": "bil",
+   "style": "deep, slow, friendly",
+   "text": "ငိုမနေနဲ့ကွာ။ ဘီလူး မုန့်ကျွေးမယ်။",
+   "en": "\"Don't cry, bro.|Ogre will buy you a snack.\"",
+   "gap": 0.3,
+   "tag": "joke"
+  },
+  {
+   "id": "n27",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "မုန့်ကို ခေါင်းက စားတယ်။ ဗိုက်က အောက်မှာ ကျန်ခဲ့တယ်။",
+   "en": "The head eats it.|The stomach is still down there.",
+   "gap": 0.4,
+   "tag": "joke"
+  },
+  {
    "id": "b01",
    "v": "pit",
    "style": "deep, sleepy, very polite",

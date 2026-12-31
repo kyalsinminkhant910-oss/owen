@@ -195,6 +195,24 @@
    "tag": "joke"
   },
   {
+   "id": "s02",
+   "v": "boy",
+   "style": "cheeky young man, giggling",
+   "text": "ဒါဆို ငါတို့က ဘာနဲ့ ပြဲနေတာလဲကွာ။",
+   "en": "\"Then what the hell are we high on?\"",
+   "gap": 0.4,
+   "tag": "joke"
+  },
+  {
+   "id": "n26",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "ဘာနဲ့မှ မဟုတ်ဘူး။ သူတို့က မူလကတည်းက ငတုံးတွေ။",
+   "en": "Nothing.|They were idiots to begin with.",
+   "gap": 0.4,
+   "tag": "joke"
+  },
+  {
    "id": "n07",
    "v": "nar",
    "style": "street comedian, fast, laughing, roasting his friends",
