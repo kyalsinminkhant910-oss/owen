@@ -35,7 +35,7 @@ const SPEC={
  gen:{sk:'#a585ea',k:2.4,h:[.66,.60,.60],jaw:.16,body:'#127a78',leg:'#3b2a6b',arm:'#127a78',hand:'#b79bf2',shoe:'#1d1530',iris:'#c2571c',w:.50},
  sol:{sk:'#c98a5a',k:2.2,h:[.60,.60,.58],jaw:.04,body:'#d9483a',leg:'#f0d9a8',arm:'#c98a5a',hand:'#c98a5a',shoe:'#c98a5a',iris:'#3a2418',w:.36},
  sol2:{sk:'#b9784a',k:2.2,h:[.60,.60,.58],jaw:.04,body:'#2f6fc0',leg:'#f0d9a8',arm:'#b9784a',hand:'#b9784a',shoe:'#b9784a',iris:'#3a2418',w:.36}};
-export function toy(kind){const S=SPEC[kind],g=G(),H=G(),B=G();const [hx,hy,hz]=S.h,sf=(x,y,o=0)=>surf(S.k,hx,hy,hz,S.jaw,x,y,o),big=S.big?1:0,hipY=big?.52:.42,shY=big?1.06:.86,headY=big?1.62:1.42;
+export function toy(kind,sober=false){const S=SPEC[kind],g=G(),H=G(),B=G();const [hx,hy,hz]=S.h,sf=(x,y,o=0)=>surf(S.k,hx,hy,hz,S.jaw,x,y,o),big=S.big?1:0,hipY=big?.52:.42,shY=big?1.06:.86,headY=big?1.62:1.42;
  H.position.y=headY;const hg=headGeo(S.k,hx,hy,hz,S.jaw);H.add(mesh(hg,S.sk));
  // body
  if(big){B.add(ball(S.body,[0,.88,0],[.56,.36,.36]),ball(S.body,[0,.62,0],[.38,.26,.30]),ball(S.body,[-.2,.93,.2],[.26,.19,.2]),ball(S.body,[.2,.93,.2],[.26,.19,.2]),ball('#1f8f7a',[0,.46,0],[.41,.2,.33]));for(let i=0;i<9;i++){const a=i/9*TAU;B.add(mesh(new THREE.ConeGeometry(.09,.18,5),'#1f8f7a',[Math.cos(a)*.33,.31,Math.sin(a)*.25],1,[Math.PI,0,0]))}}
@@ -53,7 +53,7 @@ export function toy(kind){const S=SPEC[kind],g=G(),H=G(),B=G();const [hx,hy,hz]=
  // face
  const E=[],BR=[],hearts=[];
  const ex=big?.255:.25,ey=.06,er=big?.20:.225;
-  {const red=!['king','mon','sol','sol2'].includes(kind);for(const d of[-1,1]){const e=eye(er,mat(S.sk),S.iris,red);e.position.set(d*ex,ey,sf(ex,ey,-.06));e.rotation.y=d*.28;E.push(e);H.add(e);const b=mesh(new THREE.CapsuleGeometry(big?.05:.04,er*1.25,5,10),kind==='king'||kind==='mon'?(kind==='king'?'#e9e4dc':'#2a1a18'):'#2a1620',[d*ex,ey+er*1.2,sf(ex,ey+er*1.1,.02)]);b.rotation.set(0,0,Math.PI/2);BR.push(b);H.add(b)}}
+  {const red=!sober&&!['king','mon','sol','sol2'].includes(kind);for(const d of[-1,1]){const e=eye(er,mat(S.sk),S.iris,red);e.position.set(d*ex,ey,sf(ex,ey,-.06));e.rotation.y=d*.28;E.push(e);H.add(e);const b=mesh(new THREE.CapsuleGeometry(big?.05:.04,er*1.25,5,10),kind==='king'||kind==='mon'?(kind==='king'?'#e9e4dc':'#2a1a18'):'#2a1620',[d*ex,ey+er*1.2,sf(ex,ey+er*1.1,.02)]);b.rotation.set(0,0,Math.PI/2);BR.push(b);H.add(b)}}
  for(const d of[-1,1]){const h=heart(.13);h.position.set(d*ex,ey,sf(ex,ey,.1));h.rotation.y=d*.3;h.visible=false;hearts.push(h);H.add(h)}
  // mouth
  const my=kind==='king'?-.36:-.32,mo=G(ball('#4a0f1e',[0,0,0],[1,1,.35]),ball('#ff6f86',[0,-.45,.12],[.66,.42,.28]),rbox('#fffaf0',[0,.62,.16],[1.0,.34,.25],.1)),smile=mesh(new THREE.TorusGeometry(.1,.016,8,20,Math.PI),'#2a1016',[0,my+.05,sf(0,my,.0)],1,[-.1,0,Math.PI]);mo.position.set(0,my,sf(0,my,-.02));H.add(mo,smile);
