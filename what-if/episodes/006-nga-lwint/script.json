@@ -1,0 +1,135 @@
+{
+ "id": "006-nga-lwint",
+ "title": "အုပ်စုထဲက အပြဲဆုံးကောင် ငလွင့်",
+ "title_en": "Meet Nga Lwint, the Drifter",
+ "lead": 0.2,
+ "studio": "3d",
+ "lines": [
+  {
+   "id": "n01",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "ဒီကောင်က အုပ်စုထဲမှာ အပြဲဆုံးပဲ။ ခေါင်းတောင် ကိုယ်နဲ့ မကပ်တော့ဘူး။",
+   "en": "He is the most geeked one of all.|His head isn't even attached anymore.",
+   "gap": 0.15,
+   "tag": "joke"
+  },
+  {
+   "id": "n02",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "သူ့နာမည်က ငလွင့်။ ခေါင်းက မိုးပေါ်မှာ၊ ကိုယ်က မြေကြီးပေါ်မှာ။",
+   "en": "His name is Nga Lwint, \"the Drifter\".|Head in the sky, body on the ground.",
+   "gap": 0.3,
+   "tag": "joke"
+  },
+  {
+   "id": "s01",
+   "v": "boy",
+   "style": "cheeky young man, giggling",
+   "text": "ငလွင့်၊ ထမင်းစားပြီးပြီလား။",
+   "en": "\"Nga Lwint, did you eat yet?\"",
+   "gap": 0.9,
+   "tag": "joke"
+  },
+  {
+   "id": "n03",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "မေးခွန်းမေးရင် သုံးရက်နေမှ ဖြေတယ်။",
+   "en": "Ask him something, he answers three days later.",
+   "gap": 0.3,
+   "tag": "joke"
+  },
+  {
+   "id": "l01",
+   "v": "lw",
+   "style": "extremely sleepy, dreamy, very slow, whispering",
+   "text": "ဟုတ်တယ်။ မနေ့က အင်္ဂါနေ့။",
+   "en": "\"Yes.|Yesterday was Tuesday.\"",
+   "gap": 0.4,
+   "tag": "joke"
+  },
+  {
+   "id": "n04",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "မျက်လုံးက သုံးလုံး၊ သုံးလုံးလုံး အိပ်နေတယ်။ စောက်ရမ်း အလကားပဲ။",
+   "en": "Three eyes, and all three are asleep.|F***ing useless.",
+   "gap": 0.3,
+   "tag": "joke"
+  },
+  {
+   "id": "v01",
+   "v": "king",
+   "style": "pompous old general, very drunk, slow, dramatic, shouting",
+   "text": "ဟေ့ကောင်၊ ငါ့ကို အလေးပြုစမ်း။",
+   "en": "\"You there! SALUTE me!\"",
+   "gap": 0.3,
+   "tag": "joke"
+  },
+  {
+   "id": "n05",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "ကိုယ်က အလေးပြုတယ်။ ခေါင်းကတော့ လေနဲ့ ပါသွားပြီ။",
+   "en": "The body salutes.|The head just blew away.",
+   "gap": 0.35,
+   "tag": "joke"
+  },
+  {
+   "id": "h01",
+   "v": "bil",
+   "style": "deep, slow, friendly",
+   "text": "ဘီလူး ကြိုးဆွဲထားမယ်။",
+   "en": "\"Ogre hold the string.\"",
+   "gap": 0.3,
+   "tag": "joke"
+  },
+  {
+   "id": "n06",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "လခွမ်း၊ ဘီလူးပါ မိုးပေါ် ပါသွားပြီ။",
+   "en": "Holy sh*t, now the Ogre is flying too.",
+   "gap": 0.5,
+   "tag": "joke"
+  },
+  {
+   "id": "b01",
+   "v": "pit",
+   "style": "deep, sleepy, very polite",
+   "text": "ကိုယ်လုံးကတော့ လက်ဖက်ရည်ဆိုင် ရောက်နေပါတယ်။",
+   "en": "\"The body is at the tea shop, sir.\"",
+   "gap": 0.35,
+   "tag": "joke"
+  },
+  {
+   "id": "n07",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "ခေါင်းပြန်ရောက်လာတော့၊ ဇောက်ထိုးကြီး တပ်ထားတယ်။",
+   "en": "The head comes back. They put it on upside down.",
+   "gap": 0.5,
+   "tag": "joke"
+  },
+  {
+   "id": "l02",
+   "v": "lw",
+   "style": "extremely sleepy, dreamy, very slow, whispering",
+   "text": "စားပြီးပြီ။",
+   "en": "\"I already ate.\"",
+   "gap": 0.8,
+   "tag": "joke"
+  },
+  {
+   "id": "n08",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "ငလွင့်ကို ဘယ်ခေတ် လွှတ်ရမလဲ။ ကော့မန့်မှာ ပြောခဲ့။",
+   "en": "Which era should we send him to?|Tell us in the comments.",
+   "gap": 0.9,
+   "tag": "ask"
+  }
+ ]
+}
