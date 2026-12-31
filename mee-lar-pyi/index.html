@@ -25,10 +25,12 @@ button:hover{background:#6d4182}#play{background:var(--red);min-width:112px}#pla
 :focus-visible{outline:4px solid #fff;outline-offset:2px;box-shadow:0 0 0 8px var(--ink)}
 #seek{flex:1 1 170px;height:46px;accent-color:var(--sun)}#time{font-variant-numeric:tabular-nums;font-size:15px}
 h2{font-size:32px;line-height:1.25;margin:0 0 18px}
-#eps{list-style:none;margin:0;padding:26px 0 42px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:18px}
-#eps button{display:block;width:100%;height:100%;text-align:start;padding:0 0 12px;border-radius:20px;overflow:hidden;background:var(--cream);color:var(--ink);line-height:1.35}
+#eps{list-style:none;margin:0;padding:26px 0 42px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}#eps li{grid-column:span 2}#eps li:nth-child(-n+2){grid-column:span 3}
+@media(min-width:900px){#eps{grid-template-columns:repeat(5,minmax(0,1fr))}#eps li,#eps li:nth-child(-n+2){grid-column:auto}}
+@media(max-width:560px){#eps li,#eps li:nth-child(-n+2){grid-column:span 3}#eps li:last-child{grid-column:span 6}}
+#eps button{display:flex;flex-direction:column;justify-content:flex-start;width:100%;height:100%;text-align:start;padding:0 0 12px;border-radius:20px;overflow:hidden;background:var(--cream);color:var(--ink);line-height:1.35}
 #eps button:hover{background:#fff}#eps button[aria-current=true]{background:var(--red);color:#fff}
-#eps img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+#eps img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
 #eps b{display:block;font:800 19px/1.8 "Noto Sans Myanmar","Myanmar Text",Padauk,sans-serif;padding:6px 14px 0}#eps span{display:block;padding:0 14px}
 #cast{background:var(--sea);color:#fff;padding-block:38px 46px}
 #cast ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:26px 20px}
@@ -45,7 +47,7 @@ a{color:#a31f3a}footer{background:var(--ink);color:#fff;padding-block:20px}foote
 <ul id="eps" aria-label="Episodes"></ul></div>
 <section id="cast"><div class="w"><h2>အပြစ်တင်သူများ The blamers</h2><ul id="cl"></ul></div></section>
 <section id="src"><div class="w"><h2>What each episode is laughing at</h2><dl>
-<dt>The fuel queue</dt><dd>Fuel has been sold by QR code quota since March 2026. The odd/even driving rule ended in September, but odd/even refuelling stayed. <a href="https://www.irrawaddy.com/news/burma/myanmar-fuel-prices-surge-as-digital-rationing-triggers-chaos.html">The Irrawaddy</a>, <a href="https://www.nmg-news.net/2026/04/09/35602">NMG</a></dd>
+<dt>The fuel queue</dt><dd>Fuel has been sold by QR code quota since March 2026. The odd/even driving rule ended in September, but odd/even refuelling stayed. <a href="https://www.irrawaddy.com/news/burma/myanmar-fuel-prices-surge-as-digital-rationing-triggers-chaos.html">The Irrawaddy</a>, <a href="https://voiceofmyanmarnews.com/news/2026/09/10/%E1%80%9C%E1%80%99%E1%80%BA%E1%80%B8%E1%80%95%E1%80%B1%E1%80%AB%E1%80%BA%E1%80%9E%E1%80%BD%E1%80%AC%E1%80%B8-%E1%80%85%E1%80%AF%E1%80%B6-%E1%80%99-%E1%80%85%E1%80%94%E1%80%85%E1%80%BA/">Voice of Myanmar</a></dd>
 <dt>Where is the bus?</dt><dd>A gas pipeline fault in December 2026 left about 3,200 of Yangon's 5,311 registered buses running each day. <a href="https://english.dvb.no/cng-shortage-disrupts-yangon-bus-service-after-gas-pipeline-fault/">DVB</a></dd>
 <dt>Whiter in three days</dt><dd>In October 2026 Thai police seized counterfeit skin creams of brands popular in Myanmar, sold cheaply online. <a href="https://www.thestar.com.my/aseanplus/aseanplus-news/2026/10/14/thai-police-seize-counterfeit-cosmetics-popular-in-myanmar">The Star</a></dd>
 <dt>Whose son is A.I.?</dt><dd>AI-made videos of Myanmar have fooled huge audiences on Facebook, including fake footage after the 2025 earthquake. <a href="https://www.aap.com.au/factcheck/ai-generated-videos-go-viral-after-deadly-myanmar-earthquake/">AAP FactCheck</a></dd>
@@ -62,7 +64,7 @@ document.querySelectorAll('#cl defs').forEach((d,i)=>{if(!i)d.innerHTML=Toon.def
 Toon.mount($('stage'));
 $('eps').innerHTML=EPS.map((e,i)=>`<li><button data-i="${i}"><img src="thumbs/${e.id}.jpg" alt="" width="480" height="270"><b>${e.my}</b><span>${e.en}</span></button></li>`).join('');
 const mm=s=>(s/60|0)+':'+String(s%60|0).padStart(2,'0');
-function draw(){const e=EPS[ep],t=want||au.currentTime||0,r=Toon.render(e,Math.min(t||1.6,e.dur-.05)),k=ep+'/'+(r.intro?'a':r.outro?'z':r.i);
+function draw(){const e=EPS[ep],t=want||au.currentTime||0,r=Toon.render(e,Math.min(t||1.3,e.dur-.05)),k=ep+'/'+(r.intro?'a':r.outro?'z':r.i);
  if(k!==shown){shown=k;const c=r.intro||r.outro;$('who').textContent=c?'':K[r.L.w].name+' '+K[r.L.w].en;$('who').style.color=c?'':K[r.L.w].cap;$('my').textContent=c?(r.intro?e.my:'ပြီးပါပြီ'):r.L.my;$('en').textContent=c?(r.intro?e.en:'The end'):r.L.en}
  if(document.activeElement!==$('seek')||!au.paused)$('seek').value=t;$('time').textContent=mm(t)+' / '+mm(e.dur)}
 let raf=0;function loop(){draw();raf=au.paused?0:requestAnimationFrame(loop)}

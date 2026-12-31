@@ -1,0 +1,5 @@
+// Render episode thumbnails into thumbs/. usage: node thumbs.js
+const {chromium}=require('playwright'),path=require('path'),R=path.join(__dirname,'..');(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:480,height:270},deviceScaleFactor:1.5});
+await p.setContent('<!DOCTYPE html><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@800&display=block"><style>body{margin:0}svg{display:block;width:480px;height:270px}</style><svg id="s"></svg>');
+for(const f of ['art.js','episodes.js'])await p.addScriptTag({path:R+'/'+f});
+for(const [id,i] of [['fuel',5],['bus',8],['cream',6],['ai',3],['duck',7]]){await p.evaluate(async([id,i])=>{const E=EPS.find(e=>e.id===id);if(!Toon.on){Toon.mount(document.getElementById('s'));Toon.on=1}const L=E.lines[i];const at=L.e.split('').findIndex((c,n)=>n>10&&c>5);Toon.render(E,L.s+at/25);await document.fonts.ready;await new Promise(r=>setTimeout(r,500))},[id,i]);await p.screenshot({path:`${R}/thumbs/${id}.jpg`,type:'jpeg',quality:86})}await b.close()})()

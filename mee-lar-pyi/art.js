@@ -151,7 +151,7 @@ function fx(f,t){let o='';for(const q of (f||'').split(' ')){
  if(q==='pump')o+=rr(560,60,340,100,24,'#fff',O('#e8463c',6))+tx(730,126,42,'#e8463c','စုံဂဏန်းသာ');
 }return o}
 /* ---------- player ---------- */
-let svg,key='',refs=[],bgG,fxG,camG,ov;
+let svg,dl=0,key='',refs=[],bgG,fxG,camG,ov;
 function mount(s){svg=s;svg.setAttribute('viewBox','0 0 1280 720');svg.setAttribute('preserveAspectRatio','xMidYMid slice');key=''}
 const ease=x=>{x=Math.max(0,Math.min(1,x));return 1-(1-x)**3},back=x=>{x=Math.max(0,Math.min(1,x));const c=1.7;return 1+(c+1)*(x-1)**3+c*(x-1)**2};
 const envAt=(L,t)=>{const x=(t-L.s)*25,i=Math.floor(x),e=L.e;if(x<0||i>=e.length)return 0;const a=+e[i]/9,b=+(e[i+1]||0)/9;return a+(b-a)*(x-i)};
@@ -161,9 +161,9 @@ function render(ep,t){const intro=t<ep.lines[0].s-.18,outro=t>ep.end,i=lineAt(ep
  const k2=k+L.w;if(k2!==key){key=k2;const cast=st.cast.map(c=>`<g transform="translate(${c[1]} ${c[2]}) scale(${c[3]})">${build(c[0],c[4]||{})}</g>`).join('');const B=bg[st.bg]();const fr=st.front==='truck'?truck():'';fx(st.fx,0);
   const dim=st.dark?rr(-200,-200,1680,1100,0,'#1a0a40','opacity=".55"'):'';const vg=G('#ffffff00','#2a0a40aa','g','#2a0a4000');
   svg.innerHTML=`<defs></defs><g data-r="cam"><g>${B}</g>${dim}<g data-r="fxb"></g><g data-r="cast">${cast}</g>${fr}<g data-r="fx"></g></g><g data-r="dust"></g><rect x="-300" y="-300" width="1880" height="1320" fill="${vg}" opacity=".75"/><g data-r="card"></g>`;
-  svg.querySelector('defs').innerHTML=defs;refs=[...svg.querySelectorAll('[data-r=cast] [data-id]')]}
+  dl=0;refs=[...svg.querySelectorAll('[data-r=cast] [data-id]')]}
  const q=r=>svg.querySelector(`[data-r=${r}]`),lt0=t-L.s+.18,bgFx=/cat|dragon|garbage|nums|zero/.test(st.fx||'');
- const F=fx(st.fx,lt0);q(bgFx?'fxb':'fx').innerHTML=F;if(svg.querySelector('defs').childElementCount<n)svg.querySelector('defs').innerHTML=defs;
+ const F=fx(st.fx,lt0);q(bgFx?'fxb':'fx').innerHTML=F;
  const on=!intro&&!outro&&t<L.s+L.d,si=st.cast.findIndex(c=>c[0]===L.w),sx=si<0?640:st.cast[si][1];
  st.cast.forEach((c,j)=>{const me=j===si,o=c[4]||{},a=me&&on?envAt(L,t):0;let pd=1;if(me&&L.p){const oth=st.cast.filter(z=>z!==c);const m=oth.length?oth.reduce((x,z)=>x+z[1],0)/oth.length:0;pd=m>c[1]?1:-1;}
   pose(refs[j],c[0],t,a,{...o,talk:me&&on,point:me&&L.p&&!intro,pd,ease:ease(lt0/.35),look:me?(L.p?pd:0):Math.max(-1,Math.min(1,(sx-c[1])/260))})});
@@ -173,6 +173,6 @@ function render(ep,t){const intro=t<ep.lines[0].s-.18,outro=t>ep.end,i=lineAt(ep
  q('dust').innerHTML=[...Array(12)].map((_,j)=>{const y=(760-((t*(14+j%5*6)+j*163)%820)),x=(j*197+Math.sin(t*.6+j)*40)%1280;return el(x.toFixed(0),y.toFixed(0),2+j%3,2+j%3,'#fff6c0',`opacity="${(.3+.3*Math.sin(t*2+j)).toFixed(2)}"`)}).join('');
  let card='';if(intro||outro){const a=outro?back((t-ep.end)/.5):back(Math.min(1,.55+t/.9)),out=intro?ease((t-(ep.lines[0].s-.5))/.3):0;const g=G('#ff8a5a','#d8286a','d'),big=outro?'ဘယ်သူ့အပြစ်လဲ?':ep.my,sm=outro?'Whose fault is it?':ep.en;
   card=`<rect x="-300" y="-300" width="1880" height="1320" fill="#2a0a40" opacity="${(.45*(1-out)).toFixed(2)}"/><g transform="translate(640 ${360-out*620}) scale(${a.toFixed(3)}) rotate(-2)">${p('M-470-120C-300-160 300-160 470-120C500-60 500 80 470 130C300 166-300 166-470 130C-500 80-500-60-470-120Z',g,'stroke="#fff3c8" stroke-width="10"')}${star5(-440,-130,44)}${star5(450,120,54)}${star5(400,-150,26)}${tx(0,-62,34,'#ffe9a0','မီးလာပြီ!')}${tx(0,42,big.length>14?66:80,'#fff',big)}${tx(0,112,34,'#ffe9a0',sm)}</g>`}
- q('card').innerHTML=card;return{i,L,intro,outro}}
+ q('card').innerHTML=card;if(dl!==defs.length){dl=defs.length;svg.querySelector('defs').innerHTML=defs}return{i,L,intro,outro}}
 function portrait(id){const s=`<g transform="translate(150 158) scale(.98)">${build(id)}</g>`;return{html:s,flush:()=>defs}}
 return{mount,render,C,build,pose,G,get defs(){return defs},bg,lineAt}})();
