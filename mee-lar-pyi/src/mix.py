@@ -37,9 +37,12 @@ ROOT={'power':46.2,'scam':43.7,'price':41.2,'debt':49};BPM={'power':126,'scam':9
 for e in json.load(open(D+'/script.json')):
     t=.35;L=[];vo=[];quiet=[]
     for l in e['lines']:
-        g=l.get('gap',.26);m=dict(l);m.pop('st',None);m.pop('gap',None)
+        g=l.get('gap',.26);m=dict(l);m.pop('st',None);m.pop('gap',None);m.pop('pitch',None)
         if l['w']:
-            x,sr=sf.read(f"{W}/{e['id']}-{l['k']}.wav");assert sr==SR;x=trim(x);r=np.sqrt((x[np.abs(x)>.02]**2).mean());x=np.tanh(x/r*.16)
+            x,sr=sf.read(f"{W}/{e['id']}-{l['k']}.wav");assert sr==SR
+            if l.get('pitch'):
+                with tempfile.TemporaryDirectory() as q:sf.write(q+'/a.wav',x,SR);subprocess.run(['ffmpeg','-y','-loglevel','error','-i',q+'/a.wav','-af',f"rubberband=pitch={l['pitch']}",'-ar',str(SR),q+'/b.wav'],check=True);x,_=sf.read(q+'/b.wav')
+            x=trim(x);r=np.sqrt((x[np.abs(x)>.02]**2).mean());x=np.tanh(x/r*.16)
             d=len(x)/SR;h=SR//25;en=np.array([np.sqrt((x[j:j+h]**2).mean()) for j in range(0,len(x),h)]);en=np.clip((en/np.percentile(en,92))**.8,0,1);en[en<.13]=0
             m.update(s=round(t,3),d=round(d,3),e=''.join(str(int(v*9)) for v in en));vo.append((t,x))
             if l.get('bleep'):m['b']=[round(t+d-.03,3),.62];d+=.6

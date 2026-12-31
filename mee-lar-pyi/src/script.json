@@ -799,7 +799,7 @@
 {
 "k": 4,
 "w": "dad",
-"my": "ဘယ်တုန်းကလဲ။",
+"my": "အဲဒါ ဘယ်တုန်းကလဲ။",
 "en": "When was that?",
 "st": "low, tough, dead serious, slow threatening pauses",
 "stage": {
@@ -841,7 +841,8 @@
 ],
 "z": 1.8
 },
-"gap": 0.7
+"gap": 0.7,
+"pitch": 1.5
 },
 {
 "k": 7,
@@ -861,7 +862,7 @@
 {
 "k": 8,
 "w": "dad",
-"my": "မင်းက ဘယ်သူလဲ။",
+"my": "မင်းက ဘယ်သူလဲ ဟေ့ကောင်။",
 "en": "Who are you?",
 "st": "low, tough, dead serious, slow threatening pauses",
 "stage": {
@@ -925,8 +926,8 @@
 {
 "k": 12,
 "w": "dad",
-"my": "ငါ အိုးပါ။",
-"en": "I'm a pot.",
+"my": "ကျွန်တော်က အိုးပါခင်ဗျ။",
+"en": "I am a pot, ma'am.",
 "st": "low, tough, dead serious, slow threatening pauses",
 "stage": {
 "bg": "home",
