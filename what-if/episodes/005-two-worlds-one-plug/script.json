@@ -1,0 +1,171 @@
+{
+ "id": "005-two-worlds-one-plug",
+ "title": "ပလပ်မှားထိုးလို့ ကမ္ဘာနှစ်ခု ဝင်တိုက်တဲ့အခါ",
+ "title_en": "Two Worlds, One Plug",
+ "lead": 0.2,
+ "studio": "3d",
+ "lines": [
+  {
+   "id": "n01",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "ဒီငတုံး ပလပ်မှားထိုးလိုက်တာ၊ ကမ္ဘာနှစ်ခု ဝင်တိုက်တော့မယ်။",
+   "en": "This idiot used the wrong plug. Now two worlds will crash.",
+   "gap": 0.1,
+   "tag": "joke"
+  },
+  {
+   "id": "v01",
+   "v": "king",
+   "style": "pompous old general, very drunk, slow, dramatic",
+   "text": "ငါ ဖုန်းအားသွင်းတာပဲကွ။",
+   "en": "\"I was just charging my phone!\"",
+   "gap": 0.25,
+   "tag": "joke"
+  },
+  {
+   "id": "n02",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "မိုးပေါ်မှာ အိမ်တစ်လုံး ဇောက်ထိုးကြီး ကျလာနေပြီ။",
+   "en": "A whole house is falling out of the sky, upside down.",
+   "gap": 0.3,
+   "tag": "joke"
+  },
+  {
+   "id": "s01",
+   "v": "boy",
+   "style": "cheeky young man, giggling",
+   "text": "လခွမ်း၊ အဲဒါ ငါတို့အိမ်ကြီးပဲ။",
+   "en": "\"Holy sh*t, that's OUR house!\"",
+   "gap": 0.25,
+   "tag": "joke"
+  },
+  {
+   "id": "n03",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "ဟိုဘက်ကမ္ဘာက မင်းတို့နဲ့ ရုပ်တူတယ်။ ဒါပေမဲ့ သူတို့က လုံးဝ မပြဲဘူး။",
+   "en": "They look just like you.|But they are completely sober.",
+   "gap": 0.3,
+   "tag": "joke"
+  },
+  {
+   "id": "b01",
+   "v": "pit",
+   "style": "deep, clear, very polite, wide awake",
+   "text": "မင်္ဂလာပါ ခင်ဗျာ။ ကျွန်တော်တို့ မနက်လေးနာရီ ထပါတယ်။",
+   "en": "\"Good morning, sir.|We wake up at 4 a.m.\"",
+   "gap": 0.3,
+   "tag": "joke"
+  },
+  {
+   "id": "s02",
+   "v": "boy",
+   "style": "cheeky young man, giggling, disgusted",
+   "text": "အိုး၊ စောက်ရမ်း ကြောက်ဖို့ကောင်းတယ်။",
+   "en": "\"Ew, that's f***ing terrifying.\"",
+   "gap": 0.3,
+   "tag": "joke"
+  },
+  {
+   "id": "h01",
+   "v": "bil",
+   "style": "deep, slow, sad",
+   "text": "သူက အသီးအရွက်ပဲ စားတယ်တဲ့။ ဘီလူး ငိုချင်တယ်။",
+   "en": "\"He only eats vegetables.|Ogre want to cry.\"",
+   "gap": 0.35,
+   "tag": "joke"
+  },
+  {
+   "id": "n04",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "ဟိုဘက်က ဗိုလ်ချုပ်မီတာကတော့ မီတာခ မှန်မှန်ဆောင်တယ်။ ဒီကောင် မျက်နှာပူပြီး သေချင်သွားတယ်။",
+   "en": "Their General Meter pays his bills on time.|Ours wants to die of shame.",
+   "gap": 0.35,
+   "tag": "joke"
+  },
+  {
+   "id": "v02",
+   "v": "king",
+   "style": "pompous old general, very drunk, slow, dramatic, shouting",
+   "text": "ဒီကမ္ဘာကို ငါ အရင်သိမ်းထားတာကွ။ မင်းတို့ ပြောင်း။",
+   "en": "\"I took over this world FIRST!|YOU move!\"",
+   "gap": 0.3,
+   "tag": "joke"
+  },
+  {
+   "id": "n05",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "အိမ်ပြောင်းရမှာ ပျင်းလို့၊ ကမ္ဘာပျက်ခံမယ်တဲ့။ စောက်ပျင်းတွေ။",
+   "en": "Too lazy to move house, so let the world end.|Lazy bast*rds.",
+   "gap": 0.35,
+   "tag": "joke"
+  },
+  {
+   "id": "n06",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "တကယ့်သမိုင်းမှာ မင်းတုန်းမင်းက အမရပူရ နန်းတော်ကို ဖြုတ်ပြီး၊ မန္တလေးကို သယ်သွားခဲ့တာ။",
+   "en": "Real history: King Mindon took his palace apart and moved it.",
+   "gap": 0.35,
+   "tag": "rec"
+  },
+  {
+   "id": "s03",
+   "v": "boy",
+   "style": "cheeky young man, giggling, online seller",
+   "text": "ကမ္ဘာပျက်ခါနီး လျှော့ဈေးနော် အစ်မတို့။ မနက်ဖြန် မရှိတော့ဘူး။",
+   "en": "\"End-of-the-world sale, sisters!|There is no tomorrow!\"",
+   "gap": 0.3,
+   "tag": "joke"
+  },
+  {
+   "id": "n07",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "နှစ်စက္ကန့်ပဲ ကျန်တော့တယ်။ အားလုံး အော်နေကြပြီ။",
+   "en": "Two seconds left.|Everybody is screaming.",
+   "gap": 0.35,
+   "tag": "joke"
+  },
+  {
+   "id": "n08",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "ကြက်က လမ်းလျှောက်လာပြီး၊ ပလပ်ကို ဖြုတ်လိုက်တယ်။",
+   "en": "The chicken walks over and pulls the plug.",
+   "gap": 0.9,
+   "tag": "joke"
+  },
+  {
+   "id": "b02",
+   "v": "pit",
+   "style": "deep, sleepy, very polite",
+   "text": "ဗိုလ်ချုပ်အသစ်က တကယ်တော်တယ်။",
+   "en": "\"The new general really is good.\"",
+   "gap": 0.4,
+   "tag": "joke"
+  },
+  {
+   "id": "n09",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "ဒါပေမဲ့ ဟိုဘက်က ဘီလူး ကျန်ခဲ့တယ်။ ရေခဲသေတ္တာထဲ ဟင်းရွက်တွေချည်းပဲ။ စောက်ဒုက္ခ။",
+   "en": "But the other Ogre got left behind.|The fridge is all vegetables.|F***ing disaster.",
+   "gap": 0.6,
+   "tag": "joke"
+  },
+  {
+   "id": "n10",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "မင်းရဲ့ မပြဲတဲ့ကောင်နဲ့ တွေ့ရင် ဘာပြောမလဲ။ ကော့မန့်မှာ ရေးခဲ့။",
+   "en": "What would you say to the sober you?|Tell us in the comments.",
+   "gap": 0.9,
+   "tag": "ask"
+  }
+ ]
+}
