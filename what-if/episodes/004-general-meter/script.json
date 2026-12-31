@@ -1,0 +1,207 @@
+{
+ "id": "004-general-meter",
+ "title": "စောက်ရမ်းပြဲနေတုန်း ဗိုလ်ချုပ်မီတာ အိမ်လာသိမ်းတဲ့အခါ",
+ "title_en": "General Meter Takes the Wrong House",
+ "lead": 0.2,
+ "studio": "3d",
+ "lines": [
+  {
+   "id": "n01",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "ဒီကောင် စောက်ရမ်းပြဲပြီး အိမ်မှားသိမ်းတာ၊ ကြည့်ထား။",
+   "en": "This dude got so f***ing geeked he invaded the wrong house. Watch.",
+   "gap": 0.1,
+   "tag": "joke"
+  },
+  {
+   "id": "v01",
+   "v": "king",
+   "style": "pompous old general, very drunk, slow, dramatic",
+   "text": "ဒီအိမ်ကို ငါ သိမ်းလိုက်ပြီ။",
+   "en": "\"I am taking over this house!\"",
+   "gap": 0.25,
+   "tag": "joke"
+  },
+  {
+   "id": "n02",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "စောက်ရူး၊ အဲဒါ ကြက်ခြံ။",
+   "en": "Dumbass. That's a chicken coop.",
+   "gap": 0.3,
+   "tag": "joke"
+  },
+  {
+   "id": "n03",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "သူ့နာမည်က ဗိုလ်ချုပ်မီတာ။ ဗိုက်ကပူ၊ ဦးနှောက်က မီးပျက်နေတာ။",
+   "en": "His name is General Meter.|Big belly. Brain has a power cut.",
+   "gap": 0.3,
+   "tag": "joke"
+  },
+  {
+   "id": "s01",
+   "v": "boy",
+   "style": "cheeky young man, giggling",
+   "text": "လခွမ်း၊ ဘယ်က ငပြဲကြီးလဲဟ။",
+   "en": "\"Holy sh*t, who's this geeked old fart?\"",
+   "gap": 0.25,
+   "tag": "joke"
+  },
+  {
+   "id": "b01",
+   "v": "pit",
+   "style": "deep, sleepy, very polite",
+   "text": "ဒီတံဆိပ်တွေက ဘာအတွက်လဲ ဘုရား။",
+   "en": "\"What are all those medals for, sir?\"",
+   "gap": 0.25,
+   "tag": "joke"
+  },
+  {
+   "id": "v02",
+   "v": "king",
+   "style": "pompous old general, very drunk, slow, dramatic",
+   "text": "ငါ့ဘာသာငါ ပေးထားတာကွ။",
+   "en": "\"I gave them to MYSELF!\"",
+   "gap": 0.3,
+   "tag": "joke"
+  },
+  {
+   "id": "n04",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "တံဆိပ်တွေ လေးလွန်းလို့ မတ်တတ်တောင် မရပ်နိုင်ဘူး။ ဘိုင်းခနဲ လဲရော။",
+   "en": "So many medals he can't even stand up.|BAM. Down he goes.",
+   "gap": 0.3,
+   "tag": "joke"
+  },
+  {
+   "id": "v03",
+   "v": "king",
+   "style": "pompous old general, very drunk, slow, dramatic, angry",
+   "text": "မီတာခ ပေး။ မပေးရင် အကုန်ဖမ်းမယ်။",
+   "en": "\"Pay your electric bill!|Or I arrest EVERYBODY!\"",
+   "gap": 0.6,
+   "tag": "joke"
+  },
+  {
+   "id": "s02",
+   "v": "boy",
+   "style": "cheeky young man, giggling",
+   "text": "မီးမှ မလာတာ၊ ဘာကို ပေးရမှာလဲ ဘကြီးရ။",
+   "en": "\"There's no power, grandpa. Pay for WHAT?\"",
+   "gap": 0.25,
+   "tag": "joke"
+  },
+  {
+   "id": "v04",
+   "v": "king",
+   "style": "pompous old general, very drunk, slow, dramatic, proud",
+   "text": "ငါ့ကြောင့် တိုင်းပြည် လင်းနေတာကွ။",
+   "en": "\"This whole country shines because of ME!\"",
+   "gap": 0.3,
+   "tag": "joke"
+  },
+  {
+   "id": "n05",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "ဖြောက်။ မီးပျက်သွားပြီ။ အရှက်ကို မရှိဘူး။",
+   "en": "Click.|Blackout.|Zero shame.",
+   "gap": 0.35,
+   "tag": "joke"
+  },
+  {
+   "id": "h01",
+   "v": "bil",
+   "style": "deep, slow, friendly",
+   "text": "ဘီလူး ဗိုက်ဆာတယ်။ ဒီဗိုက်ကြီး စားလို့ရလား။",
+   "en": "\"Ogre hungry.|Can I eat this big belly?\"",
+   "gap": 0.4,
+   "tag": "joke"
+  },
+  {
+   "id": "n06",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "ဗိုလ်ချုပ်ကြီး ချေးထွက်မတတ် ကြောက်ပြီး၊ ရေခဲသေတ္တာထဲ ဝင်ပုန်းတယ်။",
+   "en": "The General nearly sh*ts himself and hides in the fridge.",
+   "gap": 0.4,
+   "tag": "joke"
+  },
+  {
+   "id": "n07",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "ဘာမှန်းမသိ အင်းဝခေတ် စစ်မြေပြင်ထဲ အကုန်ပြုတ်ကျရော။",
+   "en": "Somehow they all fall out onto a battlefield in the age of Ava.",
+   "gap": 0.4,
+   "tag": "joke"
+  },
+  {
+   "id": "v05",
+   "v": "king",
+   "style": "pompous old general, very drunk, slow, dramatic, confident",
+   "text": "ဒီစစ်ကို ငါ တစ်ရက်နဲ့ ပြီးအောင်လုပ်ပြမယ်။",
+   "en": "\"I'll finish this war in ONE DAY!\"",
+   "gap": 0.3,
+   "tag": "joke"
+  },
+  {
+   "id": "n08",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "တကယ့်သမိုင်းမှာ အင်းဝနဲ့ ဟံသာဝတီ စစ်က၊ အနှစ်လေးဆယ်လောက် ကြာခဲ့တာ။",
+   "en": "In real history, the war between Ava and Hanthawaddy dragged on for about forty years.",
+   "gap": 0.4,
+   "tag": "rec"
+  },
+  {
+   "id": "n09",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "တစ်မိနစ်လည်း ကြာရော၊ ဗိုလ်ချုပ်ကြီး ဖိနပ်တောင် မပါဘဲ လစ်ပြီ။",
+   "en": "One minute later the General bails without his shoes.",
+   "gap": 0.35,
+   "tag": "joke"
+  },
+  {
+   "id": "s03",
+   "v": "boy",
+   "style": "cheeky young man, giggling, online seller",
+   "text": "ဗိုလ်ချုပ်ဖိနပ် တစ်ပတ်ရစ်နော် အစ်မတို့။ နံတော့ စောက်ရမ်းနံတယ်။",
+   "en": "\"Second-hand general shoes, sisters!|They do f***ing stink though!\"",
+   "gap": 0.3,
+   "tag": "joke"
+  },
+  {
+   "id": "n10",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "အိမ်ပြန်ရောက်တော့ ဆိုဖာပေါ်မှာ ကြက်တစ်ကောင်၊ တံဆိပ်တွေ အပြည့်နဲ့။",
+   "en": "Back home there's a chicken on the sofa wearing all the medals.",
+   "gap": 0.4,
+   "tag": "joke"
+  },
+  {
+   "id": "b02",
+   "v": "pit",
+   "style": "deep, sleepy, very polite",
+   "text": "ဗိုလ်ချုပ်အသစ်က ပိုတော်တယ်။",
+   "en": "\"The new general is better.\"",
+   "gap": 0.4,
+   "tag": "joke"
+  },
+  {
+   "id": "n11",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "ဘယ်ငပြဲကို ထပ်ခေါ်ရမလဲ။ ကော့မန့်မှာ ပြောခဲ့။",
+   "en": "Which geeked idiot do we invite next?|Tell us in the comments.",
+   "gap": 0.9,
+   "tag": "ask"
+  }
+ ]
+}
