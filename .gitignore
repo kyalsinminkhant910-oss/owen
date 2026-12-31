@@ -2,3 +2,5 @@ node_modules
 dist
 .DS_Store
 *.local
+videos/*.mp4
+videos/*.zip
