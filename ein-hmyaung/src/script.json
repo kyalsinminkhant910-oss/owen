@@ -85,7 +85,19 @@
    "my": "မီးပွိုင့်မှာ ပိတ်နေတယ်! တီ! တီ! တီ!",
    "en": "Stuck at a red light! BEEP! BEEP! BEEP!",
    "st": "frantic, lying badly, imitating a car horn with his mouth",
-   "gap": 0.45
+   "gap": 0.45,
+   "cap": [
+    [
+     "မီးပွိုင့်မှာ ပိတ်နေတယ်!",
+     "Stuck at a red light!",
+     0
+    ],
+    [
+     "တီ! တီ! တီ!",
+     "BEEP! BEEP! BEEP!",
+     0.52
+    ]
+   ]
   },
   {
    "k": 7,
@@ -93,7 +105,19 @@
    "my": "အဲဒါ ကားမဟုတ်ဘူး။ သူ့ပါးစပ်။",
    "en": "That's not a car. That's his mouth.",
    "st": "dry, flat, unimpressed",
-   "gap": 0.45
+   "gap": 0.45,
+   "cap": [
+    [
+     "အဲဒါ ကားမဟုတ်ဘူး။",
+     "That's not a car.",
+     0
+    ],
+    [
+     "သူ့ပါးစပ်။",
+     "That's his mouth.",
+     0.6
+    ]
+   ]
   },
   {
    "k": 8,
@@ -101,7 +125,24 @@
    "my": "တစ်နာရီကြာတော့၊ ရေချိုးခန်း ရောက်တယ်။ ခရီးတစ်ဝက်ပေါ့။",
    "en": "One hour later, he reached the bathroom. Halfway there.",
    "st": "dry, like a nature documentary",
-   "gap": 0.3
+   "gap": 0.3,
+   "cap": [
+    [
+     "တစ်နာရီကြာတော့၊",
+     "One hour later,",
+     0
+    ],
+    [
+     "ရေချိုးခန်း ရောက်တယ်။",
+     "he reached the bathroom.",
+     0.33
+    ],
+    [
+     "ခရီးတစ်ဝက်ပေါ့။",
+     "Halfway there.",
+     0.7
+    ]
+   ]
   },
   {
    "k": 9,
@@ -133,7 +174,19 @@
    "my": "ဟုတ်လား။ ဒါဆို လိုကေးရှင်း ပို့။",
    "en": "Really? Then send me your location.",
    "st": "suddenly calm, cold, dangerous",
-   "gap": 0
+   "gap": 0,
+   "cap": [
+    [
+     "ဟုတ်လား။",
+     "Really?",
+     0
+    ],
+    [
+     "ဒါဆို လိုကေးရှင်း ပို့။",
+     "Then send me your location.",
+     0.33
+    ]
+   ]
   },
   {
    "k": "s1",
@@ -141,12 +194,69 @@
    "d": 2.0
   },
   {
+   "k": 21,
+   "w": "phyo",
+   "my": "ဟဲလို! ဟဲလို! လိုင်းမကောင်းဘူး! ဘာမှ မကြားရဘူး!",
+   "en": "Hello?! HELLO?! Bad line! I can't hear anything!",
+   "st": "panicking, shouting, badly pretending the phone line is broken",
+   "gap": 0.4,
+   "cap": [
+    [
+     "ဟဲလို! ဟဲလို!",
+     "Hello?! HELLO?!",
+     0
+    ],
+    [
+     "လိုင်းမကောင်းဘူး!",
+     "Bad line!",
+     0.32
+    ],
+    [
+     "ဘာမှ မကြားရဘူး!",
+     "I can't hear anything!",
+     0.62
+    ]
+   ]
+  },
+  {
+   "k": 22,
+   "w": "gek",
+   "my": "လိုင်းက ကောင်းပါတယ်။ လူက မကောင်းတာ။",
+   "en": "The line is fine. It's the person that isn't.",
+   "st": "dry, flat, deadpan",
+   "gap": 0.65,
+   "cap": [
+    [
+     "လိုင်းက ကောင်းပါတယ်။",
+     "The line is fine.",
+     0
+    ],
+    [
+     "လူက မကောင်းတာ။",
+     "The person isn't.",
+     0.55
+    ]
+   ]
+  },
+  {
    "k": 13,
    "w": "gek",
    "my": "ဒါပေမဲ့၊ သူ မသိတာ တစ်ခုရှိတယ်။",
    "en": "But there's one thing he doesn't know.",
    "st": "dry, slow, conspiratorial",
-   "gap": 0.5
+   "gap": 0.5,
+   "cap": [
+    [
+     "ဒါပေမဲ့၊",
+     "But...",
+     0
+    ],
+    [
+     "သူ မသိတာ တစ်ခုရှိတယ်။",
+     "there's one thing he doesn't know.",
+     0.3
+    ]
+   ]
   },
   {
    "k": 14,
@@ -154,7 +264,19 @@
    "my": "ကျွန်တော့်ညီမက၊ ဒီကောင်မလေးရဲ့ မျက်နှာကြက်မှာ နေတယ်။",
    "en": "My sister lives on HER ceiling.",
    "st": "dry, slow, quietly proud",
-   "gap": 0.5
+   "gap": 0.5,
+   "cap": [
+    [
+     "ကျွန်တော့်ညီမက၊",
+     "My sister",
+     0
+    ],
+    [
+     "ဒီကောင်မလေးရဲ့ မျက်နှာကြက်မှာ နေတယ်။",
+     "lives on HER ceiling.",
+     0.36
+    ]
+   ]
   },
   {
    "k": 15,
@@ -162,7 +284,19 @@
    "my": "ငါက လက်ဖက်ရည်ဆိုင်မှာ စောင့်နေတာ ကြာပြီ!",
    "en": "I've been waiting at the tea shop for AGES!",
    "st": "angry, loud, lying confidently",
-   "gap": 0.7
+   "gap": 0.7,
+   "cap": [
+    [
+     "ငါက လက်ဖက်ရည်ဆိုင်မှာ",
+     "I'm at the tea shop!",
+     0
+    ],
+    [
+     "စောင့်နေတာ ကြာပြီ!",
+     "I've been waiting for AGES!",
+     0.6
+    ]
+   ]
   },
   {
    "k": 16,
@@ -178,7 +312,19 @@
    "my": "ဒီနှစ်ယောက် ချိန်းထားတာ၊ နှစ်ထောင့်ဆယ့်ကိုး ကတည်းကပါ။",
    "en": "These two have been meeting up since 2019.",
    "st": "dry, like a nature documentary ending",
-   "gap": 0.6
+   "gap": 0.6,
+   "cap": [
+    [
+     "ဒီနှစ်ယောက် ချိန်းထားတာ၊",
+     "These two have been meeting up",
+     0
+    ],
+    [
+     "နှစ်ထောင့်ဆယ့်ကိုး ကတည်းကပါ။",
+     "since 2019.",
+     0.45
+    ]
+   ]
   },
   {
    "k": 18,
@@ -186,7 +332,19 @@
    "my": "ကိုကို၊ ဘယ်ရောက်နေပြီလဲ။",
    "en": "Brother, where are YOU?",
    "st": "suspicious, flat",
-   "gap": 0.8
+   "gap": 0.8,
+   "cap": [
+    [
+     "ကိုကို၊",
+     "Brother...",
+     0
+    ],
+    [
+     "ဘယ်ရောက်နေပြီလဲ။",
+     "where are YOU?",
+     0.36
+    ]
+   ]
   },
   {
    "k": 19,
