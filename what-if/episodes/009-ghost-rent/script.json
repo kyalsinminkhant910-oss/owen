@@ -1,44 +1,89 @@
 {
  "id": "009-ghost-rent",
- "title": "သရဲဆီက အိမ်လခတောင်းတဲ့ကောင်တွေ",
- "title_en": "The Ghost Owes Rent",
+ "title": "သရဲအိမ်ထဲက အပြဲကောင်တွေ",
+ "title_en": "Too Geeked to Be Haunted",
  "lead": 0.2,
  "studio": "3d",
  "lines": [
   {
-   "id": "n01",
+   "id": "n20",
    "v": "nar",
    "style": "street comedian, fast, laughing, roasting his friends",
-   "text": "ဒီကောင်တွေ စောက်ရမ်းပြဲပြီး၊ သရဲဆီက အိမ်လခ တောင်းနေတယ်။",
-   "en": "These idiots got so f***ing geeked,|they are charging a GHOST rent.",
-   "gap": 0.25,
-   "tag": "joke"
-  },
-  {
-   "id": "n02",
-   "v": "nar",
-   "style": "street comedian, fast, laughing, roasting his friends",
-   "text": "အိမ်လခက တစ်လ ငါးရာပဲ။ ဘာလို့ စျေးပေါလဲ၊ ဘယ်သူမှ မမေးဘူး။",
-   "en": "Rent is 500 a month.|Nobody asks why it is so cheap.",
+   "text": "ဒီကောင်တွေ စောက်ရမ်းပြဲနေတာ၊ အိမ်ထဲမှာ သရဲရှိတာတောင် မသိဘူး။",
+   "en": "These idiots are so f***ing geeked,|they did not notice the GHOST.",
    "gap": 0.3,
    "tag": "joke"
   },
   {
-   "id": "n03",
+   "id": "s20",
+   "v": "boy",
+   "style": "cheeky young man, giggling",
+   "text": "တစ်၊ နှစ်၊ သုံး၊ လေး။ ဟင်၊ ငါတို့က သုံးယောက်လေ။",
+   "en": "\"One, two, three, four.|Huh? There are three of us.\"",
+   "gap": 0.45,
+   "tag": "joke"
+  },
+  {
+   "id": "b20",
+   "v": "pit",
+   "style": "deep, sleepy, very polite",
+   "text": "ကျွန်တော် ထွက်ပေးရမလား ခင်ဗျာ။",
+   "en": "\"Should I leave, sir?\"",
+   "gap": 0.45,
+   "tag": "joke"
+  },
+  {
+   "id": "g20",
+   "v": "gho",
+   "style": "scared young woman, high voice, complaining, clear pronunciation",
+   "text": "ငါက သရဲကွ။",
+   "en": "\"I AM THE GHOST!\"",
+   "gap": 0.45,
+   "tag": "joke"
+  },
+  {
+   "id": "h20",
+   "v": "bil",
+   "style": "deep, slow, friendly",
+   "text": "ဘီလူးက ဘီလူး။",
+   "en": "\"Ogre is Ogre.\"",
+   "gap": 0.55,
+   "tag": "joke"
+  },
+  {
+   "id": "n21",
    "v": "nar",
    "style": "street comedian, fast, laughing, roasting his friends",
-   "text": "ညရောက်တော့ သရဲမ ထွက်လာတယ်။ သူတို့က မီးခိုးထင်ပြီး ရှူလိုက်ကြတယ်။",
-   "en": "At night the ghost comes out.|They think she is smoke and inhale her.",
+   "text": "လခွမ်း၊ မိတ်ဆက်နေကြတာ။",
+   "en": "Holy sh*t, they are introducing themselves.",
    "gap": 0.35,
    "tag": "joke"
   },
   {
-   "id": "g01",
-   "v": "gho",
-   "style": "scared young woman, high voice, complaining, clear pronunciation",
-   "text": "ဟေ့။ ငါ့ကို မရှူနဲ့။",
-   "en": "\"Hey! Do NOT inhale me!\"",
+   "id": "n22",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "သရဲမ စိတ်တိုပြီး မီးပိတ်လိုက်တယ်။",
+   "en": "The ghost gets mad and kills the lights.",
    "gap": 0.45,
+   "tag": "joke"
+  },
+  {
+   "id": "s21",
+   "v": "boy",
+   "style": "panicking young man, shouting",
+   "text": "ဟေ့ကောင်တွေ၊ ငါ မျက်စိ ကန်းသွားပြီ။",
+   "en": "\"Guys! I have gone BLIND!\"",
+   "gap": 0.5,
+   "tag": "joke"
+  },
+  {
+   "id": "b21",
+   "v": "pit",
+   "style": "deep, sleepy, very polite",
+   "text": "မျက်လုံး ဖွင့်ကြည့်ပါ ခင်ဗျာ။",
+   "en": "\"Try opening your eyes, sir.\"",
+   "gap": 0.9,
    "tag": "joke"
   },
   {
@@ -51,11 +96,20 @@
    "tag": "joke"
   },
   {
-   "id": "b01",
-   "v": "pit",
-   "style": "deep, sleepy, very polite",
-   "text": "ကောင်းတယ် ခင်ဗျာ။ နောက်တစ်ခါ လုပ်ပါဦး။",
-   "en": "\"Very nice, madam.|Do it again, please.\"",
+   "id": "h21",
+   "v": "bil",
+   "style": "deep, slow, friendly",
+   "text": "ဘီလူးလည်း လုပ်မယ်။",
+   "en": "\"Ogre try too.\"",
+   "gap": 0.9,
+   "tag": "joke"
+  },
+  {
+   "id": "n23",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "ငတုံးရဲ့၊ လည်ပင်း ကျိုးသွားပြီ။",
+   "en": "You idiot, you broke your neck.",
    "gap": 0.4,
    "tag": "joke"
   },
@@ -132,15 +186,6 @@
    "tag": "joke"
   },
   {
-   "id": "n10",
-   "v": "nar",
-   "style": "street comedian, fast, laughing, roasting his friends",
-   "text": "နောက်ရက်ကျတော့ သရဲမက အနှိပ်သည် ဖြစ်သွားပြီ။",
-   "en": "By morning the ghost is their masseuse.",
-   "gap": 0.4,
-   "tag": "joke"
-  },
-  {
    "id": "v01",
    "v": "king",
    "style": "pompous old general, loud, clear pronunciation",
@@ -168,74 +213,83 @@
    "tag": "joke"
   },
   {
-   "id": "n11",
+   "id": "n24",
    "v": "nar",
    "style": "street comedian, fast, laughing, roasting his friends",
-   "text": "သေတာတောင် အကြွေးက မလွတ်ဘူး။ စောက်ရမ်း သနားစရာကွာ။",
-   "en": "Even dead, she is in debt.|That is so f***ing sad.",
+   "text": "တံခါးခေါက်သံ ကြားတော့၊ ရဲထင်ပြီး အကုန် ပုန်းကြတယ်။",
+   "en": "Knock knock. They think it is the cops.|Everybody hides.",
    "gap": 0.4,
    "tag": "joke"
   },
   {
-   "id": "n12",
+   "id": "s22",
+   "v": "boy",
+   "style": "whispering, scared young man",
+   "text": "သရဲမ၊ ငါတို့ မရှိဘူးလို့ ပြောပေး။",
+   "en": "\"Ghost lady, tell them we are not here.\"",
+   "gap": 0.4,
+   "tag": "joke"
+  },
+  {
+   "id": "n25",
    "v": "nar",
    "style": "street comedian, fast, laughing, roasting his friends",
-   "text": "သရဲမက ဆရာခေါ်ပြီး၊ ဒီကောင်တွေကို နှင်ခိုင်းတယ်။",
-   "en": "So the ghost hires an exorcist|to get rid of THEM.",
-   "gap": 0.35,
+   "text": "ခေါက်နေတာက ဘီလူး။ မုန့်ဝယ်ခိုင်းထားတာ သူတို့ မေ့နေတာ။",
+   "en": "It is the Ogre. They sent him for snacks|and forgot.",
+   "gap": 0.4,
    "tag": "joke"
   },
   {
-   "id": "n13",
-   "v": "nar",
-   "style": "street comedian, fast, laughing, roasting his friends",
-   "text": "ဆရာက ကြက်ဖြစ်နေတယ်။ အဲဒီကြက်လည်း ပြဲနေတာပဲ။",
-   "en": "The exorcist is a chicken.|The chicken is geeked too.",
-   "gap": 0.5,
+   "id": "g21",
+   "v": "gho",
+   "style": "exhausted angry woman",
+   "text": "ငါ့ကိုလည်း တစ်ဖွာ ပေးစမ်း။",
+   "en": "\"Just... give me a puff too.\"",
+   "gap": 0.9,
    "tag": "joke"
   },
   {
-   "id": "l01",
-   "v": "lw",
-   "style": "sleepy, relaxed, slow, clear pronunciation",
-   "text": "ဒီအိမ်မှာ သရဲ ရှိတယ်။",
-   "en": "\"This house has a ghost.\"",
-   "gap": 0.5,
+   "id": "g22",
+   "v": "gho",
+   "style": "very high and giggling young woman, slow, laughing",
+   "text": "ငါ သေနေတာ မေ့သွားတယ်။",
+   "en": "\"I forgot that I am dead.\"",
+   "gap": 0.6,
    "tag": "joke"
   },
   {
-   "id": "s02",
+   "id": "s23",
    "v": "boy",
    "style": "cheeky young man, giggling",
-   "text": "မင်းက အခုမှ သိတာလား။",
-   "en": "\"You only just noticed?\"",
-   "gap": 0.35,
-   "tag": "joke"
-  },
-  {
-   "id": "n14",
-   "v": "nar",
-   "style": "street comedian, fast, laughing, roasting his friends",
-   "text": "နောက်ဆုံး သရဲမပဲ အိမ်ပြောင်းပြေးတယ်။ သုသာန်က ပိုငြိမ်းတယ်တဲ့။",
-   "en": "In the end the GHOST moves out.|She says the graveyard is quieter.",
+   "text": "တစ်၊ နှစ်၊ သုံး၊ လေး၊ ငါး။",
+   "en": "\"One, two, three, four, five.\"",
    "gap": 0.5,
    "tag": "joke"
   },
   {
-   "id": "s03",
-   "v": "boy",
-   "style": "cheeky young man, giggling",
-   "text": "အစ်မရေ၊ အိမ်လခ ကျန်သေးတယ်နော်။",
-   "en": "\"Sister! You still owe us rent!\"",
+   "id": "g23",
+   "v": "gho",
+   "style": "very high and giggling young woman, slow, laughing",
+   "text": "ဒီအိမ်မှာ သရဲ ရှိတယ်ထင်တယ်။",
+   "en": "\"I think this house has a ghost.\"",
+   "gap": 0.7,
+   "tag": "joke"
+  },
+  {
+   "id": "n27",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "အကုန် ထွက်ပြေးကြတယ်။ သရဲပါ ပါတယ်ကွာ။",
+   "en": "Everybody runs. Including the ghost.",
    "gap": 0.5,
    "tag": "joke"
   },
   {
-   "id": "n15",
+   "id": "n28",
    "v": "nar",
    "style": "street comedian, fast, laughing, roasting his friends",
-   "text": "မင်းသူငယ်ချင်းထဲမှာ၊ သရဲတောင် ကြောက်ရတဲ့ကောင် ဘယ်သူလဲ။ ကော့မန့်မှာ ခေါ်ခဲ့။",
-   "en": "Which friend would scare a ghost?|Tag them in the comments.",
+   "text": "မင်းတို့အဖွဲ့ထဲမှာ အပြဲဆုံးကောင် ဘယ်သူလဲ။ ကော့မန့်မှာ ခေါ်ခဲ့။",
+   "en": "Who is the most geeked in your group?|Tag them in the comments.",
    "gap": 0.9,
    "tag": "ask"
   }

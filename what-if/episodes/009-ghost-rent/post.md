@@ -1,11 +1,11 @@
-**Title:** သရဲဆီက အိမ်လခတောင်းတဲ့ကောင်တွေ 👻💸
+**Title:** သရဲအိမ်ထဲက အပြဲကောင်တွေ 👻💨
 
 **Caption:**
-အိမ်လခ ငါးရာပဲဆိုလို့ ငှားလိုက်တာ၊ သရဲမက အရင် ထွက်ပြေးသွားတယ်။ 😭
+လူ သုံးယောက်ပဲ ရှိတာ၊ ရေလိုက်တော့ လေးယောက် ဖြစ်နေတယ်။ 😭
 💭 ဟာသ သက်သက်ပါ။
 
-**Pinned comment:** သရဲတောင် ကြောက်ရတဲ့ သူငယ်ချင်းကို ဒီမှာ ခေါ်ခဲ့။ 👇
+**Pinned comment:** မင်းတို့အဖွဲ့ထဲက အပြဲဆုံးကောင်ကို ဒီမှာ ခေါ်ခဲ့။ 👇
 
 **Tags:** #သရဲ #ဟာသ #ငလွင့် #ထီးလေး #ဘီလူး #ကြောက်စရာ #3danimation
 
-Turn on the AI-generated content label. The episode has strong language, and characters smoke, so set the audience to adults. Platforms can limit, demonetise or remove videos that show drug use. Do not add weed hashtags.
+Turn on the AI-generated content label. The episode has strong language, and characters openly smoke weed, so set the audience to adults. Platforms can limit, demonetise or remove videos that show drug use. Do not add weed hashtags.
