@@ -68,6 +68,7 @@ def eerie(a,b,g=1,st=.42):   # a music box in a minor key: scary for about two s
         add(mus,t,bar(n,1.1),.20*f,.3);add(mus,t+.03,bar(n-12,1.1),.12*f,-.3)
         if k%4==0: [add(mus,t,strings(m+.1*np.sin(k),min(st*4.6,b-t+.3),.3,.5,1100),.11*f) for m in((38,45,53) if (k//4)%2==0 else (37,44,52))]
         t+=st;k+=1
+court=lambda a,b,g=.8:clean(a,b,g,.26)
 geek(0,c['s20']-.1,.95,.15); court(c['s20'],c['g20']-.15); eerie(c['g20']-.05,c['g20e']+.1,1); court(c['h20']-.1,c['n21']-.1,.7); geek(c['n21'],c['n22']-.1,.85)
 eerie(c['n22']-.05,c['s21']-.2,.9); eerie(c['n04']-.05,c['h21']-.1,.8); march(c['n23']-.05,c['n05']-.1,.8,.16,.3); drift(c['n05']-.05,c['g02']-.15,.85,.24)
 drums(c['g02']-.1,c['n07']-.12,.55,.11); eerie(c['n07']-.05,c['h01']-.1,.9); geek(c['h01'],c['n09']-.1,.85)
