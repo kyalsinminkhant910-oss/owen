@@ -58,6 +58,7 @@ exec(compile((ep/"score.py").read_text(),"score.py","exec"))   # each episode ha
 def S(k):
     if k=='hit': return big(.8)
     if k=='boom': return big(1.3)
+    if k=='moo': x=T(1.3); f=118+34*np.sin(np.pi*np.clip(x/1.1,0,1))+2*np.sin(2*np.pi*5*x); q=np.cumsum(f)/SR; w=sum(np.sin(2*np.pi*i*q)/i for i in range(1,16)); m=np.clip((x-.18)/.25,0,1); return (lp(w,320)*(1-m)+(bp(w,250,760)*1.1+lp(w,300)*.5)*m)*np.minimum(1,x*12)*np.clip((1.3-x)/.3,0,1)*.42
     if k=='bell': return temple(6.5)
     if k=='metal': return temple(3.2,58)*.55
     if k=='shimmer': x=T(2.2); return sum(np.sin(2*np.pi*nf(n)*x+i)*np.clip((x-i*.09)*8,0,1)*np.exp(-np.maximum(0,x-i*.09)*2.4) for i,n in enumerate((86,88,91,93,98)))*.045
