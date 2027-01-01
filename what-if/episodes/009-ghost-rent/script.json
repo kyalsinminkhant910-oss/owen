@@ -18,7 +18,7 @@
    "id": "s20",
    "v": "boy",
    "style": "cheeky young man, giggling",
-   "text": "တစ်၊ နှစ်၊ သုံး၊ လေး။ ဟင်၊ ငါတို့က သုံးယောက်လေ။",
+   "text": "တစ်ယောက်၊ နှစ်ယောက်၊ သုံးယောက်၊ လေးယောက်။ ဟင်၊ ငါတို့က သုံးယောက်လေ။",
    "en": "\"One, two, three, four.|Huh? There are three of us.\"",
    "gap": 0.45,
    "tag": "joke"
@@ -261,7 +261,7 @@
    "id": "s23",
    "v": "boy",
    "style": "cheeky young man, giggling",
-   "text": "တစ်၊ နှစ်၊ သုံး၊ လေး၊ ငါး။",
+   "text": "တစ်ယောက်၊ နှစ်ယောက်၊ သုံးယောက်၊ လေးယောက်၊ ငါးယောက်။",
    "en": "\"One, two, three, four, five.\"",
    "gap": 0.5,
    "tag": "joke"
