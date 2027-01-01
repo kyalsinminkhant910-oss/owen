@@ -1,12 +1,12 @@
 import json,numpy as np,soundfile as sf
 from scipy.signal import butter,sosfilt,resample_poly
-SR=48000;segs=json.load(open('vid/segs.json'));rng=np.random.default_rng(3)
+SR=48000;segs=json.load(open('vid/segs2.json'));rng=np.random.default_rng(3)
 def bp(x,a,b,o=2):return sosfilt(butter(o,[a,b],'band',fs=SR,output='sos'),x)
 def lp(x,f,o=2):return sosfilt(butter(o,f,'low',fs=SR,output='sos'),x)
-gap={'hook':.12,'hook2':.55,'cem2':.45,'bones':.3,'cling':.6,'count2':.55,'heavy':.6,'calm':.7,'dream':.45,'dream2':.8,'car':.5,'push':.5,'monk':.7,'end':.45,'end2':1.1}
+gap={'hook':.12,'hook2':.55,'cem2':.45,'bones':.3,'cling':.6,'count2':.55,'heavy':.6,'calm':.7,'dream':.45,'dream2':.8,'car':.5,'push':.5,'monk':.7,'end':.45,'end2':1.1,'green':.5,'angry':.5,'face':.5,'ten':.3,'off':.35,'self':.6,'cat':.6,'mpw':.25,'mpw2':.9}
 clips=[];tl=[];t=0
 for i,s in enumerate(segs):
-    w,sr=sf.read(f'voice/{i:02d}.wav');w=w if w.ndim==1 else w.mean(1)
+    w,sr=sf.read(f'v2/{s[0]}.wav');w=w if w.ndim==1 else w.mean(1)
     if sr!=SR:w=resample_poly(w,SR,sr)
     e=np.convolve(np.abs(w),np.ones(480)/480,'same');k=np.where(e>.02*e.max()+1e-4)[0];w=w[max(0,k[0]-1500):k[-1]+4000]
     f=600;w[:f]*=np.linspace(0,1,f);w[-f:]*=np.linspace(1,0,f)
@@ -34,10 +34,12 @@ def riser(d):n=int(d*SR);q=np.linspace(0,1,n);return bp(rng.normal(size=n),500,3
 def bell(f=523):n=int(3*SR);q=np.arange(n)/SR;return sum(a*np.sin(2*np.pi*f*r*q)*np.exp(-q*d) for r,a,d in((1,.5,1.3),(2.76,.3,2),(5.4,.15,3.5),(.5,.3,1)))*env(n,.003,.1)
 def sting():n=int(1.6*SR);q=np.arange(n)/SR;return sum(np.sin(2*np.pi*f*q*(1+.004*np.sin(2*np.pi*7*q))) for f in(622,659,698,740,1244,1318))*env(n,.01,2.6)/6
 def eng(d,f=34):n=int(d*SR);q=np.arange(n)/SR;x=np.sign(np.sin(2*np.pi*f*q+.6*np.sin(2*np.pi*3*q)))+.6*rng.normal(size=n);e=np.minimum(1,np.minimum(q/.25,(d-q)/.35)).clip(0);return lp(x,190)*e
-for n in('hook2','cling','count2','dream2','heavy'):add(boom(),st[n],.42)
-for n in('hook2','cling','dream2'):add(sting(),st[n],.13)
-for n in('hook2','cling','count2','dream2','push'):add(riser(.9),st[n]-.9,.10)
+for n in('hook2','cling','angry','count2','dream2','heavy','self','mpw2'):add(boom(),st[n],.42)
+for n in('hook2','angry','dream2','mpw2'):add(sting(),st[n],.13)
+for n in('hook2','angry','count2','dream2','push','mpw2'):add(riser(.9),st[n]-.9,.10)
 add(boom(),0,.16);add(eng(en["hook2"]),0,.045);add(eng(en['sink']-st['sink'],41),st['sink'],.13);add(eng(en['count']-st['count']),st['count'],.09);add(eng(en['car']-st['car'],38),st['car'],.07);add(eng(en['end']-st['end'],30),st['end'],.08)
+for n,f in(('off',40),('self',33),('dozer',29)):add(eng((en[n]-st[n])*(.45 if n=='dozer' else 1),f),st[n],.10)
+add(bell(392),st['ygn'],.08);add(bell(330),st['mpw'],.10);add(bell(262),st['cat']+(en['cat']-st['cat'])*.52,.09)
 for i in range(12):add(boom()[:9000]*np.linspace(1,0,9000),st['count']+(en['count']-st['count'])*(i*.32/7),.18)
 a=st['dream'];
 while a<en['push']:
