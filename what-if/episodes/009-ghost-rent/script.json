@@ -1,0 +1,243 @@
+{
+ "id": "009-ghost-rent",
+ "title": "သရဲဆီက အိမ်လခတောင်းတဲ့ကောင်တွေ",
+ "title_en": "The Ghost Owes Rent",
+ "lead": 0.2,
+ "studio": "3d",
+ "lines": [
+  {
+   "id": "n01",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "ဒီကောင်တွေ စောက်ရမ်းပြဲပြီး၊ သရဲဆီက အိမ်လခ တောင်းနေတယ်။",
+   "en": "These idiots got so f***ing geeked,|they are charging a GHOST rent.",
+   "gap": 0.25,
+   "tag": "joke"
+  },
+  {
+   "id": "n02",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "အိမ်လခက တစ်လ ငါးရာပဲ။ ဘာလို့ စျေးပေါလဲ၊ ဘယ်သူမှ မမေးဘူး။",
+   "en": "Rent is 500 a month.|Nobody asks why it is so cheap.",
+   "gap": 0.3,
+   "tag": "joke"
+  },
+  {
+   "id": "n03",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "ညရောက်တော့ သရဲမ ထွက်လာတယ်။ သူတို့က မီးခိုးထင်ပြီး ရှူလိုက်ကြတယ်။",
+   "en": "At night the ghost comes out.|They think she is smoke and inhale her.",
+   "gap": 0.35,
+   "tag": "joke"
+  },
+  {
+   "id": "g01",
+   "v": "gho",
+   "style": "scared young woman, high voice, complaining, clear pronunciation",
+   "text": "ဟေ့။ ငါ့ကို မရှူနဲ့။",
+   "en": "\"Hey! Do NOT inhale me!\"",
+   "gap": 0.45,
+   "tag": "joke"
+  },
+  {
+   "id": "n04",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "သရဲမက ခေါင်းကို တစ်ပတ် လှည့်ပြတယ်။",
+   "en": "So she spins her head all the way round.",
+   "gap": 0.4,
+   "tag": "joke"
+  },
+  {
+   "id": "b01",
+   "v": "pit",
+   "style": "deep, sleepy, very polite",
+   "text": "ကောင်းတယ် ခင်ဗျာ။ နောက်တစ်ခါ လုပ်ပါဦး။",
+   "en": "\"Very nice, madam.|Do it again, please.\"",
+   "gap": 0.4,
+   "tag": "joke"
+  },
+  {
+   "id": "n05",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "ငလွင့်ကတော့ ခေါင်းကိုပါ ဖြုတ်ပြလိုက်တယ်။",
+   "en": "Nga Lwint just takes his whole head off.",
+   "gap": 0.45,
+   "tag": "joke"
+  },
+  {
+   "id": "g02",
+   "v": "gho",
+   "style": "scared young woman, high voice, complaining, clear pronunciation",
+   "text": "အမေရေ။ သရဲကြီး။",
+   "en": "\"MOMMY! A GHOST!\"",
+   "gap": 0.35,
+   "tag": "joke"
+  },
+  {
+   "id": "n06",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "လခွမ်း၊ သရဲက သရဲကြောက်နေတာ။",
+   "en": "Holy sh*t, the ghost is scared of ghosts.",
+   "gap": 0.35,
+   "tag": "joke"
+  },
+  {
+   "id": "n07",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "နံရံကနေ သွေးတွေ ကျလာတယ်။",
+   "en": "Then blood runs down the wall.",
+   "gap": 0.4,
+   "tag": "joke"
+  },
+  {
+   "id": "h01",
+   "v": "bil",
+   "style": "deep, slow, friendly",
+   "text": "ဘီလူး ငရုတ်ဆီ ကြိုက်တယ်။",
+   "en": "\"Ogre love chilli oil.\"",
+   "gap": 0.4,
+   "tag": "joke"
+  },
+  {
+   "id": "n08",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "ငတုံးက ထမင်းနဲ့ နယ်စားနေတယ်။",
+   "en": "The idiot is eating it with rice.",
+   "gap": 0.35,
+   "tag": "joke"
+  },
+  {
+   "id": "n09",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "ညဘက် ခြေထောက်ကို လာဆွဲတယ်။",
+   "en": "At midnight she grabs his foot.",
+   "gap": 0.4,
+   "tag": "joke"
+  },
+  {
+   "id": "s01",
+   "v": "boy",
+   "style": "cheeky young man, giggling",
+   "text": "အောက်နားလေး နှိပ်ပေး။ အဲဒီနားက ညောင်းတာ။",
+   "en": "\"A bit lower.|That is the sore spot.\"",
+   "gap": 0.4,
+   "tag": "joke"
+  },
+  {
+   "id": "n10",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "နောက်ရက်ကျတော့ သရဲမက အနှိပ်သည် ဖြစ်သွားပြီ။",
+   "en": "By morning the ghost is their masseuse.",
+   "gap": 0.4,
+   "tag": "joke"
+  },
+  {
+   "id": "v01",
+   "v": "king",
+   "style": "pompous old general, loud, clear pronunciation",
+   "text": "သရဲဆိုလည်း မီတာခ ပေးရမယ်။",
+   "en": "\"Ghosts pay the power bill too!\"",
+   "gap": 0.4,
+   "tag": "joke"
+  },
+  {
+   "id": "g03",
+   "v": "gho",
+   "style": "scared young woman, high voice, complaining, clear pronunciation",
+   "text": "ကျွန်မ သေနေတာ နှစ်တစ်ရာ ရှိပြီ။",
+   "en": "\"I have been dead for a hundred years.\"",
+   "gap": 0.45,
+   "tag": "joke"
+  },
+  {
+   "id": "v02",
+   "v": "king",
+   "style": "pompous old general, loud, clear pronunciation",
+   "text": "ဒါဆို နှစ်တစ်ရာစာ ပေး။",
+   "en": "\"Then pay a hundred years of bills.\"",
+   "gap": 0.45,
+   "tag": "joke"
+  },
+  {
+   "id": "n11",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "သေတာတောင် အကြွေးက မလွတ်ဘူး။ စောက်ရမ်း သနားစရာကွာ။",
+   "en": "Even dead, she is in debt.|That is so f***ing sad.",
+   "gap": 0.4,
+   "tag": "joke"
+  },
+  {
+   "id": "n12",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "သရဲမက ဆရာခေါ်ပြီး၊ ဒီကောင်တွေကို နှင်ခိုင်းတယ်။",
+   "en": "So the ghost hires an exorcist|to get rid of THEM.",
+   "gap": 0.35,
+   "tag": "joke"
+  },
+  {
+   "id": "n13",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "ဆရာက ကြက်ဖြစ်နေတယ်။ အဲဒီကြက်လည်း ပြဲနေတာပဲ။",
+   "en": "The exorcist is a chicken.|The chicken is geeked too.",
+   "gap": 0.5,
+   "tag": "joke"
+  },
+  {
+   "id": "l01",
+   "v": "lw",
+   "style": "sleepy, relaxed, slow, clear pronunciation",
+   "text": "ဒီအိမ်မှာ သရဲ ရှိတယ်။",
+   "en": "\"This house has a ghost.\"",
+   "gap": 0.5,
+   "tag": "joke"
+  },
+  {
+   "id": "s02",
+   "v": "boy",
+   "style": "cheeky young man, giggling",
+   "text": "မင်းက အခုမှ သိတာလား။",
+   "en": "\"You only just noticed?\"",
+   "gap": 0.35,
+   "tag": "joke"
+  },
+  {
+   "id": "n14",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "နောက်ဆုံး သရဲမပဲ အိမ်ပြောင်းပြေးတယ်။ သုသာန်က ပိုငြိမ်းတယ်တဲ့။",
+   "en": "In the end the GHOST moves out.|She says the graveyard is quieter.",
+   "gap": 0.5,
+   "tag": "joke"
+  },
+  {
+   "id": "s03",
+   "v": "boy",
+   "style": "cheeky young man, giggling",
+   "text": "အစ်မရေ၊ အိမ်လခ ကျန်သေးတယ်နော်။",
+   "en": "\"Sister! You still owe us rent!\"",
+   "gap": 0.5,
+   "tag": "joke"
+  },
+  {
+   "id": "n15",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "မင်းသူငယ်ချင်းထဲမှာ၊ သရဲတောင် ကြောက်ရတဲ့ကောင် ဘယ်သူလဲ။ ကော့မန့်မှာ ခေါ်ခဲ့။",
+   "en": "Which friend would scare a ghost?|Tag them in the comments.",
+   "gap": 0.9,
+   "tag": "ask"
+  }
+ ]
+}
