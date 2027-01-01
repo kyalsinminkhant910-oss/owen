@@ -70,7 +70,7 @@ def eerie(a,b,g=1,st=.42):   # a music box in a minor key: scary for about two s
         t+=st;k+=1
 geek(0,c['n02']-.1,.95); court(c['n02']-.05,c['n03']-.1); eerie(c['n03']-.05,c['smk']-.05,.9); geek(c['smk'],c['n04']-.1,.8)
 eerie(c['n04']-.05,c['b01']-.1,.9); court(c['b01'],c['n05']-.1); drift(c['n05']-.05,c['g02']-.15,.85,.24)
-drums(c['g02']-.1,c['n07']-.12,.75,.11); eerie(c['n07']-.05,c['h01']-.1,.9); geek(c['h01'],c['n09']-.1,.85)
+drums(c['g02']-.1,c['n07']-.12,.55,.11); eerie(c['n07']-.05,c['h01']-.1,.9); geek(c['h01'],c['n09']-.1,.85)
 eerie(c['n09']-.05,c['s01']-.1,.9); court(c['s01'],c['v01']-.15); march(c['v01']-.05,c['n11']-.1,.85,.17,.12)
 court(c['n11'],c['n12']-.1); drums(c['n12']-.05,c['gk']-.05,.7,.12); geek(c['gk'],c['l01']-.45,.9)
 drift(c['l01']-.4,c['l01e']+.15,.7); geek(c['s02']-.05,c['n14']-.1,.8); drums(c['n14']-.05,c['grv']-.05,.6,.12)
