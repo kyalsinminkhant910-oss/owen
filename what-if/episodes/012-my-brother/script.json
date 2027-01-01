@@ -1,0 +1,333 @@
+{
+ "id": "012-my-brother",
+ "title": "ကျွန်တော့်အစ်ကိုပါ ခင်ဗျာ",
+ "title_en": "He Is My Brother",
+ "lead": 0.2,
+ "studio": "3d",
+ "lines": [
+  {
+   "id": "n01",
+   "v": "nar",
+   "style": "angry street comedian, fast, loud, roasting",
+   "text": "ဒီကောင် ဘဝပုံပြီး ချစ်ခဲ့တဲ့စော်မှာ၊ ဘဲကြီး ရှိပြီးသားကွာ။",
+   "en": "The girl he gave his life to already had a MAN.",
+   "gap": 0.35,
+   "tag": "joke"
+  },
+  {
+   "id": "n02",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "ဒါ စာပို့။ ကမ္ဘာပေါ်မှာ နွားအကျဆုံးကောင်။",
+   "en": "Meet Sar Po.|The most gullible ox on Earth.",
+   "gap": 0.4,
+   "tag": "joke"
+  },
+  {
+   "id": "p01",
+   "v": "poh",
+   "style": "stoned lovesick young man, slow, dreamy, clear pronunciation",
+   "text": "သူက ငါ့ကိုပဲ ချစ်တာ။",
+   "en": "\"She only loves me.\"",
+   "gap": 0.55,
+   "tag": "joke"
+  },
+  {
+   "id": "n03",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "ပြဲပြဲနဲ့ ကြောင်ပြီး ရခဲ့တဲ့စော်လေ။",
+   "en": "He met her while geeked.",
+   "gap": 0.35,
+   "tag": "joke"
+  },
+  {
+   "id": "p03",
+   "v": "poh",
+   "style": "stoned lovesick young man, slow, dreamy, clear pronunciation",
+   "text": "မင်းမျက်လုံးတွေ လှလိုက်တာ။ သုံးလုံးလုံး လှတယ်။",
+   "en": "\"Your eyes are beautiful.|All three of them.\"",
+   "gap": 0.45,
+   "tag": "joke"
+  },
+  {
+   "id": "b01",
+   "v": "pit",
+   "style": "deep, sleepy, very polite",
+   "text": "နှစ်လုံးပဲ ရှိတယ် ခင်ဗျာ။",
+   "en": "\"I only have two, sir.\"",
+   "gap": 0.5,
+   "tag": "joke"
+  },
+  {
+   "id": "n04",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "ပထမဆုံးနေ့ကတည်းက၊ စော်က လိမ်တာ။",
+   "en": "She lied from the very first day.",
+   "gap": 0.35,
+   "tag": "joke"
+  },
+  {
+   "id": "p04",
+   "v": "poh",
+   "style": "stoned lovesick young man, slow, dreamy, clear pronunciation",
+   "text": "ဘေးကလူက ဘယ်သူလဲ။",
+   "en": "\"Who is that next to you?\"",
+   "gap": 0.4,
+   "tag": "joke"
+  },
+  {
+   "id": "b02",
+   "v": "pit",
+   "style": "deep, sleepy, very polite",
+   "text": "ကျွန်တော့်အစ်ကိုပါ ခင်ဗျာ။",
+   "en": "\"My brother, sir.\"",
+   "gap": 0.4,
+   "tag": "joke"
+  },
+  {
+   "id": "h01",
+   "v": "bil",
+   "style": "deep, slow, friendly",
+   "text": "ဘီလူးက အစ်ကို။",
+   "en": "\"Ogre is brother.\"",
+   "gap": 0.6,
+   "tag": "joke"
+  },
+  {
+   "id": "p05",
+   "v": "poh",
+   "style": "stoned lovesick young man, slow, dreamy, clear pronunciation",
+   "text": "လက်တွဲထားတယ်။ မောင်နှမ ချစ်ကြတာပဲ။",
+   "en": "\"They hold hands.|Such a loving family.\"",
+   "gap": 0.6,
+   "tag": "joke"
+  },
+  {
+   "id": "n05",
+   "v": "nar",
+   "style": "angry street comedian, fast, loud, roasting",
+   "text": "နွားတောင် ရှက်တယ်ကွာ။",
+   "en": "Even the cows are f***ing embarrassed.",
+   "gap": 0.45,
+   "tag": "joke"
+  },
+  {
+   "id": "n06",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "ဒီကောင်က အကုန် ဖြည့်ပေးတယ်။ ဖုန်းဘေလ်၊ မုန့်ဖိုး၊ အိမ်လခ။",
+   "en": "He paid for everything.|Phone bill, food, rent.",
+   "gap": 0.35,
+   "tag": "joke"
+  },
+  {
+   "id": "b03",
+   "v": "pit",
+   "style": "deep, sleepy, very polite",
+   "text": "အစ်ကို့အတွက်ပါ တစ်ပွဲ ခင်ဗျာ။",
+   "en": "\"One plate for my brother too, sir.\"",
+   "gap": 0.4,
+   "tag": "joke"
+  },
+  {
+   "id": "h02",
+   "v": "bil",
+   "style": "deep, slow, friendly",
+   "text": "ကျေးဇူးပဲ ယောက်ဖ။",
+   "en": "\"Thanks, brother-in-law.\"",
+   "gap": 0.55,
+   "tag": "joke"
+  },
+  {
+   "id": "n07",
+   "v": "nar",
+   "style": "angry street comedian, fast, loud, roasting",
+   "text": "သူ့စော်ရဲ့ဘဲကို၊ သူကိုယ်တိုင် ကျွေးနေတာကွာ။",
+   "en": "He was feeding his own girl's boyfriend!",
+   "gap": 0.45,
+   "tag": "joke"
+  },
+  {
+   "id": "n08",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "တစ်နေ့မှာ၊ အကြောင်းမရှိဘဲ ဖြတ်ပစ်လိုက်တယ်။",
+   "en": "Then one day she dumped him for no reason.",
+   "gap": 0.4,
+   "tag": "joke"
+  },
+  {
+   "id": "p06",
+   "v": "poh",
+   "style": "crying stoned young man, heartbroken, clear pronunciation",
+   "text": "ဘာလို့လဲ။",
+   "en": "\"But why?\"",
+   "gap": 0.45,
+   "tag": "joke"
+  },
+  {
+   "id": "b04",
+   "v": "pit",
+   "style": "deep, sleepy, very polite",
+   "text": "မင်းက ကောင်းလွန်းလို့ပါ ခင်ဗျာ။",
+   "en": "\"You are too good for me, sir.\"",
+   "gap": 0.55,
+   "tag": "joke"
+  },
+  {
+   "id": "n09",
+   "v": "nar",
+   "style": "angry street comedian, fast, loud, roasting",
+   "text": "ကောင်းလွန်းလို့ ဖြတ်တယ်တဲ့။ စောက်ရူးစကားကွာ။",
+   "en": "Dumped for being too good?|What kind of bullsh*t is that?",
+   "gap": 0.5,
+   "tag": "joke"
+  },
+  {
+   "id": "q01",
+   "v": "kwe",
+   "style": "heartbroken stoned man, slow, raspy, cool, clear pronunciation",
+   "text": "ညီလေး၊ အဲဒါ အစ်ကို မဟုတ်ဘူး။",
+   "en": "\"Little bro, that is not her brother.\"",
+   "gap": 0.5,
+   "tag": "joke"
+  },
+  {
+   "id": "p07",
+   "v": "poh",
+   "style": "stoned lovesick young man, slow, dreamy, clear pronunciation",
+   "text": "ဒါဆို ဦးလေးလား။",
+   "en": "\"Her uncle, then?\"",
+   "gap": 0.65,
+   "tag": "joke"
+  },
+  {
+   "id": "q02",
+   "v": "kwe",
+   "style": "heartbroken stoned man, slow, raspy, cool, clear pronunciation",
+   "text": "ဘဲကြီးကွ။",
+   "en": "\"Her BOYFRIEND.\"",
+   "gap": 0.7,
+   "tag": "joke"
+  },
+  {
+   "id": "n10",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "သိပြီးတာတောင်၊ ပြဲတိုင်း စာပို့နေတုန်းပဲ။",
+   "en": "Even now, he texts her every time he gets geeked.",
+   "gap": 0.35,
+   "tag": "joke"
+  },
+  {
+   "id": "p02",
+   "v": "poh",
+   "style": "stoned lovesick young man, slow, dreamy, clear pronunciation",
+   "text": "လွမ်းတယ်။",
+   "en": "\"I miss you.\"",
+   "gap": 0.45,
+   "tag": "joke"
+  },
+  {
+   "id": "b05",
+   "v": "pit",
+   "style": "deep, sleepy, very polite",
+   "text": "လာကြည့်ပါ။ အပိုင်း ခုနစ်ရာ တက်ပြီ ခင်ဗျာ။",
+   "en": "\"Come and look.|Episode 700 is out, sir.\"",
+   "gap": 0.4,
+   "tag": "joke"
+  },
+  {
+   "id": "h03",
+   "v": "bil",
+   "style": "deep, slow, friendly",
+   "text": "ယောက်ဖက ရီရတယ်။",
+   "en": "\"Brother-in-law is funny.\"",
+   "gap": 0.5,
+   "tag": "joke"
+  },
+  {
+   "id": "n11",
+   "v": "nar",
+   "style": "angry street comedian, fast, loud, roasting",
+   "text": "ဖောက်ပြန်တတ်တဲ့သူတွေ နားထောင်စမ်း။ ယောက်ျားရော မိန်းမရောပဲ။",
+   "en": "Cheaters, listen up.|Men AND women.",
+   "gap": 0.4,
+   "tag": "joke"
+  },
+  {
+   "id": "n12",
+   "v": "nar",
+   "style": "angry street comedian, fast, loud, roasting",
+   "text": "မချစ်တော့ရင် ပြောပြီး ထွက်သွား။ လိမ်ပြီး သူများပိုက်ဆံ မစားနဲ့။",
+   "en": "If the love is gone, say it and leave.|Do not lie and live off their money.",
+   "gap": 0.45,
+   "tag": "joke"
+  },
+  {
+   "id": "g01",
+   "v": "gho",
+   "style": "tired annoyed woman, clear pronunciation",
+   "text": "ငါက လူကို ခြောက်တာပဲ။ မင်းက လူ့ဘဝကို ဖျက်တာ။",
+   "en": "\"I only scare people.|You ruin their lives.\"",
+   "gap": 0.5,
+   "tag": "joke"
+  },
+  {
+   "id": "n13",
+   "v": "nar",
+   "style": "angry street comedian, fast, loud, roasting",
+   "text": "ဖောက်ပြန်တာ မှားမိတာ မဟုတ်ဘူး။ ရွေးပြီး လုပ်တာကွာ။",
+   "en": "Cheating is not a mistake.|It is a f***ing choice.",
+   "gap": 0.5,
+   "tag": "joke"
+  },
+  {
+   "id": "q03",
+   "v": "kwe",
+   "style": "sincere, quiet, warm man, slow, clear pronunciation",
+   "text": "ယုံမိတာ မင်းအပြစ် မဟုတ်ဘူး။ လိမ်တဲ့သူရဲ့ အပြစ်ပဲ။",
+   "en": "\"Trusting her was not your fault.|Lying was hers.\"",
+   "gap": 0.6,
+   "tag": "joke"
+  },
+  {
+   "id": "n14",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "ဒါပေမဲ့၊ ဝဋ်ဆိုတာ လည်တတ်တယ်။",
+   "en": "But what goes around comes around.",
+   "gap": 0.45,
+   "tag": "joke"
+  },
+  {
+   "id": "b06",
+   "v": "pit",
+   "style": "deep, sleepy, very polite",
+   "text": "အစ်ကို၊ အဲဒီကောင်မလေးက ဘယ်သူလဲ ခင်ဗျာ။",
+   "en": "\"Babe... who is that girl, sir?\"",
+   "gap": 0.5,
+   "tag": "joke"
+  },
+  {
+   "id": "h04",
+   "v": "bil",
+   "style": "deep, slow, friendly",
+   "text": "ဘီလူးရဲ့ ညီမ။",
+   "en": "\"Ogre's sister.\"",
+   "gap": 0.9,
+   "tag": "joke"
+  },
+  {
+   "id": "n15",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "ဘဲကြီးကို အစ်ကိုလို့ ပြောဖူးတဲ့သူ၊ ဒီမှာ ခေါ်ခဲ့။",
+   "en": "Tag someone who called their boyfriend \"my brother\".",
+   "gap": 0.9,
+   "tag": "ask"
+  }
+ ]
+}
