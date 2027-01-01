@@ -1,0 +1,288 @@
+{
+ "id": "010-book-with-a-zipper",
+ "title": "ဇစ်ပါတဲ့ စာအုပ်",
+ "title_en": "The Book With a Zipper",
+ "lead": 0.2,
+ "studio": "3d",
+ "lines": [
+  {
+   "id": "n20",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "ဒီကောင်တွေ စောက်ရမ်းပြဲပြီး၊ နိုင်ငံခြား ရောက်သွားကြတယ်။",
+   "en": "These idiots got so f***ing geeked|they woke up abroad.",
+   "gap": 0.25,
+   "tag": "joke"
+  },
+  {
+   "id": "n21",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "မြန်မာကျောင်းသားတွေ တွေ့ခဲ့တယ်။ စောက်ရမ်း ကြိုးစားကြတယ်ကွာ။",
+   "en": "They met some Myanmar students.|Hardworking people!",
+   "gap": 0.35,
+   "tag": "joke"
+  },
+  {
+   "id": "s20",
+   "v": "boy",
+   "style": "cheeky young man, giggling",
+   "text": "စာကြိုးစားတာလား။",
+   "en": "\"Working hard at school?\"",
+   "gap": 0.35,
+   "tag": "joke"
+  },
+  {
+   "id": "b20",
+   "v": "pit",
+   "style": "deep, sleepy, very polite",
+   "text": "စော်ရဖို့ ကြိုးစားတာ ခင်ဗျာ။",
+   "en": "\"At getting girls, sir.\"",
+   "gap": 0.5,
+   "tag": "joke"
+  },
+  {
+   "id": "n22",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "အတန်းထဲ ဝင်ကြည့်တော့၊ ခုံတွေ အကုန် လွတ်နေတယ်။",
+   "en": "They check the classroom.|Every seat is empty.",
+   "gap": 0.35,
+   "tag": "joke"
+  },
+  {
+   "id": "h20",
+   "v": "bil",
+   "style": "deep, slow, friendly",
+   "text": "ကျောင်းသား မရှိဘူး။ ဘီလူး ဗိုက်ဆာတယ်။",
+   "en": "\"No students. Ogre is hungry.\"",
+   "gap": 0.5,
+   "tag": "joke"
+  },
+  {
+   "id": "n23",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "ငလွင့် ဝင်အိပ်တာ တစ်ရက်ပဲ ရှိသေးတယ်။ ဆရာက ဘွဲ့ပေးလိုက်တယ်။",
+   "en": "Nga Lwint napped there for one day.|The teacher gave him a degree.",
+   "gap": 0.35,
+   "tag": "joke"
+  },
+  {
+   "id": "l20",
+   "v": "lw",
+   "style": "sleepy, relaxed, slow, clear pronunciation",
+   "text": "တက်တဲ့လူ ငါပဲ ရှိတာ။",
+   "en": "\"I was the only one who came.\"",
+   "gap": 0.5,
+   "tag": "joke"
+  },
+  {
+   "id": "n24",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "ကျောင်းသားတွေ ဘာလုပ်နေလဲ။ ငါတို့ သရုပ်ပြမယ်။",
+   "en": "So what are the students doing?|Allow us to act it out.",
+   "gap": 0.4,
+   "tag": "joke"
+  },
+  {
+   "id": "s02",
+   "v": "boy",
+   "style": "sweet lying young man",
+   "text": "အမေ၊ စာအုပ်ဖိုး ငါးသိန်း လိုတယ်။",
+   "en": "\"Mom, I need 500,000 for a book.\"",
+   "gap": 0.35,
+   "tag": "joke"
+  },
+  {
+   "id": "m01",
+   "v": "mom",
+   "style": "warm Burmese mother, gentle, worried, clear pronunciation",
+   "text": "ဘာစာအုပ်လဲ သားရယ်။",
+   "en": "\"What book is that, son?\"",
+   "gap": 0.5,
+   "tag": "joke"
+  },
+  {
+   "id": "n05",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "စာအုပ်က လက်ကိုင်ပါတယ်။ ဇစ်လည်း ပါတယ်ကွာ။",
+   "en": "The book has a handle.|It also has a f***ing zipper.",
+   "gap": 0.5,
+   "tag": "joke"
+  },
+  {
+   "id": "b21",
+   "v": "pit",
+   "style": "deep, sleepy, very polite",
+   "text": "ကျေးဇူးပဲ ကိုကို။ ဖတ်လို့ ကောင်းလိုက်တာ။",
+   "en": "\"Thank you, babe.|What a good read.\"",
+   "gap": 0.5,
+   "tag": "joke"
+  },
+  {
+   "id": "s03",
+   "v": "boy",
+   "style": "sweet lying young man",
+   "text": "အမေ၊ ဓာတ်ခွဲခန်းကြေး ပေးရမယ်။",
+   "en": "\"Mom, I have to pay the lab fee.\"",
+   "gap": 0.4,
+   "tag": "joke"
+  },
+  {
+   "id": "b22",
+   "v": "pit",
+   "style": "deep, sleepy, very polite",
+   "text": "ဒီဓာတ်ခွဲခန်းက အသား နူးလိုက်တာ ခင်ဗျာ။",
+   "en": "\"This lab has such tender steak, sir.\"",
+   "gap": 0.5,
+   "tag": "joke"
+  },
+  {
+   "id": "n06",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "အမေက ငပိရည်နဲ့ ထမင်း စားနေတယ်။ သူက စော်ကို အမဲကင် ကျွေးနေတယ်။",
+   "en": "Mom eats rice and fish paste.|He buys his girl steak.",
+   "gap": 0.3,
+   "tag": "joke"
+  },
+  {
+   "id": "n07",
+   "v": "nar",
+   "style": "angry street comedian, fast, loud, roasting",
+   "text": "စောက်ရှက်ကို မရှိဘူး။",
+   "en": "No f***ing shame at all.",
+   "gap": 0.45,
+   "tag": "joke"
+  },
+  {
+   "id": "s04",
+   "v": "boy",
+   "style": "weak, fake sick young man, coughing",
+   "text": "အမေ၊ သား ဆေးရုံ တက်နေရတယ်။",
+   "en": "\"Mom... I am in the hospital.\"",
+   "gap": 0.4,
+   "tag": "joke"
+  },
+  {
+   "id": "m02",
+   "v": "mom",
+   "style": "warm Burmese mother, gentle, worried, clear pronunciation",
+   "text": "သားရယ်၊ နောက်က ပင်လယ်ကြီး လှလိုက်တာ။",
+   "en": "\"Son, what a lovely ocean behind you.\"",
+   "gap": 0.7,
+   "tag": "joke"
+  },
+  {
+   "id": "s05",
+   "v": "boy",
+   "style": "panicking young man",
+   "text": "ဆေးရုံက ကမ်းခြေမှာ ရှိတာ အမေ။",
+   "en": "\"The hospital is ON the beach, Mom.\"",
+   "gap": 0.5,
+   "tag": "joke"
+  },
+  {
+   "id": "h21",
+   "v": "bil",
+   "style": "deep, slow, friendly",
+   "text": "ဘီလူး အမေ့ကို မလိမ်ဘူး။",
+   "en": "\"Ogre never lie to mother.\"",
+   "gap": 0.5,
+   "tag": "joke"
+  },
+  {
+   "id": "n25",
+   "v": "nar",
+   "style": "angry street comedian, fast, loud, roasting",
+   "text": "ဘီလူးတောင် အမေ့ကို ချစ်တတ်တယ်။ မင်းက ဘာကောင်လဲ။",
+   "en": "Even an OGRE loves his mother.|So what the f*** are you?",
+   "gap": 0.5,
+   "tag": "joke"
+  },
+  {
+   "id": "n10",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "ပိုက်ဆံ ကုန်တော့၊ စော်လည်း ကုန်ရော။",
+   "en": "Money gone. Girl gone.",
+   "gap": 0.35,
+   "tag": "joke"
+  },
+  {
+   "id": "b23",
+   "v": "pit",
+   "style": "deep, sleepy, very polite",
+   "text": "ကိုကို၊ ကျွန်တော် စာကြိုးစားတော့မယ် ခင်ဗျာ။",
+   "en": "\"Babe, I need to focus on my studies, sir.\"",
+   "gap": 0.5,
+   "tag": "joke"
+  },
+  {
+   "id": "s06",
+   "v": "boy",
+   "style": "shocked young man, crying",
+   "text": "ဒီမှာ စာကြိုးစားတဲ့လူ ရှိသေးတာလား။",
+   "en": "\"Wait, people actually STUDY here?\"",
+   "gap": 0.5,
+   "tag": "joke"
+  },
+  {
+   "id": "n11",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "အဲဒီအချိန်မှာ အမေ ဖုန်းဆက်တယ်။",
+   "en": "Then Mom calls.",
+   "gap": 0.5,
+   "tag": "joke"
+  },
+  {
+   "id": "m03",
+   "v": "mom",
+   "style": "warm Burmese mother, gentle, worried, clear pronunciation",
+   "text": "သား၊ ထမင်း စားပြီးပြီလား။",
+   "en": "\"Son, have you eaten?\"",
+   "gap": 0.8,
+   "tag": "joke"
+  },
+  {
+   "id": "n12",
+   "v": "nar",
+   "style": "quiet, sincere storyteller, slow",
+   "text": "လိမ်နေမှန်း အမေ သိတယ်။ ဒါပေမဲ့ မင်း ဗိုက်ဆာမှာကို ပိုစိုးရိမ်တယ်။",
+   "en": "She knows you are lying.|She just worries more that you are hungry.",
+   "gap": 0.7,
+   "tag": "joke"
+  },
+  {
+   "id": "m04",
+   "v": "mom",
+   "style": "suddenly stern Burmese mother, firm",
+   "text": "စားပြီးရင် ပြန်လာခဲ့။ ဖိနပ် အဆင်သင့်ပဲ။",
+   "en": "\"Good. Then come home.|The slipper is ready.\"",
+   "gap": 0.5,
+   "tag": "joke"
+  },
+  {
+   "id": "n13",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "ဖိနပ်က လေယာဉ်တောင် မစောင့်ဘူး။",
+   "en": "The slipper did not wait for the plane.",
+   "gap": 0.9,
+   "tag": "joke"
+  },
+  {
+   "id": "n14",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "မင်းသူငယ်ချင်းရဲ့ စာအုပ်မှာ ဇစ်ပါရင်၊ ဒီဗီဒီယိုကို ပို့လိုက်။",
+   "en": "If your friend's book has a zipper,|send him this video.",
+   "gap": 0.9,
+   "tag": "ask"
+  }
+ ]
+}
