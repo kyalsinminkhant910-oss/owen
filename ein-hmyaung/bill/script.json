@@ -1,0 +1,82 @@
+{
+ "id": "bill",
+ "tail": 0,
+ "my": "ဘယ်သူ ရှင်းမှာလဲ",
+ "en": "Who is paying?",
+ "lines": [
+  {
+   "k": 1,
+   "w": "htoo",
+   "my": "ဟေ့! ငါ ရှင်းမယ်!",
+   "en": "Hey! I'M paying!",
+   "st": "loud, generous, laughing, very natural",
+   "gap": 0.0
+  },
+  {
+   "k": 2,
+   "w": "phyo",
+   "my": "ဟာ! မဟုတ်တာ အစ်ကို! ကျွန်တော် ရှင်းမယ်!",
+   "en": "No way, brother! I'M paying!",
+   "st": "loud, friendly, insisting, natural",
+   "gap": -0.05
+  },
+  {
+   "k": 3,
+   "w": "htoo",
+   "my": "ငါက အကြီးကွ! ငါ ရှင်းမယ်!",
+   "en": "I'm OLDER! I'M paying!",
+   "st": "louder, insisting, pulling hard, out of breath",
+   "gap": -0.05
+  },
+  {
+   "k": 4,
+   "w": "phyo",
+   "my": "မရဘူး! မရဘူး! ကျွန်တော် ရှင်းမယ်!",
+   "en": "No! NO! I'M PAYING!",
+   "st": "shouting, straining, pulling hard",
+   "gap": 0.05
+  },
+  {
+   "k": 5,
+   "w": "aun",
+   "my": "ကဲ! ဘယ်သူ ရှင်းမှာလဲ!",
+   "en": "RIGHT! So WHO is paying?!",
+   "st": "loud, sharp, impatient shop owner",
+   "gap": 0.0
+  },
+  {
+   "k": "s1",
+   "w": "",
+   "d": 2.6
+  },
+  {
+   "k": 6,
+   "w": "htoo",
+   "my": "မင်း... အရမ်း ရှင်းချင်နေတာ မဟုတ်လား။",
+   "en": "You... really wanted to pay, right?",
+   "st": "very quiet, sweet, awkward, sheepish",
+   "gap": 0.35
+  },
+  {
+   "k": 7,
+   "w": "phyo",
+   "my": "အကြီးကို... လေးစားရမယ်လေ။",
+   "en": "One must... respect elders.",
+   "st": "very quiet, polite, awkward, sheepish",
+   "gap": 1.0
+  },
+  {
+   "k": 8,
+   "w": "gek",
+   "my": "ခုနကတော့ နှစ်ယောက်လုံး သူဌေး။",
+   "en": "A minute ago, both were millionaires.",
+   "st": "dry, flat, deadpan",
+   "gap": 0.35
+  },
+  {
+   "k": "s2",
+   "w": "",
+   "d": 2.0
+  }
+ ]
+}

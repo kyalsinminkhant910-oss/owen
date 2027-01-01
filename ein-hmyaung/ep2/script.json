@@ -1,0 +1,460 @@
+{
+ "id": "ep2",
+ "tail": 1.7,
+ "my": "ဒီနေ့ ငါရှင်းမယ်",
+ "en": "Today I'm paying",
+ "lines": [
+  {
+   "k": 1,
+   "w": "htoo",
+   "my": "စားကြ! စားကြ! ဒီနေ့ ငါရှင်းမယ်!",
+   "en": "Eat! Eat! Today I'M PAYING!",
+   "st": "huge generous friendly shout, showing off",
+   "gap": 0.35,
+   "cap": [
+    [
+     "စားကြ! စားကြ!",
+     "Eat! Eat!",
+     0
+    ],
+    [
+     "ဒီနေ့ ငါရှင်းမယ်!",
+     "Today I'M PAYING!",
+     0.45
+    ]
+   ]
+  },
+  {
+   "k": 2,
+   "w": "gek",
+   "my": "ဒီလူ လိမ်နေတယ်။",
+   "en": "This man is lying.",
+   "st": "dry, flat, deadpan",
+   "gap": 0.6
+  },
+  {
+   "k": 3,
+   "w": "gek",
+   "my": "သူ့ပိုက်ဆံအိတ်က၊ နှစ်ထောင့်ဆယ့်ကိုး ကတည်းက ပျောက်နေတာ။",
+   "en": "His wallet has been missing since 2019.",
+   "st": "dry, flat, deadpan",
+   "gap": 0.3,
+   "cap": [
+    [
+     "သူ့ပိုက်ဆံအိတ်က၊",
+     "His wallet",
+     0
+    ],
+    [
+     "နှစ်ထောင့်ဆယ့်ကိုး ကတည်းက",
+     "since 2019",
+     0.3
+    ],
+    [
+     "ပျောက်နေတာ။",
+     "has been missing.",
+     0.75
+    ]
+   ]
+  },
+  {
+   "k": 4,
+   "w": "gek",
+   "my": "ဒါပေမဲ့ သူ့ဗိုက်က၊ တစ်ခါမှ မပျောက်ဘူး။",
+   "en": "His belly, never.",
+   "st": "dry, flat, deadpan",
+   "gap": 0.45,
+   "cap": [
+    [
+     "ဒါပေမဲ့ သူ့ဗိုက်က၊",
+     "But his belly?",
+     0
+    ],
+    [
+     "တစ်ခါမှ မပျောက်ဘူး။",
+     "Never missing. Not once.",
+     0.5
+    ]
+   ]
+  },
+  {
+   "k": 5,
+   "w": "gek",
+   "my": "ဒီနှစ်ယောက်လည်း၊ ဒီနေ့မှ တကယ် တွေ့ကြတာ။ အလကား စားရမယ် ဆိုလို့။",
+   "en": "These two finally met for real today. Because the food is free.",
+   "st": "dry nature documentary narrator, tired",
+   "gap": 0.4,
+   "cap": [
+    [
+     "ဒီနှစ်ယောက်လည်း၊",
+     "And these two?",
+     0
+    ],
+    [
+     "ဒီနေ့မှ တကယ် တွေ့ကြတာ။",
+     "Today they finally met.",
+     0.25
+    ],
+    [
+     "အလကား စားရမယ် ဆိုလို့။",
+     "Because the food is free.",
+     0.62
+    ]
+   ]
+  },
+  {
+   "k": 6,
+   "w": "phyo",
+   "my": "ကိုထူး၊ တကယ် ရှင်းမှာလား။",
+   "en": "Ko Htoo, are you REALLY paying?",
+   "st": "suspicious, mouth full, hopeful",
+   "gap": 0.2
+  },
+  {
+   "k": 7,
+   "w": "htoo",
+   "my": "ဟာ! ငါ့ကို မယုံဘူးလား! ညီအစ်ကိုတွေပဲ!",
+   "en": "What! You don't trust me? We're BROTHERS!",
+   "st": "loud, fake hurt, very friendly",
+   "gap": 0.4,
+   "cap": [
+    [
+     "ဟာ! ငါ့ကို မယုံဘူးလား!",
+     "What! You don't trust me?!",
+     0
+    ],
+    [
+     "ညီအစ်ကိုတွေပဲ!",
+     "We're BROTHERS!",
+     0.62
+    ]
+   ]
+  },
+  {
+   "k": 8,
+   "w": "gek",
+   "my": "သူက ညီအစ်ကိုလို့ ခေါ်ရင်၊ ပိုက်ဆံအိတ်ကို ဖွက်ထားပါ။",
+   "en": "When he calls you brother, hide your wallet.",
+   "st": "dry, giving a safety warning",
+   "gap": 0.45,
+   "cap": [
+    [
+     "သူက ညီအစ်ကိုလို့ ခေါ်ရင်၊",
+     "When he calls you brother,",
+     0
+    ],
+    [
+     "ပိုက်ဆံအိတ်ကို ဖွက်ထားပါ။",
+     "hide your wallet.",
+     0.48
+    ]
+   ]
+  },
+  {
+   "k": 9,
+   "w": "aun",
+   "my": "စုစုပေါင်း၊ နှစ်သောင်းငါးထောင် ကျပါတယ်!",
+   "en": "The total is... 25,000!",
+   "st": "loud cheerful, speaking slowly and clearly, announcing a price",
+   "gap": 0,
+   "cap": [
+    [
+     "စုစုပေါင်း၊",
+     "The total is...",
+     0
+    ],
+    [
+     "နှစ်သောင်းငါးထောင် ကျပါတယ်!",
+     "TWENTY-FIVE THOUSAND!",
+     0.35
+    ]
+   ]
+  },
+  {
+   "k": "s1",
+   "w": "",
+   "d": 1.9
+  },
+  {
+   "k": 10,
+   "w": "gek",
+   "my": "ကြည့်ထားပါ။ ဒါက သဘာဝတရားပါပဲ။",
+   "en": "Watch closely. This is nature.",
+   "st": "whispering nature documentary narrator, deadpan",
+   "gap": 0.4,
+   "cap": [
+    [
+     "ကြည့်ထားပါ။",
+     "Watch closely.",
+     0
+    ],
+    [
+     "ဒါက သဘာဝတရားပါပဲ။",
+     "This is nature.",
+     0.35
+    ]
+   ]
+  },
+  {
+   "k": 11,
+   "w": "htoo",
+   "my": "ဟာ! ငါ့ပိုက်ဆံအိတ်! ငါ့ပိုက်ဆံအိတ် ပျောက်နေပြီ!",
+   "en": "Oh no! My wallet! MY WALLET IS GONE!",
+   "st": "terrible fake panic, overacting like a soap opera",
+   "gap": 0.4,
+   "cap": [
+    [
+     "ဟာ! ငါ့ပိုက်ဆံအိတ်!",
+     "Oh no! My wallet!",
+     0
+    ],
+    [
+     "ငါ့ပိုက်ဆံအိတ် ပျောက်နေပြီ!",
+     "MY WALLET IS GONE!",
+     0.42
+    ]
+   ]
+  },
+  {
+   "k": 12,
+   "w": "gek",
+   "my": "ဘယ်ဘက် အိတ်ကပ်ထဲမှာ ရှိတယ်။",
+   "en": "It's in his left pocket.",
+   "st": "dry, flat, deadpan",
+   "gap": 0.4
+  },
+  {
+   "k": 13,
+   "w": "phyo",
+   "my": "ဟဲလို အမေ! ဟုတ်ကဲ့! အခုပဲ ပြန်လာပြီ!",
+   "en": "Hello, Mum? Yes! Coming home right now!",
+   "st": "panicked fake phone call, talking too fast",
+   "gap": 0.4,
+   "cap": [
+    [
+     "ဟဲလို အမေ!",
+     "Hello, MUM?",
+     0
+    ],
+    [
+     "ဟုတ်ကဲ့! အခုပဲ ပြန်လာပြီ!",
+     "Yes! Coming home right now!",
+     0.4
+    ]
+   ]
+  },
+  {
+   "k": 14,
+   "w": "gek",
+   "my": "ဖုန်းက ပြောင်းပြန်ကြီး။",
+   "en": "The phone is upside down.",
+   "st": "dry, flat, deadpan",
+   "gap": 0.45
+  },
+  {
+   "k": 15,
+   "w": "nini",
+   "my": "ငါက ဝိတ်ချနေတာ။ ရေပဲ သောက်တာ။",
+   "en": "I'm on a diet. I only had water.",
+   "st": "innocent, sweet, lying confidently",
+   "gap": 0.35,
+   "cap": [
+    [
+     "ငါက ဝိတ်ချနေတာ။",
+     "I'm on a diet.",
+     0
+    ],
+    [
+     "ရေပဲ သောက်တာ။",
+     "I only had water.",
+     0.52
+    ]
+   ]
+  },
+  {
+   "k": 16,
+   "w": "gek",
+   "my": "ပလာတာ ခုနစ်ချပ်။ သူ စားသွားတာ။",
+   "en": "Seven palatas. She ate them.",
+   "st": "dry, flat, deadpan",
+   "gap": 0.45,
+   "cap": [
+    [
+     "ပလာတာ ခုနစ်ချပ်။",
+     "Seven palatas.",
+     0
+    ],
+    [
+     "သူ စားသွားတာ။",
+     "All her.",
+     0.5
+    ]
+   ]
+  },
+  {
+   "k": 17,
+   "w": "aun",
+   "my": "ငါ့ဆိုင်မှာ အကြွေး မရဘူးနော်!",
+   "en": "NO CREDIT in my shop!",
+   "st": "angry middle-aged tea shop owner, threatening",
+   "gap": 0.3
+  },
+  {
+   "k": 18,
+   "w": "htoo",
+   "my": "နေဦး! အန်တီက ကျွန်တော့်ကို တစ်သောင်း ပေးစရာရှိတယ်!",
+   "en": "Wait! Auntie owes ME ten thousand!",
+   "st": "suddenly remembering, accusing, loud",
+   "gap": 0.12,
+   "cap": [
+    [
+     "နေဦး!",
+     "WAIT!",
+     0
+    ],
+    [
+     "အန်တီက ကျွန်တော့်ကို တစ်သောင်း ပေးစရာရှိတယ်!",
+     "Auntie owes ME 10,000!",
+     0.2
+    ]
+   ]
+  },
+  {
+   "k": 19,
+   "w": "aun",
+   "my": "ဟဲ့! နီနီက ငါ့ကို တစ်သောင်း ပေးစရာရှိတယ်!",
+   "en": "Hey! Nini owes ME ten thousand!",
+   "st": "angry, pointing, loud",
+   "gap": 0.1,
+   "cap": [
+    [
+     "ဟဲ့!",
+     "HEY!",
+     0
+    ],
+    [
+     "နီနီက ငါ့ကို တစ်သောင်း ပေးစရာရှိတယ်!",
+     "Nini owes ME 10,000!",
+     0.14
+    ]
+   ]
+  },
+  {
+   "k": 20,
+   "w": "nini",
+   "my": "ဖြိုးက ငါ့ကို တစ်သောင်း ပေးစရာရှိတယ်!",
+   "en": "Phyo owes ME ten thousand!",
+   "st": "angry, pointing, shouting",
+   "gap": 0.1
+  },
+  {
+   "k": 21,
+   "w": "phyo",
+   "my": "ကိုထူးက ကျွန်တော့်ကို တစ်သောင်း ပေးစရာရှိတယ်!",
+   "en": "Ko Htoo owes ME ten thousand!",
+   "st": "angry, pointing, shouting",
+   "gap": 0
+  },
+  {
+   "k": "s2",
+   "w": "",
+   "d": 1.7
+  },
+  {
+   "k": 22,
+   "w": "sis",
+   "my": "တစ်ယောက်လောက် ပေးလိုက်ရင်၊ အားလုံး ကျေပြီပေါ့။",
+   "en": "If just one person paid, everyone would be even.",
+   "st": "bored, dry, explaining something obvious",
+   "gap": 0.4,
+   "cap": [
+    [
+     "တစ်ယောက်လောက် ပေးလိုက်ရင်၊",
+     "If just ONE of them paid,",
+     0
+    ],
+    [
+     "အားလုံး ကျေပြီပေါ့။",
+     "everybody would be even.",
+     0.58
+    ]
+   ]
+  },
+  {
+   "k": 23,
+   "w": "gek",
+   "my": "သူတို့ မသိဘူး။ နှစ်ထောင့်ဆယ့်ကိုး ကတည်းကပါ။",
+   "en": "They don't know that. Since 2019.",
+   "st": "dry, flat, deadpan",
+   "gap": 0.5,
+   "cap": [
+    [
+     "သူတို့ မသိဘူး။",
+     "They don't know that.",
+     0
+    ],
+    [
+     "နှစ်ထောင့်ဆယ့်ကိုး ကတည်းကပါ။",
+     "Since 2019.",
+     0.4
+    ]
+   ]
+  },
+  {
+   "k": 24,
+   "w": "htoo",
+   "my": "ငါ ပိုက်ဆံအိတ် သွားယူလိုက်ဦးမယ်!",
+   "en": "I'll just go and get my wallet!",
+   "st": "fake cheerful, escaping quickly",
+   "gap": 0.1
+  },
+  {
+   "k": 25,
+   "w": "phyo",
+   "my": "လမ်းရောက်နေပြီ အမေ! လမ်းရောက်နေပြီ!",
+   "en": "I'm on my way, Mum! I'm on my way!",
+   "st": "panicked, running away, shouting",
+   "gap": 0.1
+  },
+  {
+   "k": 26,
+   "w": "nini",
+   "my": "ဟဲလို! လိုင်းမကောင်းဘူး! ဟဲလို!",
+   "en": "Hello? Bad line! HELLO?!",
+   "st": "fake phone call, escaping, shouting",
+   "gap": 0.35
+  },
+  {
+   "k": 27,
+   "w": "aun",
+   "my": "ဟဲ့! ပြန်လာခဲ့ကြ! ငါ့ပိုက်ဆံ!",
+   "en": "HEY! Come back! MY MONEY!",
+   "st": "angry, shouting clearly",
+   "gap": 0.9
+  },
+  {
+   "k": 28,
+   "w": "aun",
+   "my": "အမလေး! ပိုက်ဆံအိတ် ကြီးပါလား!",
+   "en": "Well, well! A WALLET!",
+   "st": "happy, surprised, delighted",
+   "gap": 0.45
+  },
+  {
+   "k": 29,
+   "w": "aun",
+   "my": "နင် ဘာမှ မမြင်ဘူးနော်! ကြားလား!",
+   "en": "YOU saw nothing! Got it?!",
+   "st": "threatening, firm, bossy",
+   "gap": 0.6
+  },
+  {
+   "k": 30,
+   "w": "gek",
+   "my": "ကျွန်တော် ဘာမှ မမြင်ပါဘူး။",
+   "en": "I saw nothing.",
+   "st": "dry, flat, lying calmly",
+   "gap": 1.1
+  }
+ ]
+}

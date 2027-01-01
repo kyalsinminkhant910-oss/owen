@@ -1,0 +1,10 @@
+<!DOCTYPE html><meta charset="utf-8"><style>body{margin:0}</style><script type="importmap">{"imports":{"three":"/three/build/three.module.js","three/addons/":"/three/examples/jsm/"}}</script><script type="module">
+import * as THREE from 'three';import {ink,printer} from './ink.js';import {loadHuman,loadBVH,play,reach,hand,worldP,V} from './human.js';import {PHYO,NINI} from './cast.js';
+const P=printer(1500,1100);document.body.append(P.el);const s=new THREE.Scene(),cam=new THREE.PerspectiveCamera(28,15/11,.5,150);
+s.add(new THREE.AmbientLight('#fff',.75));const k=new THREE.DirectionalLight('#fff',3.1);k.position.set(-10,22,20);k.castShadow=true;k.shadow.mapSize.set(2048,2048);Object.assign(k.shadow.camera,{left:-22,right:22,top:20,bottom:-20,far:80});k.shadow.normalBias=.06;k.shadow.bias=-.0006;s.add(k);
+const fl=new THREE.Mesh(new THREE.PlaneGeometry(200,200),ink({tone:1}));fl.rotation.x=-Math.PI/2;fl.position.y=-8.2;fl.receiveShadow=true;s.add(fl);
+const a=await PHYO(),b=await NINI(),M=await loadBVH('/mocap/018/18_10.bvh'),N=await loadBVH('/mocap/019/19_10.bvh');window.D={a,b};s.add(a.g,b.g);
+const full=new URLSearchParams(location.search).get('v')!=='face';
+if(full){play(a,M,700);play(b,N,700);a.g.position.set(-5.5,0,0);b.g.position.set(5.5,-.6,0);a.b('root').quaternion.identity();b.b('root').quaternion.identity();cam.position.set(0,2,40);cam.lookAt(0,.2,0)}else{a.g.position.set(-1.7,0,0);b.g.position.set(1.7,.6,0);a.g.rotation.y=.35;b.g.rotation.y=-.3;cam.position.set(0,7,13);cam.lookAt(0,6.4,0);const w=worldP(a,a.b('head'));a.rest();b.rest();reach(a,'R',V(-1.15,6.95,.75),V(-.6,-1,.1));hand(a,'R',V(.1,1,-.05),V(1,0,.1),.5,.4);reach(b,'L',V(2.0,6.2,1.6),V(.8,-1,0));hand(b,'L',V(0,1,0),V(0,0,1),0,0);a.face({open:.9,wideL:.6,wideR:.6,upL:.8,upR:.8});b.face({madL:1,madR:1,frown:.6,slitL:.3,slitR:.3})}
+s.updateMatrixWorld(true);P.draw(s,cam);const t=performance.now();for(let i=0;i<4;i++){P.draw(s,cam,i);P.r.getContext().readPixels(0,0,1,1,6408,5121,new Uint8Array(4))}window.ms=(performance.now()-t)/4;window.ok=1;
+</script>

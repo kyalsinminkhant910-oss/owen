@@ -1,0 +1,9 @@
+// Export one episode as a 1080x1920 MP4 for TikTok, Reels or Shorts. usage: node video.js fuel out.mp4
+const {chromium}=require('playwright'),{spawn}=require('child_process'),fs=require('fs'),path=require('path');const [,,id,out]=process.argv,FPS=24,R=path.join(__dirname,'..');
+(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:540,height:960},deviceScaleFactor:2});p.on('pageerror',e=>{console.log(e.message);process.exit(1)});
+await p.setContent(`<!DOCTYPE html><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@600;800&family=Baloo+2:wght@600;800&display=block"><style>body{margin:0;overflow:hidden}${fs.readFileSync(R+'/caption.css','utf8')}</style><div class="pic" style="width:540px"><svg id="s"></svg><div class="top" id="tp"></div><div class="cap" id="cp"></div></div>`);
+for(const f of ['art.js','episodes.js'])await p.addScriptTag({path:R+'/'+f});
+const dur=await p.evaluate(async id=>{window.E=EPS.find(e=>e.id===id);Toon.mount(document.getElementById('s'));let k='';window.go=t=>{const r=Toon.render(E,t),h=r.intro||r.outro,n=(h?'x':r.i)+(t<3.6);if(n===k)return;k=n;tp.innerHTML=h||t>=3.6?'':`<span>${E.my}</span>`;cp.innerHTML=h||!r.L.w?'':`<p>${r.L.my}<b>${r.L.en}</b></p>`};go(1);go(4);await document.fonts.ready;await new Promise(r=>setTimeout(r,800));return E.dur},id);
+const f=spawn('ffmpeg',['-y','-loglevel','error','-f','image2pipe','-framerate',FPS,'-c:v','mjpeg','-i','-','-i',`${R}/audio/${id}.mp3`,'-c:v','libx264','-preset','veryfast','-crf','22','-pix_fmt','yuv420p','-c:a','aac','-b:a','160k','-shortest','-movflags','+faststart',out],{stdio:['pipe','inherit','inherit']});
+for(let i=0;i<dur*FPS;i++){await p.evaluate(t=>go(t),i/FPS);if(!f.stdin.write(await p.screenshot({type:'jpeg',quality:88})))await new Promise(r=>f.stdin.once('drain',r))}
+f.stdin.end();await new Promise(r=>f.on('close',r));await b.close();console.log('done',id,dur)})();

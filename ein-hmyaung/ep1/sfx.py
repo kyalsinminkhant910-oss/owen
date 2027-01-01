@@ -1,0 +1,15 @@
+# sound effects, run inside mix.py
+add(F,0,sfx('hit')*.8);add(F,S(2)-.12,sfx('boom')*.8);add(F,Z(2)+.02,sfx('hit')*1.6);tick(Z(2)+.55,S(4)-.2)
+whoosh(U(3,.85),.3,.35)
+for q in np.arange(S(4)+.25,Z(4)+.4,.62):z=T(.16);add(F,q,lp(noise(.16),50)*np.exp(-z*28)*1.5)
+for q in np.arange(S(4)+.1,Z(4)+.3,.37):z=T(.07);n=noise(.07);add(F,q,(n-lp(n,7))*np.sin(np.pi*z/.07)*.05)
+add(F,S(5)-.1,sfx('hit')*.9);add(F,S(7)-.1,sfx('boom')*.5)
+for i,q in enumerate(np.arange(S(8),U(8,.33),.07)):add(F,q,ding(2300 if i%2 else 1850,.04,.07))
+add(F,U(8,.33)-.05,sfx('ding')*.6);water(U(8,.33),S(9)-.08,.12);water(S(9)-.06,S(10)-.08,.03);water(S(10)-.06,Z(10)+.3,.15);add(F,S(9)-.1,sfx('hit')*.8)
+add(F,S(11)+.1,sfx('ding')*.0);add(F,S(12)-.15,sfx('boom')*.7);add(F,Z(12)+.05,sfx('off')*.5)
+a,b=S('s1'),Z('s1');[drip(q) for q in (a+.35,a+1.15,a+1.8)]
+z=T(.5)
+for q in np.arange(U(21,.62),Z(21),.23):n=noise(.2);add(F,q,(n-lp(n,5))*np.sin(np.pi*T(.2)/.2)*.05)
+add(F,Z(22)+.08,sfx('hit')*1.2);add(F,S(14)-.1,sfx('drone')*.8);whoosh(U(14,.42)-.2,.35,.6);add(F,U(14,.42)+.05,sfx('boing')*.8)
+for q in np.arange(S(15),S(16)-.08,.24):add(F,q,ding(3100+rng.uniform(-150,150),.18,.10))
+whoosh(U(15,.66),.6,.5);add(F,Z(15)+.12,sfx('scratch')*1.0);add(F,S(17)-.1,sfx('boom')*.6);add(F,Z(18)+.1,sfx('off')*.35)
