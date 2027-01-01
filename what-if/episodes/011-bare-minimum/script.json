@@ -1,0 +1,342 @@
+{
+ "id": "011-bare-minimum",
+ "title": "အနည်းဆုံးက သုံးလစာ",
+ "title_en": "Bare Minimum",
+ "lead": 0.2,
+ "studio": "3d",
+ "lines": [
+  {
+   "id": "q01",
+   "v": "kwe",
+   "style": "heartbroken stoned young man, slow, raspy, cool, clear pronunciation",
+   "text": "ငါ အကုန် ပေးခဲ့တယ်။ သူက ဘိုင်ဘိုင်ပဲ ပေးခဲ့တယ်။",
+   "en": "\"I gave her everything.|She gave me a bye-bye.\"",
+   "gap": 0.4,
+   "tag": "joke"
+  },
+  {
+   "id": "n20",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "ဒါ ကိုကွဲ။ ကောင်မလေးကြောင့် အသဲကွဲပြီး၊ စောက်ရမ်း ပြဲနေတဲ့ကောင်။",
+   "en": "Meet Ko Kwe. A girl broke his heart,|so now he is geeked as f***.",
+   "gap": 0.35,
+   "tag": "joke"
+  },
+  {
+   "id": "s20",
+   "v": "boy",
+   "style": "cheeky young man, giggling",
+   "text": "အစ်ကို ငိုနေတာလား။",
+   "en": "\"Bro, are you crying?\"",
+   "gap": 0.45,
+   "tag": "joke"
+  },
+  {
+   "id": "q02",
+   "v": "kwe",
+   "style": "heartbroken stoned young man, slow, raspy, cool, clear pronunciation",
+   "text": "မငိုဘူး။ မီးခိုး မျက်စိထဲ ဝင်တာ။",
+   "en": "\"No.|Smoke got in my eyes.\"",
+   "gap": 0.5,
+   "tag": "joke"
+  },
+  {
+   "id": "n21",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "ထီးလေးက အခုမှ လူကြီးဘဝထဲ ဝင်တာ။ လစာ သုံးသိန်း ရတယ်။",
+   "en": "Tee Lay just became an adult.|He earns 300,000 a month.",
+   "gap": 0.3,
+   "tag": "joke"
+  },
+  {
+   "id": "k01",
+   "v": "king",
+   "style": "strict pompous old general, clear pronunciation",
+   "text": "လူကြီးဘဝက ကြိုဆိုပါတယ်။ အိမ်လခ ပေး။",
+   "en": "\"Welcome to adulthood.|Pay your rent.\"",
+   "gap": 0.35,
+   "tag": "joke"
+  },
+  {
+   "id": "n22",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "လစာက ငါးမိနစ်ပဲ ခံတယ်။",
+   "en": "The salary lasted five minutes.",
+   "gap": 0.4,
+   "tag": "joke"
+  },
+  {
+   "id": "n03",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "အဲဒီအချိန်မှာ၊ မင်းသမီးလေး ရောက်လာတယ်။",
+   "en": "And then the princess arrives.",
+   "gap": 0.35,
+   "tag": "joke"
+  },
+  {
+   "id": "b01",
+   "v": "pit",
+   "style": "deep, sleepy, very polite",
+   "text": "ကိုကို၊ ယောက်ျားဆိုတာ အကုန် ပေးရမယ် ခင်ဗျာ။",
+   "en": "\"Babe, a real man pays for everything, sir.\"",
+   "gap": 0.4,
+   "tag": "joke"
+  },
+  {
+   "id": "s02",
+   "v": "boy",
+   "style": "cheeky young man, giggling",
+   "text": "တစ်ဝက်စီ ပေးရအောင်လေ။",
+   "en": "\"How about 50/50?\"",
+   "gap": 0.45,
+   "tag": "joke"
+  },
+  {
+   "id": "b02",
+   "v": "pit",
+   "style": "deep, sleepy, very polite",
+   "text": "တစ်ဝက်စီ ဟုတ်လား။ ရဲခေါ်မယ် ခင်ဗျာ။",
+   "en": "\"50/50?|I am calling the police, sir.\"",
+   "gap": 0.5,
+   "tag": "joke"
+  },
+  {
+   "id": "n04",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "ကားနဲ့ ကြိုရမယ်။ ဖုန်းအသစ် ဝယ်ပေးရမယ်။ ပန်းစည်းက နေ့တိုင်း။",
+   "en": "Pick her up by car.|Buy her a new phone.|Flowers every single day.",
+   "gap": 0.3,
+   "tag": "joke"
+  },
+  {
+   "id": "b03",
+   "v": "pit",
+   "style": "deep, sleepy, very polite",
+   "text": "ဒါ အနည်းဆုံးပဲ ခင်ဗျာ။",
+   "en": "\"That is the BARE MINIMUM, sir.\"",
+   "gap": 0.45,
+   "tag": "joke"
+  },
+  {
+   "id": "n05",
+   "v": "nar",
+   "style": "angry street comedian, fast, loud, roasting",
+   "text": "မင်းရဲ့ အနည်းဆုံးက၊ ငါ့ရဲ့ သုံးလစာကွာ။",
+   "en": "Your bare minimum is three f***ing paychecks.",
+   "gap": 0.45,
+   "tag": "joke"
+  },
+  {
+   "id": "s03",
+   "v": "boy",
+   "style": "cheeky young man, giggling",
+   "text": "မင်းကရော ဘာပေးမှာလဲ။",
+   "en": "\"And what do YOU bring?\"",
+   "gap": 0.5,
+   "tag": "joke"
+  },
+  {
+   "id": "b04",
+   "v": "pit",
+   "style": "deep, sleepy, very polite",
+   "text": "ကျွန်တော် ရှိနေပေးမယ် ခင်ဗျာ။",
+   "en": "\"My presence, sir.\"",
+   "gap": 0.55,
+   "tag": "joke"
+  },
+  {
+   "id": "n06",
+   "v": "nar",
+   "style": "angry street comedian, fast, loud, roasting",
+   "text": "ရေခဲသေတ္တာတောင် ရှိနေရင်း အေးပေးသေးတယ်ကွာ။",
+   "en": "Even a FRIDGE is present AND useful.",
+   "gap": 0.6,
+   "tag": "joke"
+  },
+  {
+   "id": "q03",
+   "v": "kwe",
+   "style": "heartbroken stoned young man, slow, raspy, cool, clear pronunciation",
+   "text": "ညီလေး၊ ဒီဇာတ်ကား ငါ ကြည့်ဖူးတယ်။ အဆုံးမှာ ငါ သေတယ်။",
+   "en": "\"Little bro, I have seen this movie.|I die at the end.\"",
+   "gap": 0.5,
+   "tag": "joke"
+  },
+  {
+   "id": "q04",
+   "v": "kwe",
+   "style": "heartbroken stoned young man, slow, raspy, cool, clear pronunciation",
+   "text": "အနည်းဆုံးဆိုတာ လေးစားတာ၊ မလိမ်တာ၊ ဂရုစိုက်တာ။",
+   "en": "\"Bare minimum is respect, honesty and care.\"",
+   "gap": 0.35,
+   "tag": "joke"
+  },
+  {
+   "id": "q05",
+   "v": "kwe",
+   "style": "heartbroken stoned young man, slow, raspy, cool, clear pronunciation",
+   "text": "လက်ဆောင်က အပိုပဲ။ အကြွေး မဟုတ်ဘူး။",
+   "en": "\"Gifts are extra. Not a debt.\"",
+   "gap": 0.4,
+   "tag": "joke"
+  },
+  {
+   "id": "q06",
+   "v": "kwe",
+   "style": "heartbroken stoned young man, slow, raspy, cool, clear pronunciation",
+   "text": "ငါ ဖုန်း ဝယ်ပေးတယ်။ အဲဒီဖုန်းနဲ့ပဲ ငါ့ကို ဘလော့တယ်။",
+   "en": "\"I bought her a phone.|She used it to block me.\"",
+   "gap": 0.6,
+   "tag": "joke"
+  },
+  {
+   "id": "h20",
+   "v": "bil",
+   "style": "deep, slow, friendly",
+   "text": "ဘီလူး ငိုချင်လာပြီ။",
+   "en": "\"Ogre want to cry now.\"",
+   "gap": 0.5,
+   "tag": "joke"
+  },
+  {
+   "id": "q07",
+   "v": "kwe",
+   "style": "heartbroken stoned young man, slow, raspy, cool, clear pronunciation",
+   "text": "တစ်ဝက်စီတိုင်းလည်း မမျှဘူး။ ပိုရတဲ့လူက ပိုပေး။",
+   "en": "\"50/50 is not always fair either.|Whoever earns more, pays more.\"",
+   "gap": 0.35,
+   "tag": "joke"
+  },
+  {
+   "id": "q08",
+   "v": "kwe",
+   "style": "heartbroken stoned young man, slow, raspy, cool, clear pronunciation",
+   "text": "အိမ်အလုပ် လုပ်တာလည်း ပေးတာပဲ။",
+   "en": "\"And housework counts as paying too.\"",
+   "gap": 0.4,
+   "tag": "joke"
+  },
+  {
+   "id": "s21",
+   "v": "boy",
+   "style": "cheeky young man, giggling",
+   "text": "ဒီကောင် ပြဲနေတာ ဟုတ်ရဲ့လား။",
+   "en": "\"Is this guy even geeked?\"",
+   "gap": 0.5,
+   "tag": "joke"
+  },
+  {
+   "id": "g01",
+   "v": "gho",
+   "style": "tired annoyed woman, clear pronunciation",
+   "text": "ငါ သေနေတာတောင်၊ ကိုယ့်မီတာခ ကိုယ်ပေးတယ်။",
+   "en": "\"I am DEAD and I still pay my bill.\"",
+   "gap": 0.5,
+   "tag": "joke"
+  },
+  {
+   "id": "n10",
+   "v": "nar",
+   "style": "angry street comedian, fast, loud, roasting",
+   "text": "သရဲတောင် ကိုယ့်ဟာကိုယ် ပေးတယ်။ မင်းက အသက်ရှိသေးတယ်လေ။",
+   "en": "Even a ghost pays her own way.|You are still ALIVE.",
+   "gap": 0.5,
+   "tag": "joke"
+  },
+  {
+   "id": "n11",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "ကောင်လေးတွေလည်း နားထောင်။ ပိုက်ဆံမရှိတာ အပြစ်မဟုတ်ဘူး။",
+   "en": "Boys, you listen too.|Being broke is not a crime.",
+   "gap": 0.35,
+   "tag": "joke"
+  },
+  {
+   "id": "n12",
+   "v": "nar",
+   "style": "angry street comedian, fast, loud, roasting",
+   "text": "တစ်နေကုန် အိပ်ပြီး၊ အနာဂတ် တည်ဆောက်နေတယ် မပြောနဲ့။",
+   "en": "Sleeping all day is not building a future.",
+   "gap": 0.35,
+   "tag": "joke"
+  },
+  {
+   "id": "h01",
+   "v": "bil",
+   "style": "deep, slow, friendly",
+   "text": "ဘီလူး အိပ်မက်ထဲမှာ တည်ဆောက်နေတာ။",
+   "en": "\"Ogre is building it in his dreams.\"",
+   "gap": 0.6,
+   "tag": "joke"
+  },
+  {
+   "id": "q09",
+   "v": "kwe",
+   "style": "sincere, quiet, warm young man, slow, clear pronunciation",
+   "text": "ရုန်းကန်နေချိန် ဘေးမှာ ရှိပေးတဲ့သူကို၊ အောင်မြင်ချိန်မှာ မမေ့နဲ့။",
+   "en": "\"Never forget who stood by you when you win.\"",
+   "gap": 0.6,
+   "tag": "joke"
+  },
+  {
+   "id": "b05",
+   "v": "pit",
+   "style": "deep, sleepy, very polite",
+   "text": "ကိုကို၊ ဒီနေ့ ကျွန်တော် ရှင်းမယ် ခင်ဗျာ။",
+   "en": "\"Babe, today it is on me, sir.\"",
+   "gap": 0.45,
+   "tag": "joke"
+  },
+  {
+   "id": "s04",
+   "v": "boy",
+   "style": "crying happily, shouting, clear pronunciation",
+   "text": "ငါ့ကို လက်ထပ်ပါ။",
+   "en": "\"MARRY ME!\"",
+   "gap": 0.5,
+   "tag": "joke"
+  },
+  {
+   "id": "k02",
+   "v": "king",
+   "style": "strict pompous old general, clear pronunciation",
+   "text": "စုစုပေါင်း ငါးသိန်း။",
+   "en": "\"Total: 500,000.\"",
+   "gap": 0.7,
+   "tag": "joke"
+  },
+  {
+   "id": "b06",
+   "v": "pit",
+   "style": "deep, sleepy, very polite",
+   "text": "ကိုကို၊ တစ်ဝက်စီ ပေးရအောင် ခင်ဗျာ။",
+   "en": "\"Babe... how about 50/50, sir?\"",
+   "gap": 0.8,
+   "tag": "joke"
+  },
+  {
+   "id": "q10",
+   "v": "kwe",
+   "style": "heartbroken stoned young man, slow, raspy, cool, clear pronunciation",
+   "text": "ငါ ပြောသားပဲ။",
+   "en": "\"I told you.\"",
+   "gap": 0.7,
+   "tag": "joke"
+  },
+  {
+   "id": "n14",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "မင်းတို့ရော။ တစ်ဝက်စီလား၊ တစ်ယောက်တည်းလား။ ကော်မန့်မှာ ရန်ဖြစ်ကြ။",
+   "en": "What about you?|50/50, or one person pays?|Fight in the comments.",
+   "gap": 0.9,
+   "tag": "ask"
+  }
+ ]
+}
