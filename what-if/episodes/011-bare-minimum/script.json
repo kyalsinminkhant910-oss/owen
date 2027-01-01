@@ -288,7 +288,7 @@
    "id": "b05",
    "v": "pit",
    "style": "deep, sleepy, very polite",
-   "text": "ကိုကို၊ ဒီနေ့ ကျွန်တော် ရှင်းမယ် ခင်ဗျာ။",
+   "text": "ဒီနေ့ ကျွန်တော် ရှင်းမယ် ခင်ဗျာ။",
    "en": "\"Babe, today it is on me, sir.\"",
    "gap": 0.45,
    "tag": "joke"
@@ -297,7 +297,7 @@
    "id": "s04",
    "v": "boy",
    "style": "crying happily, shouting, clear pronunciation",
-   "text": "ငါ့ကို လက်ထပ်ပါ။",
+   "text": "ငါနဲ့ လက်ထပ်ပါ။",
    "en": "\"MARRY ME!\"",
    "gap": 0.5,
    "tag": "joke"
