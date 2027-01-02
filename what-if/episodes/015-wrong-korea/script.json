@@ -1,0 +1,417 @@
+{
+ "id": "015-wrong-korea",
+ "title": "လေယာဉ်မှားစီးတဲ့ကောင်တွေ",
+ "title_en": "Wrong Korea",
+ "studio": "3d",
+ "lead": 0.35,
+ "lines": [
+  {
+   "id": "n01",
+   "v": "nar",
+   "style": "angry street comedian, fast, loud, roasting",
+   "text": "တောင်ကိုရီးယား သွားမလို့၊ မြောက်ကိုရီးယား ရောက်သွားတဲ့ ကောင်တွေကွာ။",
+   "en": "They wanted SOUTH Korea. They f***ing landed in the NORTH.",
+   "gap": 0.35,
+   "tag": "joke"
+  },
+  {
+   "id": "n02",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "တစ်ညလုံး ပြဲပြီး၊ ကောင်တွေ လေဆိပ်ရောက်နေတယ်။",
+   "en": "Geeked all night, and now they are at the airport.",
+   "gap": 0.35,
+   "tag": "joke"
+  },
+  {
+   "id": "s01",
+   "v": "boy",
+   "style": "cheeky young man, giggling",
+   "text": "ကိုရီးယား။ အဲဒါပဲ။ တက်ကြ။",
+   "en": "\"Korea.|That one.|Get on.\"",
+   "gap": 0.35,
+   "tag": "joke"
+  },
+  {
+   "id": "b01",
+   "v": "pit",
+   "style": "deep, sleepy, very polite",
+   "text": "ကိုရီးယား နှစ်ခုရှိတယ် ခင်ဗျာ။",
+   "en": "\"There are two Koreas, sir.\"",
+   "gap": 0.35,
+   "tag": "joke"
+  },
+  {
+   "id": "s02",
+   "v": "boy",
+   "style": "cheeky young man, giggling",
+   "text": "ဒါဆို နှစ်ဆ ပျော်ရမယ်။",
+   "en": "\"Then it is double the fun.\"",
+   "gap": 0.55,
+   "tag": "joke"
+  },
+  {
+   "id": "n03",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "လေယာဉ်ပေါ်မှာလည်း၊ တစ်ယောက်မှ မရိပ်မိဘူး။",
+   "en": "On the plane, still nobody notices.",
+   "gap": 0.35,
+   "tag": "joke"
+  },
+  {
+   "id": "l01",
+   "v": "lw",
+   "style": "very stoned young man, slow, sleepy, dreamy, clear pronunciation",
+   "text": "လေယာဉ်က မပျံဘူး။ ငါတို့ပဲ ပျံနေတာ။",
+   "en": "\"The plane is not flying.|WE are.\"",
+   "gap": 0.45,
+   "tag": "joke"
+  },
+  {
+   "id": "m01",
+   "v": "max",
+   "style": "vain male model, deep, slow, whispering, very serious, clear pronunciation",
+   "text": "ဆိုးလ်ရောက်ရင်၊ မေးရိုးအသစ် လုပ်မယ်။",
+   "en": "\"In Seoul, I am getting a new jaw.\"",
+   "gap": 0.35,
+   "tag": "joke"
+  },
+  {
+   "id": "q01",
+   "v": "kwe",
+   "style": "heartbroken stoned man, slow, raspy, cool, clear pronunciation",
+   "text": "ကိုရီးယားကားထဲကလို၊ ငါ့စော် ပြန်လာမယ်။",
+   "en": "\"Like in a K-drama, my girl will come back.\"",
+   "gap": 0.35,
+   "tag": "joke"
+  },
+  {
+   "id": "h01",
+   "v": "bil",
+   "style": "deep, slow, friendly",
+   "text": "ဘီလူး ကင်မ်ချီ ဆယ်အိုး စားမယ်။",
+   "en": "\"Ogre eat ten jars of kimchi.\"",
+   "gap": 0.6,
+   "tag": "joke"
+  },
+  {
+   "id": "n04",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "ဆင်းလိုက်တော့၊ လမ်းက အကျယ်ကြီး။ ကားက မရှိသလောက်ပဲ။",
+   "en": "They land. Huge roads.|Hardly any cars.",
+   "gap": 0.35,
+   "tag": "joke"
+  },
+  {
+   "id": "s03",
+   "v": "boy",
+   "style": "cheeky young man, giggling",
+   "text": "ဆိုးလ်က ရှင်းလှချည်လား။",
+   "en": "\"Wow, Seoul is so clean.\"",
+   "gap": 0.45,
+   "tag": "joke"
+  },
+  {
+   "id": "k01",
+   "v": "gui",
+   "style": "polite government tour guide, calm, flat, formal, clear pronunciation",
+   "text": "ကြိုဆိုပါတယ်။ ဒါ ပြုံယမ်း ဖြစ်ပါတယ်။",
+   "en": "\"Welcome.|This is Pyongyang.\"",
+   "gap": 0.6,
+   "tag": "joke"
+  },
+  {
+   "id": "b02",
+   "v": "pit",
+   "style": "deep, sleepy, very polite",
+   "text": "ကျွန်တော် ပြောသားပဲ ခင်ဗျာ။",
+   "en": "\"I did tell you, sir.\"",
+   "gap": 0.4,
+   "tag": "joke"
+  },
+  {
+   "id": "n05",
+   "v": "nar",
+   "style": "angry street comedian, fast, loud, roasting",
+   "text": "စောက်ရမ်း မှားသွားပြီကွာ။",
+   "en": "They f***ed up BAD.",
+   "gap": 0.45,
+   "tag": "joke"
+  },
+  {
+   "id": "n06",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "မရယ်နဲ့။ ဒါ တကယ် ဖြစ်ဖူးတယ်။",
+   "en": "Do not laugh.|This really happened once.",
+   "gap": 0.3,
+   "tag": "rec"
+  },
+  {
+   "id": "n07",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "ကင်ညာလူတစ်ယောက်က၊ ပြောင်ချန်း သွားမလို့ လက်မှတ်မှားပြီး၊ ပြုံယမ်း ရောက်သွားတယ်။",
+   "en": "2014: a Kenyan man bound for PyeongCHANG got booked to PyongYANG.",
+   "gap": 0.55,
+   "tag": "rec",
+   "cap": "၂၀၁၄ မှာ ကင်ညာလူတစ်ယောက်က၊ ပြောင်ချန်း သွားမလို့ လက်မှတ်မှားပြီး၊ ပြုံယမ်း ရောက်သွားတယ်။"
+  },
+  {
+   "id": "n08",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "ဒီမှာ ဧည့်သည်နောက်ကို၊ လမ်းညွှန်က အမြဲ လိုက်တယ်။",
+   "en": "Here, a guide follows visitors everywhere.",
+   "gap": 0.35,
+   "tag": "joke"
+  },
+  {
+   "id": "g01",
+   "v": "gho",
+   "style": "tired annoyed woman, clear pronunciation",
+   "text": "ငါက သရဲလေ။ သူက ငါ့ကို ပြန်လိုက်နေတယ်။",
+   "en": "\"I am the GHOST.|And he is haunting ME.\"",
+   "gap": 0.55,
+   "tag": "joke"
+  },
+  {
+   "id": "k02",
+   "v": "gui",
+   "style": "polite government tour guide, calm, flat, formal, clear pronunciation",
+   "text": "ဓာတ်ပုံရိုက်ရင်၊ အရင် ခွင့်တောင်းပါ။",
+   "en": "\"Ask permission before taking photos.\"",
+   "gap": 0.35,
+   "tag": "joke"
+  },
+  {
+   "id": "m02",
+   "v": "max",
+   "style": "vain male model, deep, slow, whispering, very serious, clear pronunciation",
+   "text": "ငါ့မေးရိုးကို၊ ခွင့်မတောင်းဘဲ ရိုက်လို့ရတယ်။",
+   "en": "\"You may photograph my jaw for free.\"",
+   "gap": 0.4,
+   "tag": "joke"
+  },
+  {
+   "id": "k03",
+   "v": "gui",
+   "style": "polite government tour guide, calm, flat, formal, clear pronunciation",
+   "text": "ဘယ်သူမှ မရိုက်ချင်ပါ။",
+   "en": "\"Nobody wants to.\"",
+   "gap": 0.6,
+   "tag": "joke"
+  },
+  {
+   "id": "v01",
+   "v": "king",
+   "style": "pompous old general, loud, proud, clear pronunciation",
+   "text": "ကြည့်စမ်း။ ငါ့ဆုတံဆိပ်တွေ ဘယ်လောက်များလဲ။",
+   "en": "\"Look!|See how many medals I have!\"",
+   "gap": 0.35,
+   "tag": "joke"
+  },
+  {
+   "id": "k04",
+   "v": "gui",
+   "style": "polite government tour guide, calm, flat, formal, clear pronunciation",
+   "text": "ကျွန်တော်တို့ဆီမှာ၊ အဲဒါ အငယ်ဆုံး အရွယ်ပါ။",
+   "en": "\"Here, that is a size SMALL.\"",
+   "gap": 0.6,
+   "tag": "joke"
+  },
+  {
+   "id": "n09",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "ဟော၊ ဒါက နာမည်ကြီးဟိုတယ်။ အထပ် တစ်ရာ့ငါးထပ်။ ဧည့်သည် တစ်ယောက်မှ မတည်းဖူးဘူး။",
+   "en": "The famous hotel: started 1987.|105 floors.|It has never had a guest.",
+   "gap": 0.35,
+   "tag": "rec",
+   "cap": "ဟော၊ ဒါက နာမည်ကြီးဟိုတယ်။ အထပ် ၁၀၅ ထပ်။ ဧည့်သည် တစ်ယောက်မှ မတည်းဖူးဘူး။"
+  },
+  {
+   "id": "d01",
+   "v": "mnt",
+   "style": "podcast guru, deep, slow, dramatic, very confident, clear pronunciation",
+   "text": "ဟိုတယ်မဖွင့်တာ မဟုတ်ဘူး။ ဟိုတယ်က တာဝန်မယူတာ။",
+   "en": "\"It is not closed.|The hotel took no RESPONSIBILITY.\"",
+   "gap": 0.5,
+   "tag": "joke"
+  },
+  {
+   "id": "h02",
+   "v": "bil",
+   "style": "deep, slow, friendly",
+   "text": "ဘီလူး ဒီမှာ အိပ်မယ်။",
+   "en": "\"Ogre sleep here.\"",
+   "gap": 0.6,
+   "tag": "joke"
+  },
+  {
+   "id": "p01",
+   "v": "poh",
+   "style": "stoned lovesick young man, slow, dreamy, clear pronunciation",
+   "text": "ဝိုင်ဖိုင် ရှိလား။ ငါ့စော် စာပြန်မပြန် ကြည့်ချင်လို့။",
+   "en": "\"Is there WiFi?|I need to see if my girl replied.\"",
+   "gap": 0.4,
+   "tag": "joke"
+  },
+  {
+   "id": "k05",
+   "v": "gui",
+   "style": "polite government tour guide, calm, flat, formal, clear pronunciation",
+   "text": "မကြည့်ပါနဲ့။ မပြန်ပါဘူး။",
+   "en": "\"Do not bother.|She did not.\"",
+   "gap": 0.65,
+   "tag": "joke"
+  },
+  {
+   "id": "n10",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "အင်တာနက်မှာတော့၊ ဒီမှာ ဆေးခြောက် တရားဝင်တယ်လို့ ပြောကြတယ်။ ကောလာဟလကြီးကွာ။",
+   "en": "The internet says weed is legal here.|That is just a rumour.",
+   "gap": 0.35,
+   "tag": "joke"
+  },
+  {
+   "id": "s04",
+   "v": "boy",
+   "style": "cheeky young man, giggling",
+   "text": "ငါ့အိတ်ထဲမှာတော့၊ အကုန်ပါတယ်။",
+   "en": "\"Well, my bag has... all of it.\"",
+   "gap": 0.4,
+   "tag": "joke"
+  },
+  {
+   "id": "k06",
+   "v": "gui",
+   "style": "polite government tour guide, calm, flat, formal, clear pronunciation",
+   "text": "တရားမဝင်ပါ။",
+   "en": "\"It is NOT legal.\"",
+   "gap": 0.35,
+   "tag": "joke"
+  },
+  {
+   "id": "h03",
+   "v": "bil",
+   "style": "deep, slow, friendly",
+   "text": "ဘီလူး မျိုချလိုက်ပြီ။",
+   "en": "\"Ogre swallowed it.\"",
+   "gap": 0.65,
+   "tag": "joke"
+  },
+  {
+   "id": "k07",
+   "v": "gui",
+   "style": "polite government tour guide, calm, flat, formal, clear pronunciation",
+   "text": "မင်းတို့ ဘယ်နိုင်ငံက လာတာလဲ။",
+   "en": "\"Which country are you from?\"",
+   "gap": 0.35,
+   "tag": "joke"
+  },
+  {
+   "id": "b03",
+   "v": "pit",
+   "style": "deep, sleepy, very polite",
+   "text": "မြန်မာကပါ ခင်ဗျာ။",
+   "en": "\"Myanmar, sir.\"",
+   "gap": 0.7,
+   "tag": "joke"
+  },
+  {
+   "id": "n11",
+   "v": "nar",
+   "style": "calm serious storyteller, respectful, clear pronunciation",
+   "text": "ဒီနေရာမှာ မရယ်တော့ဘူး။ မြောက်ကိုရီးယားရဲ့ ဗုံးကြောင့်၊ ရန်ကုန် အာဇာနည်ကုန်းမှာ၊ လူနှစ်ဆယ့်တစ်ယောက် သေခဲ့တယ်။",
+   "en": "No jokes here.|1983: a North Korean bomb at the Martyrs' Mausoleum in Yangon killed 21 people.",
+   "gap": 0.4,
+   "tag": "rec",
+   "cap": "ဒီနေရာမှာ မရယ်တော့ဘူး။ ၁၉၈၃၊ မြောက်ကိုရီးယားရဲ့ ဗုံးကြောင့်၊ ရန်ကုန် အာဇာနည်ကုန်းမှာ၊ လူ ၂၁ ယောက် သေခဲ့တယ်။"
+  },
+  {
+   "id": "n12",
+   "v": "nar",
+   "style": "calm serious storyteller, respectful, clear pronunciation",
+   "text": "မြန်မာက အဆက်အသွယ် ဖြတ်ခဲ့တယ်။ နှစ်ပေါင်း နှစ်ဆယ်ကျော်မှ ပြန်ဆက်တယ်။",
+   "en": "Burma cut all ties.|They were only restored in 2007.",
+   "gap": 0.8,
+   "tag": "rec"
+  },
+  {
+   "id": "n13",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "နောက်ဆုံးတော့၊ ဒီကောင်တွေကို သူတို့ပဲ ပြန်ပို့လိုက်တယ်။",
+   "en": "In the end, they begged this crew to leave.",
+   "gap": 0.35,
+   "tag": "joke"
+  },
+  {
+   "id": "k08",
+   "v": "gui",
+   "style": "polite government tour guide, calm, flat, formal, clear pronunciation",
+   "text": "ကျေးဇူးပြုပြီး၊ ဘယ်တော့မှ ပြန်မလာပါနဲ့။",
+   "en": "\"Please, never come back.\"",
+   "gap": 0.4,
+   "tag": "joke"
+  },
+  {
+   "id": "s05",
+   "v": "boy",
+   "style": "cheeky young man, giggling",
+   "text": "ကြယ်ငါးပွင့် ပေးခဲ့မယ်။",
+   "en": "\"Five stars, bro.\"",
+   "gap": 0.55,
+   "tag": "joke"
+  },
+  {
+   "id": "n14",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "သင်ခန်းစာက ဒါပဲ။ လက်မှတ်ကို မပြဲခင် ဖတ်။ ပြဲပြီးမှ မဖတ်နဲ့။",
+   "en": "The lesson.|Read the ticket BEFORE you get geeked.|Not after.",
+   "gap": 0.35,
+   "tag": "joke"
+  },
+  {
+   "id": "b04",
+   "v": "pit",
+   "style": "deep, sleepy, very polite",
+   "text": "ဒါဆို ဒီလေယာဉ်က ဘယ်သွားတာလဲ ခင်ဗျာ။",
+   "en": "\"Then where is THIS plane going, sir?\"",
+   "gap": 0.45,
+   "tag": "joke"
+  },
+  {
+   "id": "l02",
+   "v": "lw",
+   "style": "very stoned young man, slow, sleepy, dreamy, clear pronunciation",
+   "text": "အန္တာတိက။",
+   "en": "\"Antarctica.\"",
+   "gap": 0.9,
+   "tag": "joke"
+  },
+  {
+   "id": "h04",
+   "v": "bil",
+   "style": "deep, slow, friendly",
+   "text": "ဘီလူး ကြက်အသစ် တွေ့ပြီ။",
+   "en": "\"Ogre found new chickens.\"",
+   "gap": 0.6,
+   "tag": "joke"
+  },
+  {
+   "id": "n15",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "မင်းတို့အဖွဲ့ထဲက၊ လေယာဉ်မှားစီးမယ့်ကောင်ကို ဒီမှာ ခေါ်ခဲ့။",
+   "en": "Tag the one in your group who would board the wrong plane.",
+   "gap": 0.9,
+   "tag": "ask"
+  }
+ ]
+}
