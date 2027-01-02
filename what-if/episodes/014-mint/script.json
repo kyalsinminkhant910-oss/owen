@@ -105,6 +105,33 @@
    "tag": "joke"
   },
   {
+   "id": "m01",
+   "v": "max",
+   "style": "vain male model, deep, slow, whispering, very serious, clear pronunciation",
+   "text": "အစ်ကို၊ ငါ့မေးရိုး ကျသွားပြီ။",
+   "en": "\"Bro, my jaw fell off.\"",
+   "gap": 0.35,
+   "tag": "joke"
+  },
+  {
+   "id": "d13",
+   "v": "mnt",
+   "style": "podcast guru, deep, slow, dramatic, very confident, clear pronunciation",
+   "text": "မေးရိုး ကျတာ မဟုတ်ဘူး။ မင်း စိတ်ဓာတ်ကျတာ။",
+   "en": "\"The jaw did not fall.|Your SPIRIT fell.\"",
+   "gap": 0.5,
+   "tag": "joke"
+  },
+  {
+   "id": "m02",
+   "v": "max",
+   "style": "vain male model, deep, slow, whispering, very serious, clear pronunciation",
+   "text": "စိတ်ဓာတ်ကို ဘယ်ကော်နဲ့ ကပ်ရလဲ။",
+   "en": "\"Which glue do I use for the spirit?\"",
+   "gap": 0.6,
+   "tag": "joke"
+  },
+  {
    "id": "n04",
    "v": "nar",
    "style": "angry street comedian, fast, loud, roasting",
@@ -183,6 +210,105 @@
    "text": "ဘီလူးက အကြီးဆုံး။",
    "en": "\"Ogre is biggest.\"",
    "gap": 0.6,
+   "tag": "joke"
+  },
+  {
+   "id": "n11",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "သူက စုတ်စုတ်ပြတ်ပြတ် ဝတ်တဲ့သူကို မလေးစားဘူးတဲ့။",
+   "en": "He says he does not respect people who dress badly.",
+   "gap": 0.35,
+   "tag": "joke"
+  },
+  {
+   "id": "h05",
+   "v": "bil",
+   "style": "deep, slow, friendly",
+   "text": "ဘီလူးမှာ ဘောင်းဘီတစ်ထည်ပဲ ရှိတယ်။",
+   "en": "\"Ogre own one pair of pants.\"",
+   "gap": 0.45,
+   "tag": "joke"
+  },
+  {
+   "id": "d09",
+   "v": "mnt",
+   "style": "podcast guru, deep, slow, dramatic, very confident, clear pronunciation",
+   "text": "အဲဒါ ရိုးရှင်းတဲ့ ဘဝနေနည်း။",
+   "en": "\"That is called a MINIMALIST lifestyle.\"",
+   "gap": 0.45,
+   "tag": "joke"
+  },
+  {
+   "id": "h06",
+   "v": "bil",
+   "style": "deep, slow, friendly",
+   "text": "မဟုတ်ဘူး။ ဘီလူး ဆင်းရဲတာ။",
+   "en": "\"No.|Ogre is poor.\"",
+   "gap": 0.6,
+   "tag": "joke"
+  },
+  {
+   "id": "d10",
+   "v": "mnt",
+   "style": "podcast guru, deep, slow, dramatic, very confident, clear pronunciation",
+   "text": "ငယ်တုန်းမှာ၊ သူများထက် ပိုလုပ်ရမယ်။",
+   "en": "\"While you are young, do MORE than the others.\"",
+   "gap": 0.4,
+   "tag": "joke"
+  },
+  {
+   "id": "s04",
+   "v": "boy",
+   "style": "cheeky young man, giggling",
+   "text": "ငါ ပိုလုပ်တယ်။ သူများ တစ်လိပ်၊ ငါ သုံးလိပ်။",
+   "en": "\"I do more.|They roll one, I roll three.\"",
+   "gap": 0.45,
+   "tag": "joke"
+  },
+  {
+   "id": "d11",
+   "v": "mnt",
+   "style": "podcast guru, deep, slow, dramatic, very confident, clear pronunciation",
+   "text": "အလုပ်ကို ပြောတာကွာ။",
+   "en": "\"I meant WORK, man.\"",
+   "gap": 0.55,
+   "tag": "joke"
+  },
+  {
+   "id": "n12",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "သူနဲ့ ထမင်းစားသွားရင် ပိုဆိုးတယ်။",
+   "en": "Going out to eat with him is worse.",
+   "gap": 0.35,
+   "tag": "joke"
+  },
+  {
+   "id": "p03",
+   "v": "poh",
+   "style": "stoned lovesick young man, slow, dreamy, clear pronunciation",
+   "text": "အစ်ကို၊ ဘာမှာမလဲ။",
+   "en": "\"Bro, what will you order?\"",
+   "gap": 0.35,
+   "tag": "joke"
+  },
+  {
+   "id": "d12",
+   "v": "mnt",
+   "style": "podcast guru, deep, slow, dramatic, very confident, clear pronunciation",
+   "text": "ငါ့ကို မမေးနဲ့။ မင်းကိုယ်မင်း မေး။",
+   "en": "\"Do not ask me.|Ask YOURSELF.\"",
+   "gap": 0.45,
+   "tag": "joke"
+  },
+  {
+   "id": "p04",
+   "v": "poh",
+   "style": "stoned lovesick young man, slow, dreamy, clear pronunciation",
+   "text": "ကျွန်တော်က စားပွဲထိုးပါ အစ်ကို။",
+   "en": "\"I am the waiter, bro.\"",
+   "gap": 0.65,
    "tag": "joke"
   },
   {
