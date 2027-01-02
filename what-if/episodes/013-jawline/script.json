@@ -34,7 +34,7 @@
   },
   {
    "id": "s01",
-   "v": "tee",
+   "v": "boy",
    "style": "cheeky young man, giggling",
    "text": "မင်းပဲ ပြောနေတာလေ။",
    "en": "\"You are the one talking.\"",
@@ -97,7 +97,7 @@
   },
   {
    "id": "s02",
-   "v": "tee",
+   "v": "boy",
    "style": "shouting young man, shocked, clear pronunciation",
    "text": "ရပ်စမ်း။ မေးရိုး မထွက်ဘူး။ ဆေးရုံစရိတ်ပဲ ထွက်မယ်။",
    "en": "\"Stop!|You will not get a jawline.|You will get a hospital bill.\"",
@@ -268,7 +268,7 @@
   },
   {
    "id": "s03",
-   "v": "tee",
+   "v": "boy",
    "style": "shouting young man, shocked, clear pronunciation",
    "text": "အတုကြီးလား။",
    "en": "\"It was FAKE?\"",
