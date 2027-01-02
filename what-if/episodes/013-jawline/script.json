@@ -1,0 +1,324 @@
+{
+ "id": "013-jawline",
+ "title": "မေးရိုး",
+ "title_en": "Jawline",
+ "lead": 0.2,
+ "studio": "3d",
+ "lines": [
+  {
+   "id": "n01",
+   "v": "nar",
+   "style": "angry street comedian, fast, loud, roasting",
+   "text": "မှန်ရှေ့မှာ သုံးနာရီ ရပ်နေလည်း၊ မင်းမေးရိုးက မင်းအဖေရဲ့ မေးရိုးပဲကွာ။",
+   "en": "Three hours at the mirror and it is still your DAD'S jaw.",
+   "gap": 0.35,
+   "tag": "joke"
+  },
+  {
+   "id": "n02",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "ဒါ မေးရိုး။ တစ်ကိုယ်လုံးမှာ မေးရိုးပဲ ရှိတယ်။",
+   "en": "Meet Jawline.|The jaw is all he has.",
+   "gap": 0.4,
+   "tag": "joke"
+  },
+  {
+   "id": "m01",
+   "v": "max",
+   "style": "vain male model, deep, slow, whispering, very serious, clear pronunciation",
+   "text": "စကားမပြောနဲ့။ ငါ လျှာကပ်နေတယ်။",
+   "en": "\"Do not talk to me.|I am mewing.\"",
+   "gap": 0.45,
+   "tag": "joke"
+  },
+  {
+   "id": "s01",
+   "v": "tee",
+   "style": "cheeky young man, giggling",
+   "text": "မင်းပဲ ပြောနေတာလေ။",
+   "en": "\"You are the one talking.\"",
+   "gap": 0.5,
+   "tag": "joke"
+  },
+  {
+   "id": "n03",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "ပြဲတိုင်း၊ သူ့မျက်နှာကို ပေကြိုးနဲ့ တိုင်းတယ်။",
+   "en": "Every time he is geeked, he measures his face.",
+   "gap": 0.35,
+   "tag": "joke"
+  },
+  {
+   "id": "m02",
+   "v": "max",
+   "style": "vain male model, deep, slow, whispering, very serious, clear pronunciation",
+   "text": "ဒီနေ့ နှစ်မီလီမီတာ ပိုချောလာပြီ။",
+   "en": "\"I am two millimetres hotter today.\"",
+   "gap": 0.45,
+   "tag": "joke"
+  },
+  {
+   "id": "h01",
+   "v": "bil",
+   "style": "deep, slow, friendly",
+   "text": "ဘီလူးက ခုနစ်ပေ ချောတယ်။",
+   "en": "\"Ogre is seven FEET hot.\"",
+   "gap": 0.55,
+   "tag": "joke"
+  },
+  {
+   "id": "n04",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "ညဆို ပါးစပ်ကို တိပ်ကပ်ပြီး အိပ်တယ်။",
+   "en": "At night he sleeps with his mouth taped.",
+   "gap": 0.35,
+   "tag": "joke"
+  },
+  {
+   "id": "g01",
+   "v": "gho",
+   "style": "tired annoyed woman, clear pronunciation",
+   "text": "ငါ ခြောက်တာ၊ သူ အော်လို့တောင် မရဘူး။",
+   "en": "\"I haunted him and he could not even scream.\"",
+   "gap": 0.5,
+   "tag": "joke"
+  },
+  {
+   "id": "n05",
+   "v": "nar",
+   "style": "angry street comedian, fast, loud, roasting",
+   "text": "ပြီးတော့ မေးရိုးထွက်အောင်၊ တူနဲ့ ထုမလို့တဲ့ကွာ။",
+   "en": "Then he wants to hit his jaw with a f***ing HAMMER.",
+   "gap": 0.35,
+   "tag": "joke"
+  },
+  {
+   "id": "s02",
+   "v": "tee",
+   "style": "shouting young man, shocked, clear pronunciation",
+   "text": "ရပ်စမ်း။ မေးရိုး မထွက်ဘူး။ ဆေးရုံစရိတ်ပဲ ထွက်မယ်။",
+   "en": "\"Stop!|You will not get a jawline.|You will get a hospital bill.\"",
+   "gap": 0.5,
+   "tag": "joke"
+  },
+  {
+   "id": "n06",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "အမှန်ပြောမယ်။ ရုပ်က အရေးပါတယ်။",
+   "en": "Real talk.|Looks do matter.",
+   "gap": 0.35,
+   "tag": "joke"
+  },
+  {
+   "id": "n07",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "ဒါပေမဲ့ မျက်နှာပုံစံ အများကြီးကို၊ မျိုးရိုးဗီဇက ဆုံးဖြတ်တယ်။",
+   "en": "But genes decide a lot of your face.",
+   "gap": 0.35,
+   "tag": "joke"
+  },
+  {
+   "id": "n08",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "လျှာကပ်လို့ မေးရိုးပြောင်းတယ်ဆိုတာ၊ သက်သေ မရှိဘူး။",
+   "en": "There is no proof that mewing changes your jaw.",
+   "gap": 0.4,
+   "tag": "joke"
+  },
+  {
+   "id": "m03",
+   "v": "max",
+   "style": "vain male model, deep, slow, whispering, very serious, clear pronunciation",
+   "text": "ဒါဆို ငါ့အဖေကို တရားစွဲမယ်။",
+   "en": "\"Then I am suing my dad.\"",
+   "gap": 0.45,
+   "tag": "joke"
+  },
+  {
+   "id": "b01",
+   "v": "pit",
+   "style": "deep, sleepy, very polite",
+   "text": "အမေလည်း စွဲချင်တာ ကြာပြီ ခင်ဗျာ။",
+   "en": "\"Mum has wanted to sue him for years, sir.\"",
+   "gap": 0.55,
+   "tag": "joke"
+  },
+  {
+   "id": "n09",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "တကယ်လုပ်လို့ရတာက၊ အိပ်၊ လှုပ်ရှား၊ ဆံပင်ညှပ်၊ နေလောင်ကာလိမ်း။",
+   "en": "What you CAN do: sleep, move, haircut, sunscreen.",
+   "gap": 0.4,
+   "tag": "joke"
+  },
+  {
+   "id": "h02",
+   "v": "bil",
+   "style": "deep, slow, friendly",
+   "text": "ရေလည်း ချိုးပါ။",
+   "en": "\"Also shower.\"",
+   "gap": 0.55,
+   "tag": "joke"
+  },
+  {
+   "id": "n10",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "တစ်နေ့မှာ၊ ဒီကောင် စော်နဲ့ ချိန်းတွေ့တယ်။",
+   "en": "One day he goes on a date.",
+   "gap": 0.35,
+   "tag": "joke"
+  },
+  {
+   "id": "b02",
+   "v": "pit",
+   "style": "deep, sleepy, very polite",
+   "text": "မင်္ဂလာပါ ခင်ဗျာ။",
+   "en": "\"Hello, sir.\"",
+   "gap": 0.35,
+   "tag": "joke"
+  },
+  {
+   "id": "m04",
+   "v": "max",
+   "style": "vain male model, deep, slow, whispering, very serious, clear pronunciation",
+   "text": "မင်းမျက်နှာက ဆယ်မှတ်မှာ ခြောက်မှတ်။",
+   "en": "\"Your face is six out of ten.\"",
+   "gap": 0.45,
+   "tag": "joke"
+  },
+  {
+   "id": "b03",
+   "v": "pit",
+   "style": "deep, sleepy, very polite",
+   "text": "မင်းစကားက အနုတ်လေးမှတ် ခင်ဗျာ။",
+   "en": "\"Your talking is minus four, sir.\"",
+   "gap": 0.55,
+   "tag": "joke"
+  },
+  {
+   "id": "n11",
+   "v": "nar",
+   "style": "angry street comedian, fast, loud, roasting",
+   "text": "စော်က ထထွက်သွားတယ်။ ဘီလူးနဲ့ကွာ။",
+   "en": "She walked out.|With the OGRE.",
+   "gap": 0.4,
+   "tag": "joke"
+  },
+  {
+   "id": "m05",
+   "v": "max",
+   "style": "shocked young man, upset, clear pronunciation",
+   "text": "ဘာလို့ ဒီကောင်ကြီးလဲ။",
+   "en": "\"Why HIM?\"",
+   "gap": 0.4,
+   "tag": "joke"
+  },
+  {
+   "id": "b04",
+   "v": "pit",
+   "style": "deep, sleepy, very polite",
+   "text": "သူက ထမင်းစားပြီးပြီလားလို့ မေးတယ် ခင်ဗျာ။",
+   "en": "\"He asked me if I had eaten, sir.\"",
+   "gap": 0.6,
+   "tag": "joke"
+  },
+  {
+   "id": "n12",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "လေးဆယ့်ငါးနိုင်ငံမှာ မေးကြည့်တယ်။ ကြင်နာတာ၊ ကျန်းမာတာ၊ ဉာဏ်ကောင်းတာက ထိပ်ဆုံး။",
+   "en": "A study asked people in 45 countries.|Kindness, health and brains came out on top.",
+   "gap": 0.4,
+   "tag": "joke"
+  },
+  {
+   "id": "n13",
+   "v": "nar",
+   "style": "angry street comedian, fast, loud, roasting",
+   "text": "မေးရိုးက စာရင်းထဲတောင် မပါဘူးကွာ။",
+   "en": "Jawline was not even on the f***ing list.",
+   "gap": 0.45,
+   "tag": "joke"
+  },
+  {
+   "id": "q01",
+   "v": "kwe",
+   "style": "heartbroken stoned man, slow, raspy, cool, clear pronunciation",
+   "text": "ညီလေး၊ ငါ့မျက်နှာက နှစ်ခြမ်းကွဲနေတာ။ ဒါတောင် ဘော်ဒါတွေ ရှိတယ်။",
+   "en": "\"Little bro, my face is split in half.|I still have friends.\"",
+   "gap": 0.5,
+   "tag": "joke"
+  },
+  {
+   "id": "n14",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "အဲဒီအချိန်မှာပဲ၊ မေးရိုး ပြုတ်ကျသွားတယ်။",
+   "en": "And right then, his jaw fell off.",
+   "gap": 0.7,
+   "tag": "joke"
+  },
+  {
+   "id": "s03",
+   "v": "tee",
+   "style": "shouting young man, shocked, clear pronunciation",
+   "text": "အတုကြီးလား။",
+   "en": "\"It was FAKE?\"",
+   "gap": 0.45,
+   "tag": "joke"
+  },
+  {
+   "id": "m06",
+   "v": "max",
+   "style": "embarrassed young man, small voice, clear pronunciation",
+   "text": "အွန်လိုင်းက မှာထားတာ။",
+   "en": "\"I ordered it online.\"",
+   "gap": 0.6,
+   "tag": "joke"
+  },
+  {
+   "id": "n16",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "မင်းမျက်နှာက ပြဿနာ မဟုတ်ဘူး။ ကိုယ့်ကိုယ်ကိုယ် မုန်းနေတာက ပြဿနာ။",
+   "en": "Your face is not the problem.|Hating yourself is.",
+   "gap": 0.45,
+   "tag": "joke"
+  },
+  {
+   "id": "n17",
+   "v": "nar",
+   "style": "angry street comedian, fast, loud, roasting",
+   "text": "ရုပ်က တံခါးပဲ ဖွင့်ပေးတာ။ အထဲမှာ ဆက်နေရတာက စရိုက်ကွာ။",
+   "en": "Looks only open the door.|Character keeps you in the room.",
+   "gap": 0.5,
+   "tag": "joke"
+  },
+  {
+   "id": "m07",
+   "v": "max",
+   "style": "vain male model, deep, slow, whispering, very serious, clear pronunciation",
+   "text": "စရိုက်ကို ဘယ်နှစ်မီလီမီတာ တိုးရမလဲ။",
+   "en": "\"How many millimetres of character do I need?\"",
+   "gap": 0.7,
+   "tag": "joke"
+  },
+  {
+   "id": "n15",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "မှန်ရှေ့က မထတဲ့ကောင်ကို၊ ဒီမှာ ခေါ်ခဲ့။",
+   "en": "Tag the one who will not leave the mirror.",
+   "gap": 0.9,
+   "tag": "ask"
+  }
+ ]
+}
