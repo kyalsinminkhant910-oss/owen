@@ -1,0 +1,315 @@
+{
+ "id": "014-mint",
+ "title": "ပူစီနံ",
+ "title_en": "Minty",
+ "lead": 0.2,
+ "studio": "3d",
+ "lines": [
+  {
+   "id": "n01",
+   "v": "nar",
+   "style": "angry street comedian, fast, loud, roasting",
+   "text": "ဘဝအဓိပ္ပာယ်ကို၊ ကားအနီနဲ့ ရှင်းပြတဲ့ကောင် လာပြီကွာ။",
+   "en": "Here comes the guy who explains LIFE with a red car.",
+   "gap": 0.35,
+   "tag": "joke"
+  },
+  {
+   "id": "n02",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "ဒါ ပူစီနံ။ စီးပွားရေးသမား၊ ဒဿနသမား၊ မိုက်ခရိုဖုန်းသမား။",
+   "en": "Meet Minty.|Businessman, philosopher, microphone owner.",
+   "gap": 0.4,
+   "tag": "joke"
+  },
+  {
+   "id": "d01",
+   "v": "mnt",
+   "style": "podcast guru, deep, slow, dramatic, very confident, clear pronunciation",
+   "text": "ယောက်ျားဆိုတာ၊ ယောက်ျားပဲ။",
+   "en": "\"A man... is a man.\"",
+   "gap": 0.6,
+   "tag": "joke"
+  },
+  {
+   "id": "n03",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "ကောင်တွေက ပြဲနေတော့၊ အကုန်လုံး နက်နဲနေတယ်။",
+   "en": "The boys are geeked, so everything sounds deep.",
+   "gap": 0.35,
+   "tag": "joke"
+  },
+  {
+   "id": "s01",
+   "v": "boy",
+   "style": "cheeky young man, giggling",
+   "text": "ငါ့ဘဝ ပြောင်းသွားပြီ။",
+   "en": "\"My life just changed.\"",
+   "gap": 0.4,
+   "tag": "joke"
+  },
+  {
+   "id": "h01",
+   "v": "bil",
+   "style": "deep, slow, friendly",
+   "text": "ဘီလူး ငိုတယ်။",
+   "en": "\"Ogre is crying.\"",
+   "gap": 0.5,
+   "tag": "joke"
+  },
+  {
+   "id": "d02",
+   "v": "mnt",
+   "style": "podcast guru, deep, slow, dramatic, very confident, clear pronunciation",
+   "text": "ပိုက်ဆံမရှိရင်၊ ပိုက်ဆံရှိအောင် လုပ်။",
+   "en": "\"If you have no money, get money.\"",
+   "gap": 0.45,
+   "tag": "joke"
+  },
+  {
+   "id": "b01",
+   "v": "pit",
+   "style": "deep, sleepy, very polite",
+   "text": "မှတ်ထားလိုက်ပြီ ခင်ဗျာ။",
+   "en": "\"Writing that down, sir.\"",
+   "gap": 0.45,
+   "tag": "joke"
+  },
+  {
+   "id": "n04",
+   "v": "nar",
+   "style": "angry street comedian, fast, loud, roasting",
+   "text": "အဲဒါ အကြံဉာဏ် မဟုတ်ဘူး။ အနက်ပြန်တာကွာ။",
+   "en": "That is not advice.|That is a f***ing dictionary.",
+   "gap": 0.5,
+   "tag": "joke"
+  },
+  {
+   "id": "n05",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "သူ့မှာ ကားအနီ ရှိတယ်။ ဘယ်သွားသွား ပါတယ်။",
+   "en": "He has a red car.|It goes everywhere with him.",
+   "gap": 0.35,
+   "tag": "joke"
+  },
+  {
+   "id": "n06",
+   "v": "nar",
+   "style": "angry street comedian, fast, loud, roasting",
+   "text": "ရေချိုးခန်းထဲလည်း ပါတယ်ကွာ။",
+   "en": "Even into the f***ing shower.",
+   "gap": 0.5,
+   "tag": "joke"
+  },
+  {
+   "id": "q01",
+   "v": "kwe",
+   "style": "heartbroken stoned man, slow, raspy, cool, clear pronunciation",
+   "text": "ညီလေး၊ ဒီကားကို ဘာလို့ ခဏခဏ ပြနေတာလဲ။",
+   "en": "\"Little bro, why do you keep showing the car?\"",
+   "gap": 0.4,
+   "tag": "joke"
+  },
+  {
+   "id": "d03",
+   "v": "mnt",
+   "style": "podcast guru, deep, slow, dramatic, very confident, clear pronunciation",
+   "text": "ကားက ကား မဟုတ်ဘူး။ သင်္ကေတ။",
+   "en": "\"The car is not a car.|It is a SYMBOL.\"",
+   "gap": 0.45,
+   "tag": "joke"
+  },
+  {
+   "id": "h02",
+   "v": "bil",
+   "style": "deep, slow, friendly",
+   "text": "ဘီလူး သင်္ကေတ စီးချင်တယ်။",
+   "en": "\"Ogre want to ride symbol.\"",
+   "gap": 0.6,
+   "tag": "joke"
+  },
+  {
+   "id": "n07",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "နောက်တော့၊ ဖုန်းထဲမှာ တက္ကသိုလ် ဖွင့်တယ်။",
+   "en": "Then he opens a university inside your phone.",
+   "gap": 0.35,
+   "tag": "joke"
+  },
+  {
+   "id": "p01",
+   "v": "poh",
+   "style": "stoned lovesick young man, slow, dreamy, clear pronunciation",
+   "text": "ဖုန်း အားကုန်သွားပြီ။",
+   "en": "\"My phone died.\"",
+   "gap": 0.35,
+   "tag": "joke"
+  },
+  {
+   "id": "d04",
+   "v": "mnt",
+   "style": "podcast guru, deep, slow, dramatic, very confident, clear pronunciation",
+   "text": "ဒါဆို ကျောင်းပိတ်ပြီ။",
+   "en": "\"Then school is closed.\"",
+   "gap": 0.55,
+   "tag": "joke"
+  },
+  {
+   "id": "m01",
+   "v": "max",
+   "style": "vain male model, deep, slow, whispering, very serious, clear pronunciation",
+   "text": "ငါ ဘွဲ့ရပြီ။ လျှာကပ်ဘွဲ့။",
+   "en": "\"I graduated.|In mewing.\"",
+   "gap": 0.5,
+   "tag": "joke"
+  },
+  {
+   "id": "n08",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "တစ်နေ့မှာ၊ ဘီလူးလည်း မိုက်ခရိုဖုန်း ဝယ်လိုက်တယ်။",
+   "en": "One day, Ogre buys a microphone too.",
+   "gap": 0.4,
+   "tag": "joke"
+  },
+  {
+   "id": "h03",
+   "v": "bil",
+   "style": "deep, slow, friendly",
+   "text": "ဗိုက်ဆာရင် စား။",
+   "en": "\"If hungry, eat.\"",
+   "gap": 0.55,
+   "tag": "joke"
+  },
+  {
+   "id": "n09",
+   "v": "nar",
+   "style": "angry street comedian, fast, loud, roasting",
+   "text": "ကြည့်တဲ့သူ ဆယ်သန်း ရသွားတယ်ကွာ။",
+   "en": "TEN MILLION f***ing views.",
+   "gap": 0.4,
+   "tag": "joke"
+  },
+  {
+   "id": "d05",
+   "v": "mnt",
+   "style": "shocked man, jealous, quiet, clear pronunciation",
+   "text": "အဲဒါ ငါ့ထက် နက်တယ်။",
+   "en": "\"That is deeper than mine.\"",
+   "gap": 0.55,
+   "tag": "joke"
+  },
+  {
+   "id": "n10",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "မျှမျှတတ ပြောရရင်၊ စီးပွားရေး တကယ်လုပ်တာကို လေးစားတယ်။",
+   "en": "To be fair, respect to anyone who builds a business.",
+   "gap": 0.35,
+   "tag": "joke"
+  },
+  {
+   "id": "n11",
+   "v": "nar",
+   "style": "angry street comedian, fast, loud, roasting",
+   "text": "ဒါပေမဲ့ စကားပုံ အပုဒ်တစ်ရာ ကြည့်တာ၊ အလုပ်လုပ်တာ မဟုတ်ဘူးကွာ။",
+   "en": "But watching 100 quotes is not f***ing WORK.",
+   "gap": 0.4,
+   "tag": "joke"
+  },
+  {
+   "id": "s02",
+   "v": "boy",
+   "style": "cheeky young man, giggling",
+   "text": "ဒါဆို ဒီနေ့ ငါ ဘာလုပ်ခဲ့လဲ။",
+   "en": "\"Then what did I do today?\"",
+   "gap": 0.35,
+   "tag": "joke"
+  },
+  {
+   "id": "b02",
+   "v": "pit",
+   "style": "deep, sleepy, very polite",
+   "text": "ဘာမှ မလုပ်ခဲ့ဘူး ခင်ဗျာ။",
+   "en": "\"Nothing, sir.\"",
+   "gap": 0.55,
+   "tag": "joke"
+  },
+  {
+   "id": "n12",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "ကားကို မကြည့်နဲ့။ ကားမရခင်က လုပ်ခဲ့တဲ့အလုပ်ကို ကြည့်။",
+   "en": "Do not look at the car.|Look at the work before the car.",
+   "gap": 0.4,
+   "tag": "joke"
+  },
+  {
+   "id": "n13",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "ဘယ်သင်တန်းမဆို မဝယ်ခင်၊ ဘာသင်မလဲ အရင်စစ်။",
+   "en": "Before you buy ANY course, check what it teaches.",
+   "gap": 0.4,
+   "tag": "joke"
+  },
+  {
+   "id": "d06",
+   "v": "mnt",
+   "style": "podcast guru, deep, slow, dramatic, very confident, clear pronunciation",
+   "text": "မှန်တယ်။ အဲဒါ ငါ ပြောမလို့။",
+   "en": "\"True.|I was about to say that.\"",
+   "gap": 0.5,
+   "tag": "joke"
+  },
+  {
+   "id": "n14",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "ပြောပြီး ကားမောင်းထွက်တယ်။ သုံးပေပဲ ရောက်တယ်။",
+   "en": "Then he drives away.|He gets three feet.",
+   "gap": 0.45,
+   "tag": "joke"
+  },
+  {
+   "id": "s03",
+   "v": "boy",
+   "style": "cheeky young man, giggling",
+   "text": "ဆီကုန်သွားတာလား။",
+   "en": "\"Out of fuel?\"",
+   "gap": 0.4,
+   "tag": "joke"
+  },
+  {
+   "id": "d07",
+   "v": "mnt",
+   "style": "podcast guru, deep, slow, dramatic, very confident, clear pronunciation",
+   "text": "ဆီကုန်တာ မဟုတ်ဘူး။ ကားက စဉ်းစားနေတာ။",
+   "en": "\"It is not out of fuel.|The car is THINKING.\"",
+   "gap": 0.5,
+   "tag": "joke"
+  },
+  {
+   "id": "h04",
+   "v": "bil",
+   "style": "deep, slow, friendly",
+   "text": "ဘီလူး တွန်းမယ်။",
+   "en": "\"Ogre push.\"",
+   "gap": 0.7,
+   "tag": "joke"
+  },
+  {
+   "id": "n15",
+   "v": "nar",
+   "style": "street comedian, fast, laughing, roasting his friends",
+   "text": "စကားပုံပဲ တင်ပြီး အလုပ်မလုပ်တဲ့ကောင်ကို၊ ဒီမှာ ခေါ်ခဲ့။",
+   "en": "Tag the one who posts quotes and does no work.",
+   "gap": 0.9,
+   "tag": "ask"
+  }
+ ]
+}
